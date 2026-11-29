@@ -172,6 +172,10 @@ Le gérant veut, à la fin de chaque message, une courte astuce comme sur un éc
 - Écrire clairement : l'IBAN (le BIC n'est pas utile en France) ; « 2 séries de retouches avant la mise en ligne, puis 30 jours de petites corrections offertes (faute, horaire, prix) » ; « photos d'illustration de qualité professionnelle (libres de droits) », jamais « photos professionnelles » seul ; ce qui reste à la charge du client (impression, nom de domaine) ; solde « à la mise en ligne, à réception de la facture ». Une seule page.
 - **Jamais dans ce dépôt (public)** : l'adresse du gérant, son IBAN, les devis et les coordonnées des clients.
 
+## Référencement (29/11)
+- Site en ligne visé « partout en France » (titre, description, JSON-LD areaServed France). Search Console active (compte Google Astelsia), indexation de l'accueil demandée le 29/11. Seule l'accueil est dans `sitemap.xml` : CGV, mentions et démos sont en noindex exprès.
+- Prochaines étapes : fiche Google Business Profile « Astelsia » ; mention « Site réalisé par Astelsia » en pied de page des sites clients.
+
 ## À faire plus tard (quand Astelsia aura grandi)
 
 - Réserver les variantes du nom de domaine d'Astelsia (astelsia.com…).
