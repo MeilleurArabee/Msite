@@ -132,7 +132,7 @@
     return P;
   }
   function liste(v, ok) { return String(v || '').split(',').filter(function (x) { return ok[x]; }); }
-  function item(e, k) { var M = metier(e), v = e['i' + k]; if (v) { var p = v.split('~'); return [p[0] || M.items[k][0], p[1] || '', p[2] || '']; } return [M.items[k][0], M.items[k][1], '']; }
+  function item(e, k) { var M = metier(e), v = e['i' + k]; if (v) { var p = v.split('~'); return p[0] ? [p[0], p[1] || '', p[2] || ''] : [M.items[k][0], p[1] || M.items[k][1], p[2] || '']; } return [M.items[k][0], M.items[k][1], '']; }
   function accroche(e) { return (e.t || '').trim() || metier(e).accroche; }
   function appeler(e) { return (e.tel || '').trim() ? 'Appeler le ' + esc(e.tel.trim()) : 'Appeler'; }
   function histoire(e) { return (e.h || '').trim() || ('Ici, vous racontez votre histoire : comment ' + esc(nom(e)) + ' est né, ce qui vous rend fier, ce qui fait revenir vos clients.'); }
