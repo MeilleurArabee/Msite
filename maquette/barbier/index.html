@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=5">
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=6">
 </head>
 <body data-metier="barbier">
   <header class="top">
@@ -30,6 +30,14 @@
       <h1 id="titre" class="sim__title">Le site de votre barbier, <em>sous vos yeux</em></h1>
       <p class="sim__lead">Tapez son nom et votre ville&nbsp;: la maquette se dessine en direct, sur ordinateur et sur téléphone. Offerte, et sans engagement.</p>
       <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
+      <div class="outils" role="toolbar" aria-label="Outils">
+        <button type="button" class="chip" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M4 17h3l3-3m4-4 3-3h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Surprenez-moi</button>
+        <button type="button" class="chip" id="annuler" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Annuler</button>
+        <button type="button" class="chip" id="garder">Garder cette version</button>
+        <button type="button" class="chip" id="mes-versions" aria-expanded="false" aria-controls="versions" hidden>Mes versions</button>
+      </div>
+      <div class="versions" id="versions" hidden></div>
+      <p class="sim__astuce">Astuce&nbsp;: touchez un texte du site dans l’aperçu pour le modifier directement.</p>
 
       <form class="sim__form" id="form" novalidate>
         <details class="etape" open>
@@ -208,7 +216,7 @@
   <footer class="bas">
     <p>Astelsia crée des sites pour les commerces, partout en France · <a href="/mentions-legales.html">Mentions légales</a></p>
   </footer>
-  <script src="/assets/maquette/site.js?v=5"></script>
-  <script src="/assets/maquette/simulateur.js?v=5"></script>
+  <script src="/assets/maquette/site.js?v=6"></script>
+  <script src="/assets/maquette/simulateur.js?v=6"></script>
 </body>
 </html>

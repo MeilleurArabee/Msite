@@ -25,12 +25,34 @@
 
   /* ---------- Aperçus ---------- */
   var cadres = [$('pc'), $('tel')], largeurs = [1280, 390];
-  function ecrire() { cadres.forEach(function (f) { f.srcdoc = Q.page(etat, false); }); }
+  function ecrire() { cadres.forEach(function (f) { f.srcdoc = Q.page(etat, false, true); }); }
   function textes() {
     cadres.forEach(function (f) { try { Q.textes(f.contentDocument, etat); } catch (e) {} });
     $('url').textContent = (Q.slug(Q.nom(etat)) || 'votre-commerce') + '.fr';
   }
-  cadres.forEach(function (f) { f.addEventListener('load', textes); });
+  cadres.forEach(function (f) { f.addEventListener('load', function () { textes(); brancherEdition(f); }); });
+
+  /* ---------- Édition directe : on touche un texte du site dans l'aperçu et on tape par-dessus ---------- */
+  function brancherEdition(f) {
+    var d; try { d = f.contentDocument; } catch (e) { return; }
+    if (!d || !d.body) return;
+    d.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target.dataset && ev.target.dataset.b !== 'h') { ev.preventDefault(); ev.target.blur(); } });
+    d.addEventListener('input', function (ev) {
+      var el = ev.target, k = el.dataset && el.dataset.b; if (!k) return;
+      var t = el.textContent.replace(/\s+/g, ' ').trim(), autre = cadres.filter(function (x) { return x !== f; })[0];
+      if (k === 'titre') { etat.n = t.slice(0, 34); $('nom').value = etat.n; }
+      else if (k === 'acc') { etat.t = t.slice(0, 120); $('accroche').value = etat.t; }
+      else if (k === 'h') { etat.h = t.slice(0, 400); $('histoire').value = etat.h; }
+      else if (k === 'an') { etat.an = t.slice(0, 80); $('annonce').value = etat.an; }
+      else if (/^i[012][tdp]$/.test(k)) {
+        var n = +k[1], j = 'tdp'.indexOf(k[2]), v = Q.item(etat, n); v[j] = t.slice(0, 34); etat['i' + n] = v.join('~').replace(/~+$/, '');
+        var c = $('prestations').children[n].children; c[j].value = v[j];
+      }
+      try { Q.textes(autre.contentDocument, etat); } catch (e) {}
+      $('url').textContent = (Q.slug(Q.nom(etat)) || 'votre-commerce') + '.fr';
+      bientot();
+    });
+  }
   function echelle() {
     cadres.forEach(function (f, k) {
       var s = f.parentElement.clientWidth / largeurs[k];
@@ -281,6 +303,7 @@
   /* ---------- Liens : « je le veux », voir en grand, avis d'un proche, affiche ---------- */
   function ici(u) { return u.replace('https://astelsia.fr', location.origin); }
   function lien() {
+    memoriser();
     try { history.replaceState(null, '', '?' + Q.lien(etat).split('?')[1]); } catch (e) {}
     var M = Q.metier(etat), n = Q.nom(etat), v = (etat.v || '').trim();
     var qui = n + ' (' + M.mot.toLowerCase() + (v ? ' à ' + v : '') + ')';
@@ -305,6 +328,56 @@
     if (navigator.clipboard) navigator.clipboard.writeText(Q.lien(etat, 'apercu')).then(ok, function () {}); else window.prompt('Le lien de votre maquette :', Q.lien(etat, 'apercu'));
   });
 
+  /* ---------- Annuler, « Surprenez-moi », mes versions ---------- */
+  var GARDES = ['n', 'm', 'v', 's', 'a', 'p', 'r', 'c', 'f', 'l', 'k', 'o', 'ts', 't', 'i0', 'i1', 'i2', 'an', 'tel', 'h', 'g', 'x', 'ord', 'rs', 'pl', 'wa', 'anim'];
+  var histo = [], enRetour = false;
+  function cliche() { var o = {}; GARDES.forEach(function (k) { o[k] = etat[k] || ''; }); return JSON.stringify(o); }
+  function memoriser() {
+    if (enRetour) return;
+    var c = cliche(); if (histo[histo.length - 1] !== c) { histo.push(c); if (histo.length > 40) histo.shift(); }
+    $('annuler').disabled = histo.length < 2;
+  }
+  $('annuler').addEventListener('click', function () {
+    if (histo.length < 2) return;
+    histo.pop(); var o = JSON.parse(histo[histo.length - 1]);
+    GARDES.forEach(function (k) { etat[k] = o[k]; });
+    enRetour = true; $('nom').value = etat.n; $('ville').value = etat.v; sel.value = etat.m; tout(); enRetour = false;
+    $('annuler').disabled = histo.length < 2;
+  });
+  var COULEURS = ['', '', 'c0567f', '2f6f5e', 'b5523a', '3d5a99', 'd98a2b', '6b3f8f', '1d7a83', '8a5a3c'];
+  function auHasard(l) { return l[Math.floor(Math.random() * l.length)]; }
+  $('surprise').addEventListener('click', function () {
+    var cles = Object.keys(Q.STYLES).filter(function (k) { return k !== 'photo' && k !== etat.s; });
+    etat.s = auHasard(cles); etat.a = ''; etat.c = auHasard(COULEURS);
+    etat.f = Math.random() < .4 ? auHasard(Object.keys(Q.POLICES).filter(Boolean)) : '';
+    etat.l = Math.random() < .25 ? auHasard(Object.keys(Q.MISES).filter(Boolean)) : '';
+    etat.k = ''; etat.o = '';
+    tout();
+  });
+  function versions() { try { return JSON.parse(localStorage.getItem('astelsia-versions') || '[]'); } catch (e) { return []; } }
+  function majVersions() {
+    var l = versions(), z = $('versions');
+    $('mes-versions').textContent = 'Mes versions' + (l.length ? ' (' + l.length + ')' : '');
+    $('mes-versions').hidden = !l.length;
+    z.innerHTML = '';
+    l.forEach(function (x, i) {
+      var S = Q.STYLES[x.s] || {}, d = document.createElement('div'); d.className = 'version';
+      d.innerHTML = '<i></i><span><b></b><small></small></span><a class="link">Ouvrir</a><a class="link" target="_blank" rel="noopener">En grand</a><button type="button" class="link">Retirer</button>';
+      d.querySelector('i').style.background = S.art && S.art[0] ? 'url(' + Q.ART + S.art[0] + '.webp) center/cover' : 'linear-gradient(170deg,#ffe2cc,#ffd0e1 45%,#e4d6ff)';
+      d.querySelector('b').textContent = x.nom; d.querySelector('small').textContent = (S.nom || 'Style') + (x.c ? ' · sa couleur' : '');
+      var a = d.querySelectorAll('a'); a[0].href = '?' + x.q; a[1].href = '/maquette/apercu/?' + x.q;
+      d.querySelector('button').addEventListener('click', function () { var v = versions(); v.splice(i, 1); try { localStorage.setItem('astelsia-versions', JSON.stringify(v)); } catch (e) {} majVersions(); });
+      z.appendChild(d);
+    });
+  }
+  $('garder').addEventListener('click', function () {
+    var v = versions(); v.unshift({ q: Q.lien(etat).split('?')[1], nom: Q.nom(etat), s: Object.keys(Q.STYLES).filter(function (k) { return Q.STYLES[k] === Q.style(etat); })[0], c: etat.c });
+    v = v.slice(0, 6); try { localStorage.setItem('astelsia-versions', JSON.stringify(v)); } catch (e) {}
+    majVersions(); $('versions').hidden = false; $('mes-versions').setAttribute('aria-expanded', 'true');
+    $('garder').textContent = 'Version gardée'; setTimeout(function () { $('garder').textContent = 'Garder cette version'; }, 1600);
+  });
+  $('mes-versions').addEventListener('click', function () { var z = $('versions'); z.hidden = !z.hidden; this.setAttribute('aria-expanded', z.hidden ? 'false' : 'true'); });
+
   /* ---------- Saisie en direct ---------- */
   $('nom').addEventListener('input', function (e) {
     etat.n = e.target.value; etat.r = ''; $('trouve').textContent = '';
@@ -322,5 +395,5 @@
   try { ['astelsia-photo', 'astelsia-logo', 'astelsia-galerie'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
   $('nom').value = etat.n; $('ville').value = etat.v; sel.value = etat.m;
   if (etat.n) revele = true;   // lien reçu tout prêt : pas d'animation
-  echelle(); tout();
+  echelle(); tout(); majVersions();
 })();

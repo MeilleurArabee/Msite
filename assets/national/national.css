@@ -50,12 +50,19 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 .essai select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2323182f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; padding-right: 40px; }
 .essai .bouton { height: 48px; border-radius: 12px; }
 .une__note { margin: 16px 0 0; font-size: 14px; color: var(--encre-3); }
-.une__visuel { position: relative; aspect-ratio: 1 / .9; }
-.ecran { position: absolute; margin: 0; border-radius: 14px; overflow: hidden; background: #1d1626; padding: 6px; box-shadow: 0 32px 64px -32px rgba(35, 24, 47, .55); }
-.ecran img { border-radius: 9px; }
-.ecran--pc { width: 82%; left: 0; top: 4%; }
-.ecran--2 { width: 64%; left: 30%; top: 46%; }
-.ecran--tel { width: 27%; right: 0; top: 14%; border-radius: 26px; padding: 5px; } .ecran--tel img { border-radius: 21px; }
+.une__visuel { display: grid; gap: 16px; }
+.direct { position: relative; padding-right: 12%; }
+.ecran { margin: 0; border-radius: 14px; overflow: hidden; background: #1d1626; padding: 6px; box-shadow: 0 32px 64px -32px rgba(35, 24, 47, .55); }
+.ecran__vue { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 9px; background: var(--papier-2); }
+.ecran__vue--tel { aspect-ratio: 390 / 664; border-radius: 21px; }
+.ecran__vue iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity .4s var(--ease); }
+.ecran__vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s var(--ease); }
+.ecran__vue.vivant iframe { opacity: 1; } .ecran__vue.vivant img { opacity: 0; }
+.ecran--pc { width: 100%; }
+.ecran--tel { position: absolute; right: 0; bottom: -24px; width: 27%; border-radius: 26px; padding: 5px; }
+.direct__styles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.direct__styles button { height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid var(--trait); background: var(--carte); font: 500 14px/1 var(--sans); color: var(--encre-2); cursor: pointer; }
+.direct__styles button[aria-pressed="true"] { border-color: var(--encre); color: var(--encre); }
 
 /* ---------- garanties ---------- */
 .garanties { list-style: none; max-width: var(--large); margin: 0 auto; padding: 0 32px 72px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }

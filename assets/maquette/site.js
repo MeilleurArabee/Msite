@@ -140,7 +140,7 @@
   function ordre(e) { var o = liste(e.ord, RUBRIQUES); ORDRE.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
 
   /* Le site complet. pleinEcran : l'aperçu en grand (on peut le parcourir) ; sinon une vignette dans le simulateur. */
-  function page(e, pleinEcran) {
+  function page(e, pleinEcran, editable) {
     var M = metier(e), S = style(e), A = palette(e), n = nom(e), sk = STYLES[e.s] ? e.s : Object.keys(STYLES).filter(function (k) { return STYLES[k] === S; })[0];
     var hero = MISES[e.l] && e.l ? e.l : S.hero;
     var pol = POLICES_F[POLICES[e.f] && e.f ? e.f : S.titre];
@@ -222,6 +222,7 @@
       'footer{text-align:center;padding:0 24px 48px;font-size:14px}footer>b{font-size:22px;display:block;margin-bottom:4px}footer>span{opacity:.72}.rs{display:flex;justify-content:center;gap:16px;margin-top:12px;opacity:.8}.rs a{text-decoration:underline;text-underline-offset:3px}',
       '.wa{position:fixed;right:20px;bottom:' + (pleinEcran ? 96 : 20) + 'px;z-index:8;width:56px;height:56px;border-radius:28px;background:#25a55f;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}.wa svg{width:26px;height:26px}',
       pleinEcran ? 'body{padding-bottom:88px}' : '',
+      editable ? '[contenteditable]{outline:1px dashed transparent;outline-offset:4px;border-radius:4px;cursor:text;transition:outline-color .2s}[contenteditable]:hover{outline-color:currentColor}[contenteditable]:focus{outline:2px solid ' + A.accent + ';}' : '',
       e.anim === 'non' ? '' : '@media(prefers-reduced-motion:no-preference){.in>*{animation:monte .9s cubic-bezier(.2,.8,.2,1) both}.in>*:nth-child(2){animation-delay:.08s}.in>*:nth-child(3){animation-delay:.16s}.in>*:nth-child(4){animation-delay:.24s}@keyframes monte{from{opacity:0;transform:translateY(16px)}}}',
       '@media(max-width:600px){nav{gap:14px;top:' + (an ? 48 : 14) + 'px;padding:8px 8px 8px 18px;max-width:calc(100% - 28px)}nav a:not(.c){display:none}nav .mq{font-size:18px;overflow:hidden;text-overflow:ellipsis}' +
         '.an{font-size:12px;padding:8px 12px}.art{background-image:url(' + artTel + ')}h1{font-size:' + Math.round(54 * ts) + 'px}.acc{font-size:17px}.hero{min-height:88vh}' +
@@ -278,7 +279,7 @@
       contact: '<div class="fin" id="contact"><h2>Une <em>question</em> ?</h2><p>Appelez-nous ou écrivez-nous, on vous répond vite.</p><span class="b b1" data-b="tel">' + appeler(e) + '</span><span class="b b2">Écrire un message</span></div>'
     };
     var corps = ordre(e).filter(function (x) { return cache.indexOf(x) < 0; }).map(function (x) { return blocs[x]; }).join('');
-    return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="' + RACINE + '"><title>' + esc(n) + '</title><style>' + css + '</style></head><body data-style="' + sk + '">' +
+    var html = '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="' + RACINE + '"><title>' + esc(n) + '</title><style>' + css + '</style></head><body data-style="' + sk + '">' +
       '<div style="position:relative">' + (an ? '<div class="an" data-b="an">' + esc(an) + '</div>' : '') +
       '<nav id="nav">' + marque + '<a href="#offre">' + M.section + '</a><a href="#infos">Horaires</a><a class="c" href="#contact">Nous contacter</a></nav>' + tete + '</div>' +
       '<div class="infos"><div><i></i>Ouvert aujourd’hui</div><div data-b="adresse">' + adresse(e) + '</div><div data-b="tel">' + appeler(e) + '</div></div>' +
@@ -287,6 +288,9 @@
       '<footer><b data-b="nom">' + esc(n) + '</b><span data-b="pied">' + pied(e) + '</span>' + (rs.length ? '<div class="rs">' + rs.map(function (x) { return '<a>' + RESEAUX[x] + '</a>'; }).join('') + '</div>' : '') + '</footer>' +
       (e.wa === '1' ? '<a class="wa" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>' : '') +
       '</body></html>';
+    // dans le simulateur : on touche un texte du site et on tape par-dessus (le titre, l'accroche, les prestations, l'histoire, le bandeau)
+    if (editable) html = html.replace(/data-b="(titre|acc|i[012][tdp]|h|an)"/g, 'data-b="$1" contenteditable="plaintext-only" spellcheck="false"');
+    return html;
   }
 
   /* Remplace seulement les textes (pendant la saisie) : pas de rechargement, pas de clignotement. */

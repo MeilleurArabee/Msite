@@ -103,6 +103,15 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
 .prestation { grid-template-columns: 1.1fr 1fr .6fr !important; }
 .field__input--prix { padding-inline: 10px; }
 
+/* ---------- outils : surprise, annuler, versions ---------- */
+.outils { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.outils .chip:disabled { opacity: .4; cursor: default; }
+.sim__astuce { margin: 0 0 20px; font-size: 13px; color: var(--ink-3); }
+.versions { display: grid; gap: 8px; margin: 0 0 16px; }
+.version { display: grid; grid-template-columns: 48px 1fr auto auto auto; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 13px; }
+.version i { width: 48px; height: 36px; border-radius: 8px; display: block; }
+.version span { display: grid; min-width: 0; } .version b { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .version small { color: var(--ink-3); }
+
 /* ---------- exemples, annuaire, préférences ---------- */
 .sim__exemples { margin: -12px 0 24px; font-size: 14px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .sim__ex { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; }

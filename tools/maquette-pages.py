@@ -9,7 +9,7 @@ import html, json, os
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
        "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "5"
+V = "6"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {
@@ -147,6 +147,14 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
       <h1 id="titre" class="sim__title">{h1}</h1>
       <p class="sim__lead">{lead}</p>
       <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
+      <div class="outils" role="toolbar" aria-label="Outils">
+        <button type="button" class="chip" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M4 17h3l3-3m4-4 3-3h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Surprenez-moi</button>
+        <button type="button" class="chip" id="annuler" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Annuler</button>
+        <button type="button" class="chip" id="garder">Garder cette version</button>
+        <button type="button" class="chip" id="mes-versions" aria-expanded="false" aria-controls="versions" hidden>Mes versions</button>
+      </div>
+      <div class="versions" id="versions" hidden></div>
+      <p class="sim__astuce">Astuce&nbsp;: touchez un texte du site dans l’aperçu pour le modifier directement.</p>
 
       <form class="sim__form" id="form" novalidate>
         <details class="etape" open>

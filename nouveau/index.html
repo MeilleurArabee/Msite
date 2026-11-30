@@ -7,7 +7,7 @@
   <meta name="description" content="Astelsia crée les sites des commerces de proximité, partout en France. Voyez votre maquette en 30 secondes, dans le style de votre choix, puis on construit le vrai site à prix fixe.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f6f1ea">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://astelsia.fr/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://astelsia.fr/">
@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/national/national.css?v=1">
+  <link rel="stylesheet" href="/assets/national/national.css?v=2">
 </head>
 <body>
   <a class="saut" href="#contenu">Aller au contenu</a>
@@ -66,14 +66,19 @@
             <option value="boucherie">Boucherie</option><option value="traiteur">Traiteur, épicerie</option><option value="bar">Bar, café</option>
             <option value="fleuriste">Fleuriste</option><option value="autre">Autre commerce</option>
           </select>
-          <button class="bouton" type="submit">Voir ma maquette</button>
+          <input type="hidden" name="s" id="essai-style" value="doree">
+          <button class="bouton" type="submit">Personnaliser ma maquette</button>
         </form>
-        <p class="une__note">Offerte et sans engagement · Aucune carte bancaire · Rien n’est enregistré</p>
+        <p class="une__note">Tapez, la maquette se dessine à côté · Offerte et sans engagement · Rien n’est enregistré</p>
       </div>
-      <div class="une__visuel" aria-hidden="true">
-        <figure class="ecran ecran--pc"><img src="/assets/national/pc-eau.webp" alt="" width="720" height="450"></figure>
-        <figure class="ecran ecran--pc ecran--2"><img src="/assets/national/pc-doree.webp" alt="" width="720" height="450"></figure>
-        <figure class="ecran ecran--tel"><img src="/assets/national/tel-rose.webp" alt="" width="360" height="613"></figure>
+      <div class="une__visuel">
+        <div class="direct" aria-label="Aperçu de votre site, en direct">
+          <figure class="ecran ecran--pc"><div class="ecran__vue"><iframe id="vue-pc" title="Votre site sur ordinateur" tabindex="-1" aria-hidden="true" loading="lazy"></iframe><img src="/assets/national/pc-doree.webp" alt="" width="720" height="450"></div></figure>
+          <figure class="ecran ecran--tel"><div class="ecran__vue ecran__vue--tel"><iframe id="vue-tel" title="Votre site sur téléphone" tabindex="-1" aria-hidden="true" loading="lazy"></iframe><img src="/assets/national/tel-doree.webp" alt="" width="360" height="613"></div></figure>
+        </div>
+        <div class="direct__styles" role="group" aria-label="Essayer un style">
+          <button type="button" data-s="doree" aria-pressed="true">Heure dorée</button><button type="button" data-s="eau" aria-pressed="false">Sous l’eau</button><button type="button" data-s="affiche" aria-pressed="false">Affiche</button><button type="button" data-s="bonbon" aria-pressed="false">Bonbon</button>
+        </div>
       </div>
     </section>
 
@@ -219,5 +224,7 @@
       <div><p class="pied__titre">Contact</p><a href="mailto:contact@astelsia.fr">contact@astelsia.fr</a><a href="tel:+33623672692">06 23 67 26 92</a><a href="https://wa.me/33623672692" rel="noopener">WhatsApp</a></div>
     </div>
   </footer>
+  <script src="/assets/maquette/site.js?v=6"></script>
+  <script src="/assets/national/national.js?v=1"></script>
 </body>
 </html>
