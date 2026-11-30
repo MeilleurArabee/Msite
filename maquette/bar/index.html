@@ -23,14 +23,13 @@
 <body data-metier="bar">
   <header class="top">
     <a class="top__logo" href="/">Astelsia</a>
-    <nav class="top__nav" aria-label="Navigation"><a href="/#formules">Formules</a><a href="/#contact">Contact</a></nav>
+    <nav class="top__nav" aria-label="Navigation"><a href="/#tarifs">Tarifs</a><a href="/#questions">Questions</a></nav>
   </header>
 
   <main class="sim">
     <section class="sim__panel" aria-labelledby="titre">
       <h1 id="titre" class="sim__title">Le site de votre bar, <em>sous vos yeux</em></h1>
-      <p class="sim__lead">Tapez son nom et votre ville&nbsp;: la maquette se dessine en direct, sur ordinateur et sur téléphone. Offerte, et sans engagement.</p>
-      <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
+      <p class="sim__lead">Tapez son nom, choisissez un style. C’est offert.</p>
       <div class="outils" role="toolbar" aria-label="Outils">
         <button type="button" class="chip" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M4 17h3l3-3m4-4 3-3h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Surprenez-moi</button>
         <button type="button" class="chip" id="annuler" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Annuler</button>
@@ -38,7 +37,6 @@
         <button type="button" class="chip" id="mes-versions" aria-expanded="false" aria-controls="versions" hidden>Mes versions</button>
       </div>
       <div class="versions" id="versions" hidden></div>
-      <p class="sim__astuce">Astuce&nbsp;: touchez un texte du site dans l’aperçu pour le modifier directement.</p>
 
       <form class="sim__form" id="form" novalidate>
         <details class="etape" open>
@@ -64,6 +62,7 @@
                 <input class="field__input" id="telephone" data-cle="tel" type="tel" maxlength="20" autocomplete="off" placeholder="06 12 34 56 78">
               </label>
             </div>
+            <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
           </div>
         </details>
 
@@ -162,16 +161,22 @@
           </div>
         </details>
 
-        <fieldset class="field sim__besoins">
-          <legend class="field__label">Ce qui compte pour vous <span class="field__opt">(facultatif)</span></legend>
+
+        <details class="etape">
+          <summary><span class="etape__n">6</span>Votre demande <span class="field__opt">(facultatif)</span></summary>
+          <div class="etape__corps">
+            <fieldset class="field sim__besoins">
+          <legend class="field__label">Ce qui compte pour vous</legend>
           <div class="chips" id="besoins"></div>
         </fieldset>
+            <fieldset class="field sim__reponse">
+              <legend class="field__label">Comment préférez-vous qu’on vous réponde&nbsp;?</legend>
+              <div class="chips" id="reponse"></div>
+            </fieldset>
+          </div>
+        </details>
       </form>
 
-      <fieldset class="field sim__reponse">
-        <legend class="field__label">Comment préférez-vous qu’on vous réponde&nbsp;?</legend>
-        <div class="chips" id="reponse"></div>
-      </fieldset>
 
       <div class="sim__actions">
         <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
@@ -184,8 +189,7 @@
         </a>
       </div>
       <p class="sim__alt"><button type="button" class="link" id="proche">Demander l’avis d’un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche pour ma vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
-      <p class="sim__pourquoi">Quand quelqu’un cherche <span id="cherche">« votre métier et votre ville »</span> sur Google, c’est un site comme celui-ci qui lui montre vos horaires, votre téléphone et vos photos, et lui donne envie de venir.</p>
-      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout. Seul le nom tapé interroge l’annuaire public des entreprises, pour retrouver votre commerce&nbsp;; rien n’est enregistré.</p>
+      <p class="sim__note">Offerte, sans engagement. Rien n’est enregistré.</p>
     </section>
 
     <section class="stage" aria-label="Aperçu de votre site">

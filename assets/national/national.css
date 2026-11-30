@@ -149,3 +149,20 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 }
 @media (max-width: 480px) { .essai { grid-template-columns: 1fr; } .essai .bouton { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* ---------- épuré (30/11, demande du gérant : « rangé comme Pinterest ») ---------- */
+.mur { columns: 4 220px; column-gap: 16px; }
+.tuile { display: block; break-inside: avoid; margin: 0 0 16px; position: relative; border-radius: 16px; overflow: hidden; text-decoration: none; }
+.tuile img { display: block; width: 100%; height: auto; transition: transform .4s var(--ease); }
+.tuile span { position: absolute; left: 12px; bottom: 12px; padding: 4px 12px; border-radius: 16px; background: rgba(255, 252, 248, .92); font-size: 14px; color: var(--encre); opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s var(--ease); }
+.tuile:hover img { transform: scale(1.03); } .tuile:hover span, .tuile:focus-visible span { opacity: 1; transform: none; }
+@media (hover: none) { .tuile span { opacity: 1; transform: none; } }
+.etapes { grid-template-columns: repeat(3, 1fr); }
+.tarif ul { margin-bottom: 0; }
+.tarifs__note { margin: 24px 0 0; font-size: 15px; color: var(--encre-2); text-align: center; }
+.pied__in { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 40px 32px; }
+.pied__in nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
+.pied__in nav a { margin: 0; }
+.pied__legal { width: 100%; margin: 0 !important; }
+@media (max-width: 720px) { .mur { columns: 2; column-gap: 12px; } .tuile { margin-bottom: 12px; } .etapes { grid-template-columns: 1fr; } .pied__in { padding: 32px 16px; } }
+@media (max-width: 720px) { .tuile:nth-child(n+9) { display: none; } }
