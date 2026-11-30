@@ -20,4 +20,11 @@
   var msg = 'Bonjour Astelsia, j’aimerais le site de ' + Q.nom(etat) + ' (' + M.mot.toLowerCase() + (v ? ' à ' + v : '') + '). Ma maquette : ' + Q.lien(etat, 'apercu');
   document.getElementById('veux').href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
   document.getElementById('modifier').href = '/maquette/?' + Q.lien(etat).split('?')[1];
+  // arrivé par le QR de l'affiche : ce sont les CLIENTS du commerçant ; pas de « Je veux ce site », juste qui l'a fait
+  if (q.get('vitrine') === '1') {
+    document.getElementById('info').innerHTML = 'Site en préparation · <a href="/maquette/">Astelsia</a>';
+    document.getElementById('modifier').hidden = true;
+    var b = document.getElementById('veux'); b.textContent = 'Créer le mien'; b.href = '/maquette/'; b.removeAttribute('target');
+    b.className = 'btn btn--quiet btn--petit';
+  }
 })();

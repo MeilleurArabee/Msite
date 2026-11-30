@@ -8,8 +8,8 @@ import html, json, os
 
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
-       "frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "2"
+       "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
+V = "3"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {
@@ -146,12 +146,15 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
     <section class="sim__panel" aria-labelledby="titre">
       <h1 id="titre" class="sim__title">{h1}</h1>
       <p class="sim__lead">{lead}</p>
+      <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
 
       <form class="sim__form" id="form" novalidate>
-        <label class="field">
-          <span class="field__label">Nom du commerce</span>
-          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="organization" placeholder="Ex. : Le Fournil" enterkeyhint="next">
-        </label>
+        <div class="field field--nom">
+          <label class="field__label" for="nom">Nom du commerce</label>
+          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="off" placeholder="Ex. : Le Fournil" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+          <ul class="suggestions" id="suggestions" role="listbox" aria-label="Commerces trouvés dans l’annuaire public" hidden></ul>
+          <span class="field__hint field__hint--ok" id="trouve" role="status"></span>
+        </div>
         <label class="field">
           <span class="field__label">Métier</span>
           <select class="field__input" id="metier" name="m"></select>
@@ -179,6 +182,11 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
         </fieldset>
       </form>
 
+      <fieldset class="field sim__reponse">
+        <legend class="field__label">Comment préférez-vous qu’on vous réponde&nbsp;?</legend>
+        <div class="chips" id="reponse"></div>
+      </fieldset>
+
       <div class="sim__actions">
         <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -189,8 +197,9 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
           <span>Voir en grand</span>
         </a>
       </div>
-      <p class="sim__alt"><button type="button" class="link" id="partager">Partager</button><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
-      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
+      <p class="sim__alt"><button type="button" class="link" id="proche">Demander l’avis d’un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche pour ma vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__pourquoi">Quand quelqu’un cherche <span id="cherche">« votre métier et votre ville »</span> sur Google, c’est un site comme celui-ci qui lui montre vos horaires, votre téléphone et vos photos, et lui donne envie de venir.</p>
+      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout. Seul le nom tapé interroge l’annuaire public des entreprises, pour retrouver votre commerce&nbsp;; rien n’est enregistré.</p>
     </section>
 
     <section class="stage" aria-label="Aperçu de votre site">
@@ -198,6 +207,7 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
         <div class="stage__bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">votre-commerce.fr</span></div>
         <div class="stage__screen stage__screen--pc"><iframe id="pc" title="Votre site sur ordinateur" tabindex="-1" aria-hidden="true"></iframe></div>
       </div>
+      <div class="revelation" id="revelation" hidden aria-hidden="true"><ol><li>Votre nom</li><li>Votre métier</li><li>Vos couleurs</li><li>Vos photos</li></ol></div>
       <div class="stage__phone">
         <div class="stage__screen stage__screen--tel"><iframe id="tel" title="Votre site sur téléphone" tabindex="-1" aria-hidden="true"></iframe></div>
       </div>
@@ -257,7 +267,7 @@ def main():
         '\n  <meta name="robots" content="noindex">') + f"""<body class="apercu">
   <iframe id="site" class="apercu__site" title="Votre site"></iframe>
   <div class="apercu__barre" role="region" aria-label="Maquette Astelsia">
-    <span class="apercu__info">Maquette offerte par <a href="/">Astelsia</a></span>
+    <span class="apercu__info" id="info">Maquette offerte par <a href="/">Astelsia</a></span>
     <a class="btn btn--quiet btn--petit" id="modifier" href="/maquette/">Modifier</a>
     <a class="btn btn--primary btn--petit" id="veux" href="#" target="_blank" rel="noopener">Je veux ce site</a>
   </div>
@@ -266,7 +276,29 @@ def main():
 </body>
 </html>
 """)
-    print("Pages :", 2 + len(PAGES), "→ urls pour le sitemap :")
+    ecrire(os.path.join(racine, "affiche", "index.html"), tete("Affiche pour votre vitrine — Astelsia", "Une affiche A4 à imprimer, avec le QR code de votre futur site.", "/maquette/affiche/",
+        '\n  <meta name="robots" content="noindex">\n  <link rel="stylesheet" href="/assets/maquette/affiche.css?v=' + V + '">') + f"""<body class="affiche-page">
+  <div class="affiche__outils">
+    <a class="btn btn--quiet btn--petit" id="retour" href="/maquette/">Retour</a>
+    <button class="btn btn--primary btn--petit" type="button" id="imprimer">Imprimer l’affiche</button>
+  </div>
+  <article class="affiche" id="affiche">
+    <div class="affiche__photo" id="photo"></div>
+    <div class="affiche__corps">
+      <p class="affiche__sur" id="sur">Bientôt en ligne</p>
+      <h1 class="affiche__nom" id="nom"></h1>
+      <p class="affiche__lieu" id="lieu"></p>
+      <div class="affiche__qr"><div id="qr"></div><p>Scannez pour découvrir<br>notre futur site</p></div>
+    </div>
+    <p class="affiche__pied">Site imaginé avec Astelsia · astelsia.fr</p>
+  </article>
+  <script src="/assets/maquette/site.js?v={V}"></script>
+  <script src="/assets/maquette/vendor/qrcode.js?v={V}"></script>
+  <script src="/assets/maquette/affiche.js?v={V}"></script>
+</body>
+</html>
+""")
+    print("Pages :", 3 + len(PAGES), "→ urls pour le sitemap :")
     print(json.dumps(["/maquette/"] + [f"/maquette/{s}/" for s in PAGES], ensure_ascii=False))
 
 

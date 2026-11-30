@@ -68,7 +68,11 @@
   function nom(e) { return (e.n || '').trim() || metier(e).exemple; }
   function titre(n) { var m = esc(n).split(' '); return m.length < 2 ? m[0] : m.slice(0, -1).join(' ') + ' <em>' + m[m.length - 1] + '</em>'; }
   function lieu(e) { var v = (e.v || '').trim(); return v ? metier(e).mot + ' à ' + esc(v) : metier(e).mot; }
-  function adresse(e) { var v = (e.v || '').trim(); return v ? 'Centre-ville, ' + esc(v) : 'Votre adresse ici'; }
+  function adresse(e) {   // la vraie adresse si le commerce a été trouvé dans l'annuaire public, sinon une adresse indicative
+    var v = (e.v || '').trim();
+    if ((e.r || '').trim()) return esc(e.r.trim()) + (v ? ', ' + esc(v) : '');
+    return v ? 'Centre-ville, ' + esc(v) : 'Votre adresse ici';
+  }
   function pied(e) { var v = (e.v || '').trim(); return v ? metier(e).mot + ' · ' + esc(v) : metier(e).mot; }
 
   /* Le site complet. pleinEcran : l'aperçu en grand (on peut le parcourir) ; sinon une vignette dans le simulateur. */
@@ -152,13 +156,23 @@
     if ((e.v || '').trim()) q.set('v', e.v.trim());
     if (e.a) q.set('a', e.a);
     if (e.p) q.set('p', e.p);
+    if ((e.r || '').trim()) q.set('r', e.r.trim());
     return 'https://astelsia.fr/maquette/' + (cible === 'apercu' ? 'apercu/' : '') + '?' + q.toString();
   }
   function depuisAdresse(q, defaut) {
     var e = { n: (q.get('n') || '').slice(0, 34), v: (q.get('v') || '').slice(0, 34), m: METIERS[q.get('m')] ? q.get('m') : (defaut || 'coiffure'),
-      a: AMBIANCES[q.get('a')] ? q.get('a') : '', p: Math.max(0, parseInt(q.get('p'), 10) || 0) };
+      a: AMBIANCES[q.get('a')] ? q.get('a') : '', p: Math.max(0, parseInt(q.get('p'), 10) || 0), r: (q.get('r') || '').slice(0, 60) };
     return e;
   }
 
-  window.Maquette = { METIERS: METIERS, AMBIANCES: AMBIANCES, page: page, textes: textes, lien: lien, nom: nom, metier: metier, slug: slug, depuisAdresse: depuisAdresse };
+  /* Code d'activité officiel (NAF) → métier du simulateur */
+  function depuisNaf(naf) {
+    var n = String(naf || '').replace(/\./g, '').toUpperCase();
+    var t = { '9602A': 'coiffure', '9602B': 'beaute', '9604Z': 'beaute', '5610A': 'restaurant', '5610B': 'restaurant', '5610C': 'snack', '5621Z': 'traiteur',
+      '5630Z': 'bar', '1071C': 'boulangerie', '4724Z': 'boulangerie', '1071D': 'patisserie', '4722Z': 'boucherie', '1013B': 'boucherie', '4776Z': 'fleuriste',
+      '4729Z': 'traiteur', '4711B': 'traiteur' };
+    return t[n] || '';
+  }
+
+  window.Maquette = { depuisNaf: depuisNaf, METIERS: METIERS, AMBIANCES: AMBIANCES, page: page, textes: textes, lien: lien, nom: nom, metier: metier, slug: slug, depuisAdresse: depuisAdresse };
 })();

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Affiche pour votre vitrine — Astelsia</title>
+  <meta name="description" content="Une affiche A4 à imprimer, avec le QR code de votre futur site.">
+  <meta name="theme-color" content="#f4ece2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="canonical" href="https://astelsia.fr/maquette/affiche/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astelsia.fr/maquette/affiche/">
+  <meta property="og:title" content="Affiche pour votre vitrine — Astelsia">
+  <meta property="og:description" content="Une affiche A4 à imprimer, avec le QR code de votre futur site.">
+  <meta property="og:image" content="https://astelsia.fr/assets/og.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=3">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/assets/maquette/affiche.css?v=3">
+</head>
+<body class="affiche-page">
+  <div class="affiche__outils">
+    <a class="btn btn--quiet btn--petit" id="retour" href="/maquette/">Retour</a>
+    <button class="btn btn--primary btn--petit" type="button" id="imprimer">Imprimer l’affiche</button>
+  </div>
+  <article class="affiche" id="affiche">
+    <div class="affiche__photo" id="photo"></div>
+    <div class="affiche__corps">
+      <p class="affiche__sur" id="sur">Bientôt en ligne</p>
+      <h1 class="affiche__nom" id="nom"></h1>
+      <p class="affiche__lieu" id="lieu"></p>
+      <div class="affiche__qr"><div id="qr"></div><p>Scannez pour découvrir<br>notre futur site</p></div>
+    </div>
+    <p class="affiche__pied">Site imaginé avec Astelsia · astelsia.fr</p>
+  </article>
+  <script src="/assets/maquette/site.js?v=3"></script>
+  <script src="/assets/maquette/vendor/qrcode.js?v=3"></script>
+  <script src="/assets/maquette/affiche.js?v=3"></script>
+</body>
+</html>

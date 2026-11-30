@@ -176,6 +176,11 @@ Le gérant veut, à la fin de chaque message, une courte astuce comme sur un éc
 - Site en ligne visé « partout en France » (titre, description, JSON-LD areaServed France). Search Console active (compte Google Astelsia), indexation de l'accueil demandée le 29/11. Seule l'accueil est dans `sitemap.xml` : CGV, mentions et démos sont en noindex exprès.
 - Prochaines étapes : fiche Google Business Profile « Astelsia » ; mention « Site réalisé par Astelsia » en pied de page des sites clients.
 
+## Simulateur « Votre maquette » (30/11, issu du Conseil ; sur la branche, en ligne seulement après « mets en ligne »)
+- `astelsia.fr/maquette/` + 13 pages par métier (`/maquette/coiffeur/`… avec un guide « ce que le site doit montrer », pour Google) + `/maquette/apercu/` (site complet en plein écran ; `&vitrine=1` = version pour les clients du commerçant) + `/maquette/affiche/` (affiche A4 « Bientôt en ligne » avec QR code). Pages générées par `tools/maquette-pages.py` (le relancer après modification) ; moteur `assets/maquette/site.js`, interface `simulateur.js`.
+- Le commerçant tape nom/métier/ville (ou le retrouve dans l'annuaire public recherche-entreprises.api.gouv.fr : seule requête sortante, rien d'enregistré), choisit une ambiance, met SA photo (reste dans son appareil), coche ce qui compte pour lui et comment on lui répond ; « Je veux ce site » = WhatsApp vers le numéro public avec tout ça + le lien de sa maquette. Aucun cookie ni mesure : on compte les messages WhatsApp.
+- Refusé dans les idées du Conseil (trompeur) : fausses étapes de fabrication, chiffres inventés (« 140 clients perdus »), certificat « premier commerçant connecté », compteur de confrères, géolocalisation IP et commerces voisins publiés sans accord, clone du site d'un concurrent.
+
 ## À faire plus tard (quand Astelsia aura grandi)
 
 - Réserver les variantes du nom de domaine d'Astelsia (astelsia.com…).

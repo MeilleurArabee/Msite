@@ -6,7 +6,7 @@
   <title>Site pour pizzeria : voyez le vôtre en direct — Astelsia</title>
   <meta name="description" content="Créez la maquette du site de votre pizzeria en 30 secondes : votre nom, votre ville, vos couleurs. Offerte, sans engagement, partout en France.">
   <meta name="theme-color" content="#f4ece2">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://astelsia.fr/maquette/pizzeria/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://astelsia.fr/maquette/pizzeria/">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=2">
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=3">
 </head>
 <body data-metier="pizzeria">
   <header class="top">
@@ -29,12 +29,15 @@
     <section class="sim__panel" aria-labelledby="titre">
       <h1 id="titre" class="sim__title">Le site de votre pizzeria, <em>sous vos yeux</em></h1>
       <p class="sim__lead">Tapez son nom et votre ville&nbsp;: la maquette se dessine en direct, sur ordinateur et sur téléphone. Offerte, et sans engagement.</p>
+      <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
 
       <form class="sim__form" id="form" novalidate>
-        <label class="field">
-          <span class="field__label">Nom du commerce</span>
-          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="organization" placeholder="Ex. : Le Fournil" enterkeyhint="next">
-        </label>
+        <div class="field field--nom">
+          <label class="field__label" for="nom">Nom du commerce</label>
+          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="off" placeholder="Ex. : Le Fournil" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+          <ul class="suggestions" id="suggestions" role="listbox" aria-label="Commerces trouvés dans l’annuaire public" hidden></ul>
+          <span class="field__hint field__hint--ok" id="trouve" role="status"></span>
+        </div>
         <label class="field">
           <span class="field__label">Métier</span>
           <select class="field__input" id="metier" name="m"></select>
@@ -62,6 +65,11 @@
         </fieldset>
       </form>
 
+      <fieldset class="field sim__reponse">
+        <legend class="field__label">Comment préférez-vous qu’on vous réponde&nbsp;?</legend>
+        <div class="chips" id="reponse"></div>
+      </fieldset>
+
       <div class="sim__actions">
         <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -72,8 +80,9 @@
           <span>Voir en grand</span>
         </a>
       </div>
-      <p class="sim__alt"><button type="button" class="link" id="partager">Partager</button><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
-      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
+      <p class="sim__alt"><button type="button" class="link" id="proche">Demander l’avis d’un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche pour ma vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__pourquoi">Quand quelqu’un cherche <span id="cherche">« votre métier et votre ville »</span> sur Google, c’est un site comme celui-ci qui lui montre vos horaires, votre téléphone et vos photos, et lui donne envie de venir.</p>
+      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout. Seul le nom tapé interroge l’annuaire public des entreprises, pour retrouver votre commerce&nbsp;; rien n’est enregistré.</p>
     </section>
 
     <section class="stage" aria-label="Aperçu de votre site">
@@ -81,6 +90,7 @@
         <div class="stage__bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">votre-commerce.fr</span></div>
         <div class="stage__screen stage__screen--pc"><iframe id="pc" title="Votre site sur ordinateur" tabindex="-1" aria-hidden="true"></iframe></div>
       </div>
+      <div class="revelation" id="revelation" hidden aria-hidden="true"><ol><li>Votre nom</li><li>Votre métier</li><li>Vos couleurs</li><li>Vos photos</li></ol></div>
       <div class="stage__phone">
         <div class="stage__screen stage__screen--tel"><iframe id="tel" title="Votre site sur téléphone" tabindex="-1" aria-hidden="true"></iframe></div>
       </div>
@@ -104,7 +114,7 @@
   <footer class="bas">
     <p>Astelsia crée des sites pour les commerces, partout en France · <a href="/mentions-legales.html">Mentions légales</a></p>
   </footer>
-  <script src="/assets/maquette/site.js?v=2"></script>
-  <script src="/assets/maquette/simulateur.js?v=2"></script>
+  <script src="/assets/maquette/site.js?v=3"></script>
+  <script src="/assets/maquette/simulateur.js?v=3"></script>
 </body>
 </html>
