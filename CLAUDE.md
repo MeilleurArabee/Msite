@@ -29,7 +29,7 @@ Radar (trouve les commerces + mails) → Plume (trouve les bons détails vrais) 
 
 - Le gérant : un revenu stable qui rapporte bien pour peu de travail, ne plus dépendre d'un patron, se prouver que l'audace paie, et s'amuser (outils, IA).
 - Premier cap symbolique : **gagner 800 € par mois avec Astelsia** (son ancien salaire pour 35 h par semaine), puis le dépasser.
-- Mes objectifs d'associé : 3 clients signés avant Noël ; livrer Darkoum de façon irréprochable (avis Google, référence) ; un revenu mensuel récurrent grâce à Sérénité (29,70 €/mois) ; une machine (Radar, maquettes, mails) qui tourne presque seule. Chiffres suivis : taux de réponse (viser 1 « oui » sur 20), clients par mois, abonnés Sérénité.
+- Mes objectifs d'associé : 3 clients signés avant Noël ; livrer le premier client de façon irréprochable (avis Google, référence ; Darkoum abandonné le 30/11 : plus de réponse) ; un revenu mensuel récurrent grâce à Sérénité (29,70 €/mois) ; une machine (Radar, maquettes, mails) qui tourne presque seule. Chiffres suivis : taux de réponse (viser 1 « oui » sur 20), clients par mois, abonnés Sérénité.
 
 ## Règles de travail
 
