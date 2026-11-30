@@ -166,3 +166,18 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 .pied__legal { width: 100%; margin: 0 !important; }
 @media (max-width: 720px) { .mur { columns: 2; column-gap: 12px; } .tuile { margin-bottom: 12px; } .etapes { grid-template-columns: 1fr; } .pied__in { padding: 32px 16px; } }
 @media (max-width: 720px) { .tuile:nth-child(n+9) { display: none; } }
+.tarifs__garantie { margin: 32px 0 0; text-align: center; font: 400 24px/1.3 var(--serif); }
+.tarifs__garantie b { font-weight: 400; font-style: italic; color: var(--prune); }
+/* bouton fixe sur téléphone, après le premier écran */
+.flotte { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: var(--encre); color: #fffaf4; text-decoration: none; font-weight: 500; box-shadow: 0 12px 32px -12px rgba(35, 24, 47, .5); transition: opacity .25s, transform .25s var(--ease); }
+.flotte.cache { opacity: 0; transform: translateY(16px); pointer-events: none; }
+@media (min-width: 721px) { .flotte { display: none; } }
+/* apparition douce, une seule fois */
+@media (prefers-reduced-motion: no-preference) {
+  .monte { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+  .monte.vu { opacity: 1; transform: none; }
+}
+/* petit secret : le logo */
+.logo.tilt { animation: tilt .5s var(--ease); }
+@keyframes tilt { 30% { transform: rotate(-6deg) scale(1.06); } 70% { transform: rotate(4deg); } }
+@media (max-width: 720px) { .tete .bouton { display: none; } }

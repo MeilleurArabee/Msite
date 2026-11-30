@@ -26,6 +26,34 @@
       ecrire();
     });
   });
+
+  // la galerie garde le nom et le métier tapés
+  function liensGalerie() { document.querySelectorAll('.tuile').forEach(function (a) { var u = new URL(a.href, location.href); if (etat.n) u.searchParams.set('n', etat.n); else u.searchParams.delete('n'); u.searchParams.set('m', etat.m); a.href = u.pathname + u.search; }); }
+  nom.addEventListener('input', liensGalerie); met.addEventListener('change', liensGalerie);
+  // bouton fixe sur téléphone : visible après le premier écran, caché sur la bande finale
+  var flotte = document.getElementById('flotte'), une = document.querySelector('.une'), fin = document.querySelector('.fin');
+  if (flotte && 'IntersectionObserver' in window) {
+    flotte.hidden = false; flotte.classList.add('cache'); var vus = { une: true, fin: false };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vus[e.target === une ? 'une' : 'fin'] = e.isIntersecting; }); flotte.classList.toggle('cache', vus.une || vus.fin); });
+    io.observe(une); if (fin) io.observe(fin);
+  }
+  // apparition douce des blocs, une seule fois
+  if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var blocs = document.querySelectorAll('.bloc__tete, .tuile, .etapes li, .tarif, .faq, .fin__in');
+    var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io2.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    blocs.forEach(function (b) { b.classList.add('monte'); io2.observe(b); });
+  }
+  // petit secret : trois touches rapides sur le logo = un style au hasard dans l'aperçu
+  var logo = document.querySelector('.tete .logo'), touches = [];
+  if (logo && Q.STYLES) logo.addEventListener('click', function (ev) {
+    var t = Date.now(); touches = touches.filter(function (x) { return t - x < 700; }); touches.push(t);
+    if (location.pathname === '/' || location.pathname === '/index.html' || location.pathname.indexOf('/nouveau') === 0) ev.preventDefault();
+    if (touches.length >= 3) {
+      touches = []; var cles = Object.keys(Q.STYLES).filter(function (k) { return k !== etat.s; });
+      etat.s = sty.value = cles[Math.floor(Math.random() * cles.length)]; pret = true; ecrire();
+      logo.classList.remove('tilt'); void logo.offsetWidth; logo.classList.add('tilt');
+    }
+  });
   window.addEventListener('resize', echelle); echelle();
   // la page s'ouvre avec une image (rapide) ; le vrai aperçu se branche dès qu'on tape ou qu'on choisit un style
   if ('requestIdleCallback' in window) requestIdleCallback(function () { pret = true; ecrire(); }); else setTimeout(function () { pret = true; ecrire(); }, 1200);
