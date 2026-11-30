@@ -9,7 +9,7 @@ import html, json, os
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
        "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "7"
+V = "8"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {
@@ -125,7 +125,7 @@ def tete(titre, desc, canon, extra=""):
   <meta property="og:url" content="https://astelsia.fr{canon}">
   <meta property="og:title" content="{html.escape(titre)}">
   <meta property="og:description" content="{html.escape(desc)}">
-  <meta property="og:image" content="https://astelsia.fr/assets/og.jpg">
+  <meta property="og:image" content="https://astelsia.fr/assets/og-site.jpg">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
@@ -140,14 +140,13 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
     return tete(titre, desc, canon) + f"""<body data-metier="{metier}">
   <header class="top">
     <a class="top__logo" href="/">Astelsia</a>
-    <nav class="top__nav" aria-label="Navigation"><a href="/#formules">Formules</a><a href="/#contact">Contact</a></nav>
+    <nav class="top__nav" aria-label="Navigation"><a href="/#tarifs">Tarifs</a><a href="/#questions">Questions</a></nav>
   </header>
 
   <main class="sim">
     <section class="sim__panel" aria-labelledby="titre">
       <h1 id="titre" class="sim__title">{h1}</h1>
       <p class="sim__lead">{lead}</p>
-      <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
       <div class="outils" role="toolbar" aria-label="Outils">
         <button type="button" class="chip" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l10 10h3M4 17h3l3-3m4-4 3-3h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Surprenez-moi</button>
         <button type="button" class="chip" id="annuler" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Annuler</button>
@@ -155,7 +154,6 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
         <button type="button" class="chip" id="mes-versions" aria-expanded="false" aria-controls="versions" hidden>Mes versions</button>
       </div>
       <div class="versions" id="versions" hidden></div>
-      <p class="sim__astuce">Astuce&nbsp;: touchez un texte du site dans l’aperçu pour le modifier directement.</p>
 
       <form class="sim__form" id="form" novalidate>
         <details class="etape" open>
@@ -181,6 +179,7 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
                 <input class="field__input" id="telephone" data-cle="tel" type="tel" maxlength="20" autocomplete="off" placeholder="06 12 34 56 78">
               </label>
             </div>
+            <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
           </div>
         </details>
 
@@ -279,16 +278,22 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
           </div>
         </details>
 
-        <fieldset class="field sim__besoins">
-          <legend class="field__label">Ce qui compte pour vous <span class="field__opt">(facultatif)</span></legend>
+
+        <details class="etape">
+          <summary><span class="etape__n">6</span>Votre demande <span class="field__opt">(facultatif)</span></summary>
+          <div class="etape__corps">
+            <fieldset class="field sim__besoins">
+          <legend class="field__label">Ce qui compte pour vous</legend>
           <div class="chips" id="besoins"></div>
         </fieldset>
+            <fieldset class="field sim__reponse">
+              <legend class="field__label">Comment préférez-vous qu’on vous réponde&nbsp;?</legend>
+              <div class="chips" id="reponse"></div>
+            </fieldset>
+          </div>
+        </details>
       </form>
 
-      <fieldset class="field sim__reponse">
-        <legend class="field__label">Comment préférez-vous qu’on vous réponde&nbsp;?</legend>
-        <div class="chips" id="reponse"></div>
-      </fieldset>
 
       <div class="sim__actions">
         <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
@@ -300,9 +305,8 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
           <span>Voir en grand</span>
         </a>
       </div>
-      <p class="sim__alt"><button type="button" class="link" id="proche">Demander l’avis d’un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche pour ma vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
-      <p class="sim__pourquoi">Quand quelqu’un cherche <span id="cherche">« votre métier et votre ville »</span> sur Google, c’est un site comme celui-ci qui lui montre vos horaires, votre téléphone et vos photos, et lui donne envie de venir.</p>
-      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout. Seul le nom tapé interroge l’annuaire public des entreprises, pour retrouver votre commerce&nbsp;; rien n’est enregistré.</p>
+      <p class="sim__alt"><button type="button" class="link" id="proche">Montrer à un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__note">Offerte, sans engagement. Rien n’est enregistré.</p>
     </section>
 
     <section class="stage" aria-label="Aperçu de votre site">
@@ -334,7 +338,6 @@ def guide(slug, votre, points):
     <ol class="guide__liste">
 {lis}
     </ol>
-    <p class="guide__fin">La maquette ci-dessus est un premier jet. Le vrai site reprend vos photos, vos textes et vos horaires, et il est à votre nom.</p>
     <nav class="guide__autres" aria-label="Autres métiers"><span>Autres métiers :</span> {autres}</nav>
   </section>
 """
@@ -350,14 +353,14 @@ def main():
     # la page principale
     ecrire(os.path.join(racine, "index.html"), simulateur(
         "coiffure", "Le site de votre commerce, <em>sous vos yeux</em>",
-        "Tapez son nom, votre métier et votre ville&nbsp;: la maquette se dessine en direct. Elle est offerte, et sans engagement.",
+        "Tapez son nom, choisissez un style. C’est offert.",
         "", "/maquette/", "Votre maquette de site offerte, en direct — Astelsia",
         "Tapez le nom de votre commerce, votre métier et votre ville : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte et sans engagement."))
     # une page par métier
     for slug, (cle, votre, points) in PAGES.items():
         ecrire(os.path.join(racine, slug, "index.html"), simulateur(
             cle, f"Le site de votre {html.escape(votre)}, <em>sous vos yeux</em>",
-            "Tapez son nom et votre ville&nbsp;: la maquette se dessine en direct, sur ordinateur et sur téléphone. Offerte, et sans engagement.",
+            "Tapez son nom, choisissez un style. C’est offert.",
             guide(slug, votre, points), f"/maquette/{slug}/",
             f"Site pour {votre} : voyez le vôtre en direct — Astelsia",
             f"Créez la maquette du site de votre {votre} en 30 secondes : votre nom, votre ville, vos couleurs. Offerte, sans engagement, partout en France."))
