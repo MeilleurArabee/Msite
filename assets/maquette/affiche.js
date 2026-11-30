@@ -3,13 +3,14 @@
 (function () {
   'use strict';
   var Q = window.Maquette, q = new URLSearchParams(location.search), e = Q.depuisAdresse(q);
-  var M = Q.metier(e), A = Q.AMBIANCES[e.a] || Q.AMBIANCES[M.ambiance], v = (e.v || '').trim();
+  var M = Q.metier(e), A = Q.palette(e), S = Q.style(e), v = (e.v || '').trim();
   var photo = '';
   if (q.get('photo') === '1') { try { photo = localStorage.getItem('astelsia-photo') || ''; } catch (x) {} }
-  photo = photo || ('/assets/maquette/photos/' + M.photos[(e.p || 0) % M.photos.length] + '.webp');
+  photo = photo || (S.art[0] ? Q.ART + S.art[0] + '.webp' : '/assets/maquette/photos/' + M.photos[(e.p || 0) % M.photos.length] + '.webp');
+  if (!S.art[0] && !S.photo && !photo.startsWith('data:')) photo = '';
   var r = document.documentElement.style;
   r.setProperty('--a-fond', A.fond); r.setProperty('--a-encre', A.encre); r.setProperty('--a-accent', A.accent); r.setProperty('--a-teinte', A.teinte);
-  document.getElementById('photo').style.backgroundImage = 'url("' + photo + '")';
+  document.getElementById('photo').style.background = photo ? 'center / cover no-repeat url("' + photo + '")' : 'linear-gradient(170deg,#ffe2cc,#ffd0e1 45%,#e4d6ff)';
   document.getElementById('nom').textContent = Q.nom(e);
   document.getElementById('lieu').textContent = M.mot + (v ? ' · ' + v : '');
   document.title = 'Affiche — ' + Q.nom(e);

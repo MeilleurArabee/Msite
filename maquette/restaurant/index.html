@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=4">
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=5">
 </head>
 <body data-metier="restaurant">
   <header class="top">
@@ -61,16 +61,26 @@
         <details class="etape">
           <summary><span class="etape__n">2</span>Le style</summary>
           <div class="etape__corps">
+            <div class="field">
+              <span class="field__label">Choisissez un style</span>
+              <div class="styles" id="styles" role="radiogroup" aria-label="Styles"></div>
+            </div>
             <fieldset class="field">
-              <legend class="field__label">Ambiance</legend>
-              <div class="swatches" id="ambiances"></div>
-              <label class="couleur"><input type="color" id="couleur" value="#8a5fb0"><span>Ou votre couleur</span></label>
+              <legend class="field__label">Couleur</legend>
+              <div class="photos">
+                <label class="couleur"><input type="color" id="couleur" value="#8a5fb0"><span>Votre couleur</span></label>
+                <button class="chip" type="button" id="couleur-style">Couleurs du style</button>
+              </div>
             </fieldset>
             <fieldset class="field"><legend class="field__label">Police des titres</legend><div class="chips" data-un="f" data-liste="POLICES"></div></fieldset>
             <fieldset class="field"><legend class="field__label">Mise en page</legend><div class="chips" data-un="l" data-liste="MISES"></div></fieldset>
             <div class="field__duo">
-              <fieldset class="field"><legend class="field__label">Coins</legend><div class="chips" data-un="k" data-choix='[["","Arrondis"],["droit","Droits"]]'></div></fieldset>
-              <fieldset class="field"><legend class="field__label">Fond</legend><div class="chips" data-un="o" data-choix='[["","Clair"],["sombre","Sombre"]]'></div></fieldset>
+              <fieldset class="field"><legend class="field__label">Coins</legend><div class="chips" data-un="k" data-choix='[["","Du style"],["rond","Arrondis"],["droit","Droits"]]'></div></fieldset>
+              <fieldset class="field"><legend class="field__label">Fond</legend><div class="chips" data-un="o" data-choix='[["","Du style"],["clair","Clair"],["sombre","Sombre"]]'></div></fieldset>
+            </div>
+            <div class="field__duo">
+              <fieldset class="field"><legend class="field__label">Taille du titre</legend><div class="chips" data-un="ts" data-choix='[["","Normale"],["s","Petite"],["l","Grande"]]'></div></fieldset>
+              <fieldset class="field"><legend class="field__label">Apparition animée</legend><div class="chips" data-un="anim" data-choix='[["","Oui"],["non","Non"]]'></div></fieldset>
             </div>
           </div>
         </details>
@@ -82,8 +92,15 @@
               <span class="field__label">Photo principale</span>
               <div class="photos">
                 <label class="chip chip--file"><input type="file" id="ma-photo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre ma photo</label>
-                <button class="chip" type="button" id="autre-photo">Autre photo</button>
+                <button class="chip" type="button" id="autre-photo">Retirer ma photo</button>
                 <span class="photos__ok" id="ma-photo-nom" role="status"></span>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label">Galerie <span class="field__opt">(jusqu’à 4 photos)</span></span>
+              <div class="photos">
+                <label class="chip chip--file"><input type="file" id="ma-galerie" accept="image/*" multiple><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z M4 15l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Ajouter des photos</label>
+                <span class="photos__ok" id="galerie-nb" role="status"></span>
               </div>
             </div>
             <div class="field">
@@ -93,7 +110,7 @@
                 <button class="chip" type="button" id="sans-logo" hidden>Retirer le logo</button>
               </div>
             </div>
-            <span class="field__hint">Vos photos restent dans votre téléphone, rien n’est envoyé.</span>
+            <span class="field__hint">Vos photos restent dans votre téléphone, rien n’est envoyé. Sans photo, le site prend le fond du style choisi.</span>
           </div>
         </details>
 
@@ -109,6 +126,17 @@
               <div class="prestations" id="prestations"></div>
             </div>
             <label class="field">
+              <span class="field__label">Votre histoire <span class="field__opt">(facultatif, ajoute une section)</span></span>
+              <textarea class="field__input field__input--long" id="histoire" data-cle="h" maxlength="400" rows="3" placeholder="Ex. : Après 10 ans chez les autres, j’ai ouvert mon salon pour…"></textarea>
+            </label>
+            <div class="field">
+              <span class="field__label">Votre note Google <span class="field__opt">(la vraie, si vous en avez une)</span></span>
+              <div class="field__duo">
+                <input class="field__input" id="note" inputmode="decimal" maxlength="3" placeholder="Note, ex. : 4,8" aria-label="Note Google">
+                <input class="field__input" id="nb-avis" inputmode="numeric" maxlength="5" placeholder="Nombre d’avis" aria-label="Nombre d’avis">
+              </div>
+            </div>
+            <label class="field">
               <span class="field__label">Bandeau d’annonce <span class="field__opt">(facultatif)</span></span>
               <input class="field__input" id="annonce" data-cle="an" maxlength="80" placeholder="Ex. : Ouvert le dimanche matin">
             </label>
@@ -118,9 +146,10 @@
         <details class="etape">
           <summary><span class="etape__n">5</span>Les rubriques</summary>
           <div class="etape__corps">
-            <fieldset class="field"><legend class="field__label">À afficher</legend><div class="chips" data-cache="x" data-liste="RUBRIQUES"></div></fieldset>
+            <fieldset class="field"><legend class="field__label">À afficher, dans cet ordre</legend><ol class="ordre" id="ordre"></ol></fieldset>
             <fieldset class="field"><legend class="field__label">Vos réseaux</legend><div class="chips" data-plusieurs="rs" data-liste="RESEAUX"></div></fieldset>
             <fieldset class="field"><legend class="field__label">Vous êtes aussi sur</legend><div class="chips" data-plusieurs="pl" data-liste="PLATEFORMES"></div></fieldset>
+            <fieldset class="field"><legend class="field__label">Bouton WhatsApp flottant</legend><div class="chips" data-un="wa" data-choix='[["","Non"],["1","Oui"]]'></div></fieldset>
           </div>
         </details>
 
@@ -179,7 +208,7 @@
   <footer class="bas">
     <p>Astelsia crée des sites pour les commerces, partout en France · <a href="/mentions-legales.html">Mentions légales</a></p>
   </footer>
-  <script src="/assets/maquette/site.js?v=4"></script>
-  <script src="/assets/maquette/simulateur.js?v=4"></script>
+  <script src="/assets/maquette/site.js?v=5"></script>
+  <script src="/assets/maquette/simulateur.js?v=5"></script>
 </body>
 </html>

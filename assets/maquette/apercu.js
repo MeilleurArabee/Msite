@@ -7,6 +7,8 @@
   var etat = Q.depuisAdresse(q);
   if (q.get('photo') === '1') { try { etat.maPhoto = localStorage.getItem('astelsia-photo') || ''; } catch (e) {} }
   if (q.get('logo') === '1') { try { etat.logo = localStorage.getItem('astelsia-logo') || ''; } catch (e) {} }
+  etat.galerie = [];
+  if (q.get('galerie') === '1') { try { etat.galerie = JSON.parse(localStorage.getItem('astelsia-galerie') || '[]'); } catch (e) {} }
   var f = document.getElementById('site');
   document.title = Q.nom(etat) + ' — maquette Astelsia';
   f.srcdoc = Q.page(etat, true);
