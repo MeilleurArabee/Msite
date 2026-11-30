@@ -1,9 +1,65 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Plan du site pour Google. Les pages d'exemple (demo/) et les mentions légales
-     ne sont volontairement pas indexées : elles n'apparaissent pas ici. -->
+<!-- Plan du site pour Google : l'accueil, le simulateur et ses pages par métier.
+     Volontairement absents (noindex) : aperçu, affiche, ancien accueil, CGV, mentions, démos. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://astelsia.fr/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/coiffeur/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/barbier/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/institut-de-beaute/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/restaurant/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/pizzeria/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/snack/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/creperie/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/boulangerie/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/patisserie/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/boucherie/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/traiteur/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/bar/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://astelsia.fr/maquette/fleuriste/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
 </urlset>

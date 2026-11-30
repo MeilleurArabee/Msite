@@ -1,0 +1,63 @@
+/* Astelsia — les appareils de l'aperçu (30/11, demande du gérant : « comme un téléphone dernier cri, et un PC avec des détails »).
+   Dessinés en CSS (aucune image, aucune marque) ; tailles en unités de conteneur (cqw) pour rester justes à toutes les tailles. */
+
+/* ================= Téléphone ================= */
+/* le conteneur (pour les unités cqw) est le PARENT du téléphone : sinon ses propres coins seraient calculés sur la fenêtre */
+.stage__phone, .direct__tel, .appareil-tel { container-type: inline-size; }
+.tel { --cadre: linear-gradient(145deg, #4a4a52 0%, #1c1c21 38%, #34343b 62%, #121216 100%); --bord: #0b0b0d;
+  position: relative; aspect-ratio: 390 / 844; border-radius: 15.5cqw; padding: 1.8cqw; background: var(--cadre);
+  box-shadow: 0 0 0 .35cqw rgba(255, 255, 255, .08) inset, 0 30px 60px -24px rgba(20, 12, 30, .55), 0 12px 24px -12px rgba(20, 12, 30, .35); }
+.tel--naturel { --cadre: linear-gradient(145deg, #d9d3c9 0%, #9c958b 40%, #c9c2b6 62%, #7d776e 100%); }
+.tel--blanc { --cadre: linear-gradient(145deg, #f4f3f1 0%, #c9c8c6 40%, #ecebea 62%, #b3b2b0 100%); }
+.tel__lunette { position: absolute; inset: 1.8cqw; border-radius: 13.9cqw; background: var(--bord); }
+.tel__ecran { position: absolute; inset: 3.9cqw; border-radius: 11.8cqw; overflow: hidden; background: #000; }
+.tel__ecran iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+/* boutons sur la tranche */
+.tel__bt { position: absolute; width: .9cqw; border-radius: .5cqw; background: var(--cadre); box-shadow: 0 0 0 .2cqw rgba(0, 0, 0, .25) inset; }
+.tel__bt--action { left: -.75cqw; top: 22%; height: 6.5cqw; }
+.tel__bt--haut { left: -.75cqw; top: 30.5%; height: 12cqw; }
+.tel__bt--bas { left: -.75cqw; top: 39%; height: 12cqw; }
+.tel__bt--marche { right: -.75cqw; top: 33%; height: 19cqw; }
+/* barre d'état + îlot */
+.tel__statut { position: absolute; z-index: 3; top: 0; left: 0; right: 0; height: 12.6cqw; padding: 0 7.5cqw 0 9.5cqw; display: flex; align-items: center; justify-content: space-between;
+  color: #fff; font: 600 3.9cqw/1 -apple-system, 'Manrope', system-ui, sans-serif; letter-spacing: .02em; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .28), rgba(0, 0, 0, 0)); }
+.tel__statut--sombre { color: #111; background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0)); }
+.tel__icones { display: inline-flex; align-items: center; gap: 1.4cqw; }
+.tel__icones svg { height: 3cqw; width: auto; display: block; }
+.tel__ile { position: absolute; z-index: 4; top: 2.9cqw; left: 50%; width: 31cqw; height: 9.2cqw; margin-left: -15.5cqw; border-radius: 5cqw; background: #000; pointer-events: none; }
+.tel__ile::after { content: ''; position: absolute; right: 3.2cqw; top: 2.9cqw; width: 3.4cqw; height: 3.4cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #2b3550 0, #0b0d16 60%); }
+/* barre d'adresse du navigateur, en bas, et barre d'accueil */
+.tel__safari { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 19cqw; padding: 2.6cqw 4cqw 0; pointer-events: none;
+  background: rgba(246, 245, 243, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: .25cqw solid rgba(0, 0, 0, .06); }
+.tel__adresse { display: flex; align-items: center; justify-content: center; gap: 1.4cqw; height: 9.4cqw; border-radius: 3.4cqw; background: rgba(255, 255, 255, .95); box-shadow: 0 .4cqw 1.6cqw rgba(0, 0, 0, .08);
+  font: 500 3.6cqw/1 -apple-system, 'Manrope', system-ui, sans-serif; color: #1c1c1e; white-space: nowrap; overflow: hidden; }
+.tel__adresse svg { width: 2.6cqw; height: auto; flex: none; }
+.tel__barre { position: absolute; z-index: 5; left: 50%; bottom: 1.8cqw; width: 35cqw; height: 1.3cqw; margin-left: -17.5cqw; border-radius: 1cqw; background: #111; pointer-events: none; }
+
+/* ================= Ordinateur portable ================= */
+.ordi { position: relative; container-type: inline-size; }
+.ordi__ecran { position: relative; border-radius: 2.2cqw 2.2cqw .6cqw .6cqw; padding: 1.6cqw 1.6cqw 2cqw; background: linear-gradient(180deg, #1d1c21, #0f0e12);
+  box-shadow: 0 0 0 .18cqw #4a4950 inset, 0 0 0 .3cqw #2a292e; }
+.ordi__camera { position: absolute; top: 0; left: 50%; width: 9cqw; height: 1.6cqw; margin-left: -4.5cqw; border-radius: 0 0 .9cqw .9cqw; background: #0f0e12; z-index: 2; }
+.ordi__camera::after { content: ''; position: absolute; left: 50%; top: .45cqw; width: .6cqw; height: .6cqw; margin-left: -.3cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #33405c, #0b0d16 70%); }
+.ordi__fenetre { position: relative; border-radius: .9cqw; overflow: hidden; background: #fff; }
+.ordi__barre { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.6cqw; height: 4.6cqw; padding: 0 1.4cqw; background: #ecebe9; border-bottom: .1cqw solid rgba(0, 0, 0, .08);
+  font: 500 1.15cqw/1 -apple-system, 'Manrope', system-ui, sans-serif; color: #3c3c43; }
+.ordi__feux { display: inline-flex; gap: .7cqw; } .ordi__feux i { width: 1.1cqw; height: 1.1cqw; border-radius: 50%; background: #ff5f57; display: block; } .ordi__feux i:nth-child(2) { background: #febc2e; } .ordi__feux i:nth-child(3) { background: #28c840; }
+.ordi__milieu { display: flex; align-items: center; gap: 1cqw; min-width: 0; }
+.ordi__onglet { display: inline-flex; align-items: center; gap: .7cqw; max-width: 30%; padding: .8cqw 1.2cqw; border-radius: .7cqw; background: #fff; box-shadow: 0 .1cqw .3cqw rgba(0, 0, 0, .08); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ordi__onglet i { width: 1.2cqw; height: 1.2cqw; border-radius: .3cqw; background: var(--fav, #6b3f8f); flex: none; }
+.ordi__adresse { flex: 1; display: flex; align-items: center; justify-content: center; gap: .6cqw; min-width: 0; height: 2.8cqw; border-radius: .8cqw; background: rgba(0, 0, 0, .05); color: #1c1c1e; white-space: nowrap; overflow: hidden; }
+.ordi__adresse svg { width: 1cqw; height: auto; flex: none; opacity: .7; }
+.ordi__actions { display: inline-flex; gap: 1.2cqw; opacity: .55; } .ordi__actions svg { width: 1.5cqw; height: auto; display: block; }
+.ordi__vue { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+.ordi__vue iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.ordi__charniere { position: relative; height: 1.1cqw; margin: 0 -1.2cqw; border-radius: 0 0 .6cqw .6cqw; background: linear-gradient(180deg, #d6d5d9 0%, #a9a8ad 55%, #7c7b80 100%); }
+.ordi__charniere::after { content: ''; position: absolute; left: 50%; top: 0; width: 14cqw; height: .55cqw; margin-left: -7cqw; border-radius: 0 0 .8cqw .8cqw; background: linear-gradient(180deg, #8f8e93, #b9b8bd); }
+.ordi__socle { height: 1.1cqw; margin: 0 -5cqw; border-radius: 0 0 50% 50% / 0 0 100% 100%; background: linear-gradient(180deg, #c9c8cc, #8d8c91); box-shadow: 0 24px 40px -18px rgba(20, 12, 30, .55); }
+
+/* inclinaison douce qui suit la souris (ordinateur et souris seulement, jamais si l'appareil demande moins d'animations) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .incline { transition: transform .5s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; will-change: transform; }
+}
