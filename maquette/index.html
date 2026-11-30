@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Votre maquette de site offerte — Astelsia</title>
+  <meta name="description" content="Tapez le nom de votre commerce, votre métier et votre ville : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte et sans engagement.">
+  <meta name="theme-color" content="#f4ece2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="canonical" href="https://astelsia.fr/maquette/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astelsia.fr/maquette/">
+  <meta property="og:title" content="Votre maquette de site offerte, en direct">
+  <meta property="og:description" content="Le nom de votre commerce, votre métier, votre ville : voyez votre futur site se dessiner sous vos yeux.">
+  <meta property="og:image" content="https://astelsia.fr/assets/og.jpg">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/maquette/simulateur.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <a class="top__logo" href="../">Astelsia</a>
+    <nav class="top__nav" aria-label="Navigation"><a href="../#formules">Formules</a><a href="../#contact">Contact</a></nav>
+  </header>
+
+  <main class="sim">
+    <section class="sim__panel" aria-labelledby="titre">
+      <h1 id="titre" class="sim__title">Le site de votre commerce, <em>sous vos yeux</em></h1>
+      <p class="sim__lead">Tapez son nom, votre métier et votre ville&nbsp;: la maquette se dessine en direct. Elle est offerte, et sans engagement.</p>
+
+      <form class="sim__form" id="form" novalidate>
+        <label class="field">
+          <span class="field__label">Nom du commerce</span>
+          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="organization" placeholder="Ex. : Le Fournil" enterkeyhint="next">
+        </label>
+        <label class="field">
+          <span class="field__label">Métier</span>
+          <select class="field__input" id="metier" name="m"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Ville</span>
+          <input class="field__input" id="ville" name="v" type="text" maxlength="34" autocomplete="address-level2" placeholder="Ex. : Lorient" enterkeyhint="done">
+        </label>
+        <fieldset class="field field--swatches">
+          <legend class="field__label">Ambiance</legend>
+          <div class="swatches" id="ambiances"></div>
+        </fieldset>
+      </form>
+
+      <div class="sim__actions">
+        <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Je veux ce site</span>
+        </a>
+        <button class="btn btn--quiet" id="partager" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12 4 4m-4-4-4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Partager</span>
+        </button>
+      </div>
+      <p class="sim__alt"><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien de ma maquette</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__note">Maquette indicative. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
+    </section>
+
+    <section class="stage" aria-label="Aperçu de votre site">
+      <div class="stage__pc">
+        <div class="stage__bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">votre-commerce.fr</span></div>
+        <div class="stage__screen stage__screen--pc"><iframe id="pc" title="Votre site sur ordinateur" tabindex="-1" aria-hidden="true"></iframe></div>
+      </div>
+      <div class="stage__phone">
+        <div class="stage__screen stage__screen--tel"><iframe id="tel" title="Votre site sur téléphone" tabindex="-1" aria-hidden="true"></iframe></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bas">
+    <p>Astelsia crée des sites pour les commerces, partout en France · <a href="../mentions-legales.html">Mentions légales</a></p>
+  </footer>
+  <script src="../assets/maquette/simulateur.js?v=1"></script>
+</body>
+</html>

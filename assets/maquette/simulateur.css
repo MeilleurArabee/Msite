@@ -1,0 +1,105 @@
+/* Astelsia — page « Votre maquette » (simulateur).
+   Direction : chrome calme couleur papier et prune (la marque), une seule pièce forte : la maquette.
+   Grille de 4 px, deux graisses, aucune lueur. */
+@font-face { font-family: 'Fraunces'; src: url(../fonts/fraunces.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url(../fonts/fraunces-italic.woff2) format('woff2'); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url(../fonts/manrope.woff2) format('woff2'); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --paper: #f4ece2;
+  --paper-2: #ece1d4;
+  --card: #fbf7f1;
+  --ink: #2d1b3f;
+  --ink-2: rgba(45, 27, 63, .72);
+  --ink-3: rgba(45, 27, 63, .52);
+  --line: rgba(45, 27, 63, .10);
+  --accent: #6b3f8f;
+  --peach: #ffc98a;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.5 var(--sans); }
+a { color: inherit; }
+
+/* ---------- en-tête ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 16px 32px; max-width: 1440px; margin: 0 auto; }
+.top__logo { font: 500 24px/1 var(--serif); text-decoration: none; letter-spacing: -.01em; }
+.top__nav { display: flex; gap: 24px; font-size: 15px; }
+.top__nav a { color: var(--ink-2); text-decoration: none; }
+.top__nav a:hover { color: var(--ink); }
+
+/* ---------- mise en page ---------- */
+.sim { display: grid; grid-template-columns: minmax(320px, 400px) 1fr; gap: 48px; align-items: start; max-width: 1440px; margin: 0 auto; padding: 16px 32px 48px; }
+.sim__title { font: 400 44px/1.08 var(--serif); letter-spacing: -.02em; margin: 8px 0 16px; }
+.sim__title em { font-style: italic; color: var(--accent); }
+.sim__lead { color: var(--ink-2); margin: 0 0 28px; font-size: 17px; }
+
+/* ---------- formulaire ---------- */
+.sim__form { display: grid; gap: 16px; }
+.field { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.field__label { font-size: 14px; font-weight: 500; color: var(--ink-2); padding: 0; }
+.field__input { font: 400 17px/1.3 var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; height: 48px; width: 100%; appearance: none; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%232d1b3f' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 20px; padding-right: 44px; }
+.field__input::placeholder { color: var(--ink-3); }
+.field__input:focus { outline: none; border-color: rgba(107, 63, 143, .5); box-shadow: 0 0 0 4px rgba(107, 63, 143, .12); }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 8px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); font: 500 14px/1 var(--sans); color: var(--ink-2); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease); }
+.swatch i { width: 24px; height: 24px; border-radius: 12px; display: block; }
+.swatch[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- actions ---------- */
+.sim__actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 26px; font: 500 16px/1 var(--sans); text-decoration: none; cursor: pointer; border: 0; transition: transform .2s var(--ease), background-color .2s var(--ease); }
+.btn svg { width: 18px; height: 18px; }
+.btn--primary { background: var(--ink); color: #fff8f2; }
+.btn--primary:hover { background: #3a2350; }
+.btn--quiet { background: transparent; color: var(--ink); border: 1px solid rgba(45, 27, 63, .2); }
+.btn--quiet:hover { background: var(--paper-2); }
+.btn:active { transform: scale(.98); }
+.sim__alt { font-size: 14px; color: var(--ink-3); margin: 16px 0 0; }
+.sim__alt a, .link { color: var(--ink-2); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(45, 27, 63, .3); }
+.sim__copied { margin-left: 8px; color: var(--accent); }
+.sim__note { font-size: 14px; color: var(--ink-3); margin: 24px 0 0; max-width: 360px; }
+
+/* ---------- la scène : ordinateur + téléphone ---------- */
+.stage { position: sticky; top: 16px; padding: 24px 0 56px; }
+.stage__pc { position: relative; width: 84%; max-width: 860px; border-radius: 16px; background: #1d1626; padding: 0 8px 8px; box-shadow: 0 24px 48px -24px rgba(45, 27, 63, .45); }
+.stage__bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; }
+.stage__bar i { width: 10px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .18); }
+.stage__bar span { margin-left: 12px; font-size: 12px; color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .08); border-radius: 8px; padding: 4px 12px; flex: 0 1 280px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.stage__screen { position: relative; overflow: hidden; background: #fff; }
+.stage__screen--pc { aspect-ratio: 16 / 10; border-radius: 8px; }
+.stage__screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+.stage__phone { position: absolute; right: 0; bottom: 8px; width: 27%; max-width: 232px; border-radius: 36px; background: #1d1626; padding: 8px; box-shadow: 0 24px 48px -16px rgba(45, 27, 63, .5); }
+.stage__screen--tel { aspect-ratio: 390 / 800; border-radius: 28px; }
+
+/* ---------- pied ---------- */
+.bas { max-width: 1440px; margin: 0 auto; padding: 24px 32px 40px; font-size: 14px; color: var(--ink-3); }
+.bas a { color: var(--ink-2); }
+
+/* ---------- téléphone ---------- */
+@media (max-width: 900px) {
+  .top { padding: 16px 20px; }
+  .top__nav { gap: 16px; }
+  .sim { grid-template-columns: 1fr; gap: 8px; padding: 0 20px 32px; }
+  .sim__title { font-size: 34px; }
+  .sim__lead { margin-bottom: 20px; }
+  /* l'aperçu reste visible en haut pendant qu'on tape */
+  .stage { position: sticky; top: 0; z-index: 5; order: -1; padding: 8px 0 24px; background: var(--paper); }
+  .stage::after { content: ''; position: absolute; left: -20px; right: -20px; bottom: 0; height: 1px; background: var(--line); }
+  .sim__panel { order: 1; }
+  .stage__pc { width: 86%; border-radius: 12px; padding: 0 5px 5px; }
+  .stage__bar { height: 22px; } .stage__bar i { width: 7px; height: 7px; } .stage__bar span { font-size: 10px; padding: 2px 8px; }
+  .stage__phone { right: 0; bottom: 12px; width: 27%; border-radius: 20px; padding: 4px; }
+  .stage__screen--tel { border-radius: 18px; }
+  .sim__title { margin-top: 0; }
+  .btn { flex: 1 1 auto; }
+  .bas { padding: 16px 20px 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
