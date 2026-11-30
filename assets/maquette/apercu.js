@@ -11,7 +11,7 @@
   if (q.get('galerie') === '1') { try { etat.galerie = JSON.parse(localStorage.getItem('astelsia-galerie') || '[]'); } catch (e) {} }
   var f = document.getElementById('site');
   document.title = Q.nom(etat) + ' — maquette Astelsia';
-  f.srcdoc = Q.page(etat, true);
+  f.srcdoc = Q.page(etat, true).replace('</head>', '<style>body{padding-bottom:96px}</style></head>'); // la barre du bas ne cache jamais la fin du site
   // la barre de navigation du site devient blanche quand on descend (comme un vrai site)
   f.addEventListener('load', function () {
     try {

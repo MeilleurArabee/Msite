@@ -9,7 +9,7 @@ import html, json, os
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
        "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "7"
+V = "8"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {
@@ -305,7 +305,7 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
           <span>Voir en grand</span>
         </a>
       </div>
-      <p class="sim__alt"><button type="button" class="link" id="proche">Demander l’avis d’un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche pour ma vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__alt"><button type="button" class="link" id="proche">Montrer à un proche</button><span aria-hidden="true"> · </span><a id="affiche" href="#" target="_blank" rel="noopener">Affiche vitrine</a><span aria-hidden="true"> · </span><a id="mail" href="#">Par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
       <p class="sim__note">Offerte, sans engagement. Rien n’est enregistré.</p>
     </section>
 
@@ -338,7 +338,6 @@ def guide(slug, votre, points):
     <ol class="guide__liste">
 {lis}
     </ol>
-    <p class="guide__fin">La maquette ci-dessus est un premier jet. Le vrai site reprend vos photos, vos textes et vos horaires, et il est à votre nom.</p>
     <nav class="guide__autres" aria-label="Autres métiers"><span>Autres métiers :</span> {autres}</nav>
   </section>
 """
