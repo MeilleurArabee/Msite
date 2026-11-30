@@ -51,15 +51,12 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 .essai .bouton { height: 48px; border-radius: 12px; }
 .une__note { margin: 16px 0 0; font-size: 14px; color: var(--encre-3); }
 .une__visuel { display: grid; gap: 16px; }
-.direct { position: relative; padding-right: 12%; }
-.ecran { margin: 0; border-radius: 14px; overflow: hidden; background: #1d1626; padding: 6px; box-shadow: 0 32px 64px -32px rgba(35, 24, 47, .55); }
-.ecran__vue { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 9px; background: var(--papier-2); }
-.ecran__vue--tel { aspect-ratio: 390 / 664; border-radius: 21px; }
-.ecran__vue iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity .4s var(--ease); }
-.ecran__vue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s var(--ease); }
-.ecran__vue.vivant iframe { opacity: 1; } .ecran__vue.vivant img { opacity: 0; }
-.ecran--pc { width: 100%; }
-.ecran--tel { position: absolute; right: 0; bottom: -24px; width: 27%; border-radius: 26px; padding: 5px; }
+.direct { position: relative; padding: 0 10% 8% 0; }
+.direct__pc { width: 100%; }
+.direct__tel { position: absolute; right: 0; bottom: 0; width: 28%; }
+.repli { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity .4s var(--ease); }
+.vivant .repli { opacity: 0; }
+.ordi__vue iframe, .tel__ecran iframe { opacity: 0; transition: opacity .4s var(--ease); } .vivant iframe { opacity: 1; }
 .direct__styles { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
 .direct__styles button { height: 36px; padding: 0 16px; border-radius: 18px; border: 1px solid var(--trait); background: var(--carte); font: 500 14px/1 var(--sans); color: var(--encre-2); cursor: pointer; }
 .direct__styles button[aria-pressed="true"] { border-color: var(--encre); color: var(--encre); }

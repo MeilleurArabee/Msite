@@ -151,15 +151,14 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
 
 /* ---------- la scène : ordinateur + téléphone ---------- */
 .stage { position: sticky; top: 16px; padding: 24px 0 56px; }
-.stage__pc { position: relative; width: 84%; max-width: 860px; border-radius: 16px; background: #1d1626; padding: 0 8px 8px; box-shadow: 0 24px 48px -24px rgba(45, 27, 63, .45); }
-.stage__bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; }
-.stage__bar i { width: 10px; height: 10px; border-radius: 5px; background: rgba(255, 255, 255, .18); }
-.stage__bar span { margin-left: 12px; font-size: 12px; color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .08); border-radius: 8px; padding: 4px 12px; flex: 0 1 280px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.stage__screen { position: relative; overflow: hidden; background: #fff; }
-.stage__screen--pc { aspect-ratio: 16 / 10; border-radius: 8px; }
-.stage__screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
-.stage__phone { position: absolute; right: 0; bottom: 8px; width: 27%; max-width: 232px; border-radius: 36px; background: #1d1626; padding: 8px; box-shadow: 0 24px 48px -16px rgba(45, 27, 63, .5); }
-.stage__screen--tel { aspect-ratio: 390 / 800; border-radius: 28px; }
+.stage__pc { position: relative; width: 82%; max-width: 860px; }
+.stage__screen--pc { aspect-ratio: 16 / 10; }
+.stage__phone { position: absolute; right: 0; bottom: 40px; width: 25%; max-width: 230px; }
+.stage__options { display: flex; align-items: center; gap: 8px; margin-top: 40px; font-size: 13px; color: var(--ink-3); }
+.stage__options button { width: 28px; height: 28px; border-radius: 14px; border: 1px solid var(--line); padding: 3px; background: var(--card); cursor: pointer; }
+.stage__options button[aria-pressed="true"] { border-color: var(--ink); }
+.stage__options i { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.p-noir { background: linear-gradient(145deg, #4a4a52, #121216); } .p-naturel { background: linear-gradient(145deg, #d9d3c9, #7d776e); } .p-blanc { background: linear-gradient(145deg, #fff, #b3b2b0); }
 
 /* ---------- guide par métier ---------- */
 .guide { max-width: 1440px; margin: 0 auto; padding: 48px 32px 24px; border-top: 1px solid var(--line); }
@@ -197,10 +196,9 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
   .stage { position: sticky; top: 0; z-index: 5; order: -1; padding: 8px 0 24px; background: var(--paper); }
   .stage::after { content: ''; position: absolute; left: -20px; right: -20px; bottom: 0; height: 1px; background: var(--line); }
   .sim__panel { order: 1; }
-  .stage__pc { width: 86%; border-radius: 12px; padding: 0 5px 5px; }
-  .stage__bar { height: 22px; } .stage__bar i { width: 7px; height: 7px; } .stage__bar span { font-size: 10px; padding: 2px 8px; }
-  .stage__phone { right: 0; bottom: 12px; width: 27%; border-radius: 20px; padding: 4px; }
-  .stage__screen--tel { border-radius: 18px; }
+  .stage__pc { width: 84%; }
+  .stage__phone { right: 0; bottom: 34px; width: 26%; }
+  .stage__options { margin-top: 24px; }
   .sim__title { margin-top: 0; }
   .field__duo { grid-template-columns: 1fr; }
   .prestation { grid-template-columns: 1fr 1fr !important; } .prestation .field__input--prix { grid-column: span 2; }
@@ -222,7 +220,7 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
   .btn--quiet { border-color: rgba(244, 236, 226, .25); }
   .chip[aria-pressed="true"], .swatch[aria-pressed="true"] { background: #2e2340; }
   select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23f4ece2' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
-  .stage__pc, .stage__phone, .revelation { background: #0d0912; }
+  .revelation { background: #0d0912; }
   .apercu__barre { background: rgba(36, 27, 48, .94); }
 }
 @media (prefers-reduced-motion: reduce) {

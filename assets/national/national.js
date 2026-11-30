@@ -8,8 +8,16 @@
   function echelle() {
     cadres.forEach(function (f, k) { var s = f.parentElement.clientWidth / largeurs[k]; f.style.width = largeurs[k] + 'px'; f.style.height = (f.parentElement.clientHeight / s) + 'px'; f.style.transform = 'scale(' + s + ')'; });
   }
-  function ecrire() { cadres.forEach(function (f) { f.srcdoc = Q.page(etat, false); f.onload = function () { f.parentElement.classList.add('vivant'); }; }); }
-  nom.addEventListener('input', function () { etat.n = nom.value; if (!pret) { pret = true; ecrire(); } else cadres.forEach(function (f) { try { Q.textes(f.contentDocument, etat); } catch (e) {} }); });
+  function appareils() {
+    var dom = (Q.slug(Q.nom(etat)) || 'votre-commerce') + '.fr';
+    document.querySelectorAll('.domaine').forEach(function (x) { x.textContent = dom; });
+    document.querySelectorAll('.onglet').forEach(function (x) { x.textContent = Q.nom(etat); });
+    document.querySelectorAll('.ordi__onglet i').forEach(function (x) { x.style.background = Q.palette(etat).accent; });
+    var st = document.getElementById('statut-accueil'); if (st) st.classList.toggle('tel__statut--sombre', !Q.statutBlanc(etat));
+    var h = new Date(); document.querySelectorAll('.tel__heure').forEach(function (x) { x.textContent = h.getHours() + ':' + String(h.getMinutes()).padStart(2, '0'); });
+  }
+  function ecrire() { cadres.forEach(function (f, k) { f.srcdoc = Q.page(etat, false, false, k ? 50 : 0); f.onload = function () { f.parentElement.classList.add('vivant'); }; }); appareils(); }
+  nom.addEventListener('input', function () { etat.n = nom.value; if (!pret) { pret = true; ecrire(); } else { cadres.forEach(function (f) { try { Q.textes(f.contentDocument, etat); } catch (e) {} }); appareils(); } });
   met.addEventListener('change', function () { etat.m = met.value; ecrire(); });
   document.querySelectorAll('.direct__styles button').forEach(function (b) {
     b.addEventListener('click', function () {

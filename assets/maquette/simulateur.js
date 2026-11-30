@@ -25,10 +25,35 @@
 
   /* ---------- Aperçus ---------- */
   var cadres = [$('pc'), $('tel')], largeurs = [1280, 390];
-  function ecrire() { cadres.forEach(function (f) { f.srcdoc = Q.page(etat, false, true); }); }
+  function ecrire() { cadres.forEach(function (f, k) { f.srcdoc = Q.page(etat, false, true, k ? 50 : 0); }); appareils(); }   // téléphone : le menu passe sous l'îlot
+
+  /* ---------- Les appareils : barre d'état, îlot, onglet et adresse à son nom ---------- */
+  function appareils() {
+    var dom = (Q.slug(Q.nom(etat)) || 'votre-commerce') + '.fr', A = Q.palette(etat);
+    document.querySelectorAll('.domaine').forEach(function (x) { x.textContent = dom; });
+    document.querySelectorAll('.onglet').forEach(function (x) { x.textContent = Q.nom(etat); });
+    document.querySelectorAll('.ordi__onglet i').forEach(function (x) { x.style.background = A.accent; });
+    var st = $('statut'); if (st) st.classList.toggle('tel__statut--sombre', !Q.statutBlanc(etat));
+    var h = new Date(); document.querySelectorAll('.tel__heure').forEach(function (x) { x.textContent = h.getHours() + ':' + String(h.getMinutes()).padStart(2, '0'); });
+  }
+  document.querySelectorAll('[data-tel]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('appareil-tel').className = 'tel' + (b.dataset.tel ? ' tel--' + b.dataset.tel : '');
+      document.querySelectorAll('[data-tel]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  // inclinaison douce des appareils qui suit la souris (jamais au toucher, jamais si l'appareil demande moins d'animations)
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+    var scene = document.querySelector('.stage'), inc = document.querySelectorAll('.incline');
+    scene.addEventListener('pointermove', function (ev) {
+      var r = scene.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      inc.forEach(function (el, k) { el.style.transform = 'perspective(1400px) rotateY(' + (x * (k ? 7 : 4)).toFixed(2) + 'deg) rotateX(' + (-y * (k ? 5 : 3)).toFixed(2) + 'deg)'; });
+    });
+    scene.addEventListener('pointerleave', function () { inc.forEach(function (el) { el.style.transform = ''; }); });
+  }
   function textes() {
     cadres.forEach(function (f) { try { Q.textes(f.contentDocument, etat); } catch (e) {} });
-    $('url').textContent = (Q.slug(Q.nom(etat)) || 'votre-commerce') + '.fr';
+    appareils();
   }
   cadres.forEach(function (f) { f.addEventListener('load', function () { textes(); brancherEdition(f); }); });
 
@@ -49,7 +74,7 @@
         var c = $('prestations').children[n].children; c[j].value = v[j];
       }
       try { Q.textes(autre.contentDocument, etat); } catch (e) {}
-      $('url').textContent = (Q.slug(Q.nom(etat)) || 'votre-commerce') + '.fr';
+      appareils();
       bientot();
     });
   }
