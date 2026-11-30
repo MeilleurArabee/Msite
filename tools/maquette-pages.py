@@ -9,7 +9,7 @@ import html, json, os
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
        "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "3"
+V = "4"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {
@@ -149,34 +149,99 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
       <p class="sim__exemples"><span>Pas d’idée&nbsp;? Essayez avec</span> <span class="sim__ex" id="exemples"></span></p>
 
       <form class="sim__form" id="form" novalidate>
-        <div class="field field--nom">
-          <label class="field__label" for="nom">Nom du commerce</label>
-          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="off" placeholder="Ex. : Le Fournil" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
-          <ul class="suggestions" id="suggestions" role="listbox" aria-label="Commerces trouvés dans l’annuaire public" hidden></ul>
-          <span class="field__hint field__hint--ok" id="trouve" role="status"></span>
-        </div>
-        <label class="field">
-          <span class="field__label">Métier</span>
-          <select class="field__input" id="metier" name="m"></select>
-        </label>
-        <label class="field">
-          <span class="field__label">Ville</span>
-          <input class="field__input" id="ville" name="v" type="text" maxlength="34" autocomplete="address-level2" placeholder="Ex. : Lorient" enterkeyhint="done">
-        </label>
-        <fieldset class="field">
-          <legend class="field__label">Ambiance</legend>
-          <div class="swatches" id="ambiances"></div>
-        </fieldset>
-        <div class="field">
-          <span class="field__label">Photo</span>
-          <div class="photos">
-            <label class="chip chip--file"><input type="file" id="ma-photo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre ma photo</label>
-            <button class="chip" type="button" id="autre-photo">Autre photo</button>
-            <span class="photos__ok" id="ma-photo-nom" role="status"></span>
+        <details class="etape" open>
+          <summary><span class="etape__n">1</span>Votre commerce</summary>
+          <div class="etape__corps">
+            <div class="field field--nom">
+              <label class="field__label" for="nom">Nom du commerce</label>
+              <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="off" placeholder="Ex. : Le Fournil" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+              <ul class="suggestions" id="suggestions" role="listbox" aria-label="Commerces trouvés dans l’annuaire public" hidden></ul>
+              <span class="field__hint field__hint--ok" id="trouve" role="status"></span>
+            </div>
+            <label class="field">
+              <span class="field__label">Métier</span>
+              <select class="field__input" id="metier" name="m"></select>
+            </label>
+            <div class="field__duo">
+              <label class="field">
+                <span class="field__label">Ville</span>
+                <input class="field__input" id="ville" name="v" type="text" maxlength="34" autocomplete="address-level2" placeholder="Ex. : Lorient" enterkeyhint="next">
+              </label>
+              <label class="field">
+                <span class="field__label">Téléphone <span class="field__opt">(facultatif)</span></span>
+                <input class="field__input" id="telephone" data-cle="tel" type="tel" maxlength="20" autocomplete="off" placeholder="06 12 34 56 78">
+              </label>
+            </div>
           </div>
-          <span class="field__hint">Votre vitrine, vos plats, votre salon. La photo reste dans votre téléphone, rien n’est envoyé.</span>
-        </div>
-        <fieldset class="field">
+        </details>
+
+        <details class="etape">
+          <summary><span class="etape__n">2</span>Le style</summary>
+          <div class="etape__corps">
+            <fieldset class="field">
+              <legend class="field__label">Ambiance</legend>
+              <div class="swatches" id="ambiances"></div>
+              <label class="couleur"><input type="color" id="couleur" value="#8a5fb0"><span>Ou votre couleur</span></label>
+            </fieldset>
+            <fieldset class="field"><legend class="field__label">Police des titres</legend><div class="chips" data-un="f" data-liste="POLICES"></div></fieldset>
+            <fieldset class="field"><legend class="field__label">Mise en page</legend><div class="chips" data-un="l" data-liste="MISES"></div></fieldset>
+            <div class="field__duo">
+              <fieldset class="field"><legend class="field__label">Coins</legend><div class="chips" data-un="k" data-choix='[["","Arrondis"],["droit","Droits"]]'></div></fieldset>
+              <fieldset class="field"><legend class="field__label">Fond</legend><div class="chips" data-un="o" data-choix='[["","Clair"],["sombre","Sombre"]]'></div></fieldset>
+            </div>
+          </div>
+        </details>
+
+        <details class="etape">
+          <summary><span class="etape__n">3</span>Photos et logo</summary>
+          <div class="etape__corps">
+            <div class="field">
+              <span class="field__label">Photo principale</span>
+              <div class="photos">
+                <label class="chip chip--file"><input type="file" id="ma-photo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre ma photo</label>
+                <button class="chip" type="button" id="autre-photo">Autre photo</button>
+                <span class="photos__ok" id="ma-photo-nom" role="status"></span>
+              </div>
+            </div>
+            <div class="field">
+              <span class="field__label">Logo <span class="field__opt">(facultatif)</span></span>
+              <div class="photos">
+                <label class="chip chip--file"><input type="file" id="mon-logo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.4 7.2 18.9l.9-5.4-3.9-3.8 5.4-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre mon logo</label>
+                <button class="chip" type="button" id="sans-logo" hidden>Retirer le logo</button>
+              </div>
+            </div>
+            <span class="field__hint">Vos photos restent dans votre téléphone, rien n’est envoyé.</span>
+          </div>
+        </details>
+
+        <details class="etape">
+          <summary><span class="etape__n">4</span>Les textes</summary>
+          <div class="etape__corps">
+            <label class="field">
+              <span class="field__label">Votre phrase d’accueil</span>
+              <textarea class="field__input field__input--long" id="accroche" data-cle="t" maxlength="120" rows="2"></textarea>
+            </label>
+            <div class="field">
+              <span class="field__label" id="prestations-titre">Vos 3 prestations</span>
+              <div class="prestations" id="prestations"></div>
+            </div>
+            <label class="field">
+              <span class="field__label">Bandeau d’annonce <span class="field__opt">(facultatif)</span></span>
+              <input class="field__input" id="annonce" data-cle="an" maxlength="80" placeholder="Ex. : Ouvert le dimanche matin">
+            </label>
+          </div>
+        </details>
+
+        <details class="etape">
+          <summary><span class="etape__n">5</span>Les rubriques</summary>
+          <div class="etape__corps">
+            <fieldset class="field"><legend class="field__label">À afficher</legend><div class="chips" data-cache="x" data-liste="RUBRIQUES"></div></fieldset>
+            <fieldset class="field"><legend class="field__label">Vos réseaux</legend><div class="chips" data-plusieurs="rs" data-liste="RESEAUX"></div></fieldset>
+            <fieldset class="field"><legend class="field__label">Vous êtes aussi sur</legend><div class="chips" data-plusieurs="pl" data-liste="PLATEFORMES"></div></fieldset>
+          </div>
+        </details>
+
+        <fieldset class="field sim__besoins">
           <legend class="field__label">Ce qui compte pour vous <span class="field__opt">(facultatif)</span></legend>
           <div class="chips" id="besoins"></div>
         </fieldset>

@@ -6,6 +6,7 @@
   var q = new URLSearchParams(location.search);
   var etat = Q.depuisAdresse(q);
   if (q.get('photo') === '1') { try { etat.maPhoto = localStorage.getItem('astelsia-photo') || ''; } catch (e) {} }
+  if (q.get('logo') === '1') { try { etat.logo = localStorage.getItem('astelsia-logo') || ''; } catch (e) {} }
   var f = document.getElementById('site');
   document.title = Q.nom(etat) + ' — maquette Astelsia';
   f.srcdoc = Q.page(etat, true);
@@ -22,7 +23,8 @@
   document.getElementById('modifier').href = '/maquette/?' + Q.lien(etat).split('?')[1];
   // arrivé par le QR de l'affiche : ce sont les CLIENTS du commerçant ; pas de « Je veux ce site », juste qui l'a fait
   if (q.get('vitrine') === '1') {
-    document.getElementById('info').innerHTML = 'Site en préparation · <a href="/maquette/">Astelsia</a>';
+    document.body.classList.add('vitrine');
+    document.getElementById('info').innerHTML = 'En préparation · <a href="/maquette/">Astelsia</a>';
     document.getElementById('modifier').hidden = true;
     var b = document.getElementById('veux'); b.textContent = 'Créer le mien'; b.href = '/maquette/'; b.removeAttribute('target');
     b.className = 'btn btn--quiet btn--petit';

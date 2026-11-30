@@ -60,13 +60,80 @@
   Object.keys(Q.AMBIANCES).forEach(function (k) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.dataset.a = k;
     b.innerHTML = '<i style="background:' + Q.AMBIANCES[k].pastille + '"></i>' + Q.AMBIANCES[k].nom;
-    b.addEventListener('click', function () { etat.a = k; majAmbiance(); ecrire(); lien(); });
+    b.addEventListener('click', function () { etat.a = k; etat.c = ''; majAmbiance(); ecrire(); lien(); });
     zone.appendChild(b);
   });
   function majAmbiance() {
-    var a = etat.a || Q.metier(etat).ambiance;
+    var a = etat.c ? '' : (etat.a || Q.metier(etat).ambiance);
     zone.querySelectorAll('.swatch').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.a === a ? 'true' : 'false'); });
+    $('couleur').parentElement.classList.toggle('actif', !!etat.c);
+    if (etat.c) $('couleur').value = '#' + etat.c;
   }
+  var minuteurC;
+  $('couleur').addEventListener('input', function (e) {
+    etat.c = e.target.value.slice(1); majAmbiance(); clearTimeout(minuteurC); minuteurC = setTimeout(function () { ecrire(); lien(); }, 120);
+  });
+
+  /* ---------- Réglages en puces : un seul choix (police, mise en page, coins, fond) ou plusieurs (rubriques, réseaux, plateformes) ---------- */
+  function majPuces() {
+    document.querySelectorAll('[data-un],[data-plusieurs],[data-cache]').forEach(function (z) {
+      z.querySelectorAll('.chip').forEach(function (b) {
+        var v = b.dataset.v, on;
+        if (z.dataset.un) on = (etat[z.dataset.un] || '') === v || (!etat[z.dataset.un] && v === z.dataset.defaut);
+        else if (z.dataset.plusieurs) on = (etat[z.dataset.plusieurs] || '').split(',').indexOf(v) >= 0;
+        else on = (etat[z.dataset.cache] || '').split(',').indexOf(v) < 0;   // rubrique affichée = pas dans la liste « cachées »
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  }
+  document.querySelectorAll('[data-un],[data-plusieurs],[data-cache]').forEach(function (z) {
+    var choix = z.dataset.choix ? JSON.parse(z.dataset.choix) : Object.keys(Q[z.dataset.liste]).map(function (k) { return [k, Q[z.dataset.liste][k]]; });
+    if (z.dataset.un) z.dataset.defaut = choix[0][0];
+    choix.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.v = c[0]; b.textContent = c[1];
+      b.addEventListener('click', function () {
+        if (z.dataset.un) etat[z.dataset.un] = c[0] === z.dataset.defaut ? '' : c[0];
+        else {
+          var cle = z.dataset.plusieurs || z.dataset.cache, l = (etat[cle] || '').split(',').filter(Boolean), i = l.indexOf(c[0]);
+          if (i < 0) l.push(c[0]); else l.splice(i, 1);
+          etat[cle] = l.join(',');
+        }
+        majPuces(); ecrire(); lien();
+      });
+      z.appendChild(b);
+    });
+  });
+
+  /* ---------- Textes : phrase d'accueil, 3 prestations, bandeau, téléphone ---------- */
+  var zp = $('prestations');
+  [0, 1, 2].forEach(function (k) {
+    var l = document.createElement('div'); l.className = 'prestation';
+    l.innerHTML = '<input class="field__input" maxlength="34" aria-label="Prestation ' + (k + 1) + '"><input class="field__input field__input--fin" maxlength="34" aria-label="Détail ' + (k + 1) + '">';
+    var t = l.children[0], d = l.children[1];
+    function maj() { etat['i' + k] = (t.value.trim() || d.value.trim()) ? t.value.trim() + '~' + d.value.trim() : ''; textes(); clearTimeout(minuteur); minuteur = setTimeout(lien, 300); }
+    t.addEventListener('input', maj); d.addEventListener('input', maj);
+    zp.appendChild(l);
+  });
+  function majTextes() {   // les exemples du métier en grisé, et ce qu'il a déjà écrit
+    var M = Q.metier(etat);
+    $('accroche').placeholder = M.accroche; $('accroche').value = etat.t || '';
+    $('prestations-titre').textContent = 'Vos 3 prestations (' + M.section.toLowerCase() + ')';
+    zp.querySelectorAll('.prestation').forEach(function (l, k) {
+      var v = (etat['i' + k] || '').split('~');
+      l.children[0].placeholder = M.items[k][0]; l.children[1].placeholder = M.items[k][1];
+      l.children[0].value = etat['i' + k] ? v[0] : ''; l.children[1].value = etat['i' + k] ? (v[1] || '') : '';
+    });
+    $('annonce').value = etat.an || ''; $('telephone').value = etat.tel || '';
+  }
+  var avaitAnnonce = !!(etat.an || '').trim();
+  ['accroche', 'annonce', 'telephone'].forEach(function (id) {
+    $(id).addEventListener('input', function (e) {
+      etat[e.target.dataset.cle] = e.target.value;
+      var a = !!(etat.an || '').trim();
+      if (id === 'annonce' && a !== avaitAnnonce) { avaitAnnonce = a; ecrire(); } else textes();   // le bandeau apparaît ou disparaît : on redessine
+      clearTimeout(minuteur); minuteur = setTimeout(lien, 300);
+    });
+  });
   function puces(id, liste, multiple, choix) {
     var z = $(id);
     liste.forEach(function (x) {
@@ -90,7 +157,7 @@
     b.addEventListener('click', function () {
       etat.n = x.n; etat.m = x.m; etat.v = x.v; etat.r = ''; etat.p = 0;
       $('nom').value = x.n; $('ville').value = x.v; sel.value = x.m; $('trouve').textContent = '';
-      majAmbiance(); ecrire(); textes(); lien(); reveler();
+      majAmbiance(); majTextes(); ecrire(); textes(); lien(); reveler();
     });
     ex.appendChild(b);
   });
@@ -130,7 +197,7 @@
       b.innerHTML = '<b></b><span></span>'; b.querySelector('b').textContent = nom; b.querySelector('span').textContent = [rue, ville].filter(Boolean).join(', ');
       b.addEventListener('click', function () {
         etat.n = nom.slice(0, 34); etat.v = ville.slice(0, 34); etat.r = rue.slice(0, 60);
-        var m = Q.depuisNaf(naf); if (m) { etat.m = m; sel.value = m; etat.p = 0; }
+        var m = Q.depuisNaf(naf); if (m) { etat.m = m; sel.value = m; etat.p = 0; majTextes(); }
         $('nom').value = etat.n; $('ville').value = etat.v; $('trouve').textContent = 'Trouvé dans l’annuaire public des entreprises';
         fermer(); majAmbiance(); ecrire(); textes(); lien(); reveler();
       });
@@ -165,6 +232,31 @@
     img.src = etat.maPhoto;
   });
 
+  /* ---------- Logo : dans la barre du site, à la place du nom (reste dans l'appareil) ---------- */
+  function reduire(src, max, type, cle) {
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+        c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        localStorage.setItem(cle, c.toDataURL(type, .85));
+      } catch (e) {}
+    };
+    img.src = src;
+  }
+  $('mon-logo').addEventListener('change', function (ev) {
+    var f = ev.target.files && ev.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+    if (etat.logo) URL.revokeObjectURL(etat.logo);
+    etat.logo = URL.createObjectURL(f); $('sans-logo').hidden = false;
+    ecrire(); lien(); reduire(etat.logo, 400, 'image/png', 'astelsia-logo');
+  });
+  $('sans-logo').addEventListener('click', function () {
+    if (etat.logo) URL.revokeObjectURL(etat.logo); etat.logo = ''; $('sans-logo').hidden = true; $('mon-logo').value = '';
+    try { localStorage.removeItem('astelsia-logo'); } catch (e) {}
+    ecrire(); lien();
+  });
+
   /* ---------- Liens : « je le veux », voir en grand, avis d'un proche, affiche ---------- */
   function ici(u) { return u.replace('https://astelsia.fr', location.origin); }
   function lien() {
@@ -177,8 +269,9 @@
       ' ' + rep + ' Ma maquette : ' + Q.lien(etat, 'apercu');
     $('veux').href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
     $('mail').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Je veux le site de ' + n) + '&body=' + encodeURIComponent(msg.replace('Bonjour Astelsia, ', 'Bonjour,\n\n') + '\n\nMon numéro : ');
-    $('grand').href = ici(Q.lien(etat, 'apercu')) + (etat.maPhoto ? '&photo=1' : '');
-    $('affiche').href = ici(Q.lien(etat, 'apercu')).replace('/apercu/', '/affiche/') + (etat.maPhoto ? '&photo=1' : '');
+    var local = (etat.maPhoto ? '&photo=1' : '') + (etat.logo ? '&logo=1' : '');   // photo et logo : copies gardées dans ce navigateur
+    $('grand').href = ici(Q.lien(etat, 'apercu')) + local;
+    $('affiche').href = ici(Q.lien(etat, 'apercu')).replace('/apercu/', '/affiche/') + local;
     var cherche = $('cherche'); if (cherche) cherche.textContent = '« ' + M.mot.toLowerCase() + (v ? ' ' + v : '') + ' »';
   }
   $('proche').addEventListener('click', function () {
@@ -199,14 +292,15 @@
     clearTimeout(minuteurA); minuteurA = setTimeout(chercher, 450);
   });
   $('ville').addEventListener('input', function (e) { etat.v = e.target.value; textes(); clearTimeout(minuteur); minuteur = setTimeout(lien, 300); });
-  sel.addEventListener('change', function () { etat.m = sel.value; etat.p = 0; majAmbiance(); ecrire(); textes(); lien(); });
+  sel.addEventListener('change', function () { etat.m = sel.value; etat.p = 0; majAmbiance(); majTextes(); ecrire(); textes(); lien(); });
   $('form').addEventListener('submit', function (e) { e.preventDefault(); fermer(); if (document.activeElement) document.activeElement.blur(); });
   window.addEventListener('resize', echelle);
   if (window.ResizeObserver) new ResizeObserver(echelle).observe(document.querySelector('.stage'));
 
   /* ---------- Départ ---------- */
-  try { localStorage.removeItem('astelsia-photo'); } catch (e) {}
+  try { localStorage.removeItem('astelsia-photo'); localStorage.removeItem('astelsia-logo'); } catch (e) {}
   $('nom').value = etat.n; $('ville').value = etat.v; sel.value = etat.m;
+  majPuces(); majTextes();
   if (etat.n) revele = true;   // lien reçu tout prêt : pas d'animation
   majAmbiance(); echelle(); ecrire(); lien();
 })();
