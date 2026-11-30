@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Site pour crêperie : voyez le vôtre en direct — Astelsia</title>
+  <meta name="description" content="Créez la maquette du site de votre crêperie en 30 secondes : votre nom, votre ville, vos couleurs. Offerte, sans engagement, partout en France.">
+  <meta name="theme-color" content="#f4ece2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <link rel="canonical" href="https://astelsia.fr/maquette/creperie/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astelsia.fr/maquette/creperie/">
+  <meta property="og:title" content="Site pour crêperie : voyez le vôtre en direct — Astelsia">
+  <meta property="og:description" content="Créez la maquette du site de votre crêperie en 30 secondes : votre nom, votre ville, vos couleurs. Offerte, sans engagement, partout en France.">
+  <meta property="og:image" content="https://astelsia.fr/assets/og.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=2">
+</head>
+<body data-metier="creperie">
+  <header class="top">
+    <a class="top__logo" href="/">Astelsia</a>
+    <nav class="top__nav" aria-label="Navigation"><a href="/#formules">Formules</a><a href="/#contact">Contact</a></nav>
+  </header>
+
+  <main class="sim">
+    <section class="sim__panel" aria-labelledby="titre">
+      <h1 id="titre" class="sim__title">Le site de votre crêperie, <em>sous vos yeux</em></h1>
+      <p class="sim__lead">Tapez son nom et votre ville&nbsp;: la maquette se dessine en direct, sur ordinateur et sur téléphone. Offerte, et sans engagement.</p>
+
+      <form class="sim__form" id="form" novalidate>
+        <label class="field">
+          <span class="field__label">Nom du commerce</span>
+          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="organization" placeholder="Ex. : Le Fournil" enterkeyhint="next">
+        </label>
+        <label class="field">
+          <span class="field__label">Métier</span>
+          <select class="field__input" id="metier" name="m"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Ville</span>
+          <input class="field__input" id="ville" name="v" type="text" maxlength="34" autocomplete="address-level2" placeholder="Ex. : Lorient" enterkeyhint="done">
+        </label>
+        <fieldset class="field">
+          <legend class="field__label">Ambiance</legend>
+          <div class="swatches" id="ambiances"></div>
+        </fieldset>
+        <div class="field">
+          <span class="field__label">Photo</span>
+          <div class="photos">
+            <label class="chip chip--file"><input type="file" id="ma-photo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre ma photo</label>
+            <button class="chip" type="button" id="autre-photo">Autre photo</button>
+            <span class="photos__ok" id="ma-photo-nom" role="status"></span>
+          </div>
+          <span class="field__hint">Votre vitrine, vos plats, votre salon. La photo reste dans votre téléphone, rien n’est envoyé.</span>
+        </div>
+        <fieldset class="field">
+          <legend class="field__label">Ce qui compte pour vous <span class="field__opt">(facultatif)</span></legend>
+          <div class="chips" id="besoins"></div>
+        </fieldset>
+      </form>
+
+      <div class="sim__actions">
+        <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Je veux ce site</span>
+        </a>
+        <a class="btn btn--quiet" id="grand" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Voir en grand</span>
+        </a>
+      </div>
+      <p class="sim__alt"><button type="button" class="link" id="partager">Partager</button><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
+    </section>
+
+    <section class="stage" aria-label="Aperçu de votre site">
+      <div class="stage__pc">
+        <div class="stage__bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">votre-commerce.fr</span></div>
+        <div class="stage__screen stage__screen--pc"><iframe id="pc" title="Votre site sur ordinateur" tabindex="-1" aria-hidden="true"></iframe></div>
+      </div>
+      <div class="stage__phone">
+        <div class="stage__screen stage__screen--tel"><iframe id="tel" title="Votre site sur téléphone" tabindex="-1" aria-hidden="true"></iframe></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="guide" aria-labelledby="guide-titre">
+    <h2 id="guide-titre" class="guide__titre">Ce que le site d’une crêperie doit <em>montrer</em></h2>
+    <p class="guide__lead">Avant de pousser votre porte, vos clients vous cherchent sur leur téléphone. Voici ce qu’ils veulent trouver, dans cet ordre.</p>
+    <ol class="guide__liste">
+        <li><b>Votre carte de galettes et de crêpes</b><span>Avec les garnitures et les prix.</span></li>
+        <li><b>Vos produits</b><span>Blé noir, cidre, producteurs de la région : c’est votre histoire.</span></li>
+        <li><b>Vos horaires</b><span>Midi, soir, saison : beaucoup de visiteurs vous cherchent en vacances.</span></li>
+        <li><b>Groupes et à emporter</b><span>Dites si vous accueillez les groupes ou faites des crêpes à emporter.</span></li>
+        <li><b>Où vous trouver</b><span>Adresse, plan, et terrasse si vous en avez une.</span></li>
+    </ol>
+    <p class="guide__fin">La maquette ci-dessus est un premier jet. Le vrai site reprend vos photos, vos textes et vos horaires, et il est à votre nom.</p>
+    <nav class="guide__autres" aria-label="Autres métiers"><span>Autres métiers :</span> <a href="/maquette/coiffeur/">salon de coiffure</a> <a href="/maquette/barbier/">barbier</a> <a href="/maquette/institut-de-beaute/">institut de beauté</a> <a href="/maquette/restaurant/">restaurant</a> <a href="/maquette/pizzeria/">pizzeria</a> <a href="/maquette/snack/">snack</a> <a href="/maquette/boulangerie/">boulangerie</a> <a href="/maquette/patisserie/">pâtisserie</a> <a href="/maquette/boucherie/">boucherie</a> <a href="/maquette/traiteur/">traiteur</a> <a href="/maquette/bar/">bar</a> <a href="/maquette/fleuriste/">boutique de fleurs</a></nav>
+  </section>
+
+  <footer class="bas">
+    <p>Astelsia crée des sites pour les commerces, partout en France · <a href="/mentions-legales.html">Mentions légales</a></p>
+  </footer>
+  <script src="/assets/maquette/site.js?v=2"></script>
+  <script src="/assets/maquette/simulateur.js?v=2"></script>
+</body>
+</html>

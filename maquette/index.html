@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Votre maquette de site offerte — Astelsia</title>
+  <title>Votre maquette de site offerte, en direct — Astelsia</title>
   <meta name="description" content="Tapez le nom de votre commerce, votre métier et votre ville : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte et sans engagement.">
   <meta name="theme-color" content="#f4ece2">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://astelsia.fr/maquette/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://astelsia.fr/maquette/">
-  <meta property="og:title" content="Votre maquette de site offerte, en direct">
-  <meta property="og:description" content="Le nom de votre commerce, votre métier, votre ville : voyez votre futur site se dessiner sous vos yeux.">
+  <meta property="og:title" content="Votre maquette de site offerte, en direct — Astelsia">
+  <meta property="og:description" content="Tapez le nom de votre commerce, votre métier et votre ville : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte et sans engagement.">
   <meta property="og:image" content="https://astelsia.fr/assets/og.jpg">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/maquette/simulateur.css?v=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v=2">
 </head>
-<body>
+<body data-metier="coiffure">
   <header class="top">
-    <a class="top__logo" href="../">Astelsia</a>
-    <nav class="top__nav" aria-label="Navigation"><a href="../#formules">Formules</a><a href="../#contact">Contact</a></nav>
+    <a class="top__logo" href="/">Astelsia</a>
+    <nav class="top__nav" aria-label="Navigation"><a href="/#formules">Formules</a><a href="/#contact">Contact</a></nav>
   </header>
 
   <main class="sim">
@@ -43,9 +43,22 @@
           <span class="field__label">Ville</span>
           <input class="field__input" id="ville" name="v" type="text" maxlength="34" autocomplete="address-level2" placeholder="Ex. : Lorient" enterkeyhint="done">
         </label>
-        <fieldset class="field field--swatches">
+        <fieldset class="field">
           <legend class="field__label">Ambiance</legend>
           <div class="swatches" id="ambiances"></div>
+        </fieldset>
+        <div class="field">
+          <span class="field__label">Photo</span>
+          <div class="photos">
+            <label class="chip chip--file"><input type="file" id="ma-photo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre ma photo</label>
+            <button class="chip" type="button" id="autre-photo">Autre photo</button>
+            <span class="photos__ok" id="ma-photo-nom" role="status"></span>
+          </div>
+          <span class="field__hint">Votre vitrine, vos plats, votre salon. La photo reste dans votre téléphone, rien n’est envoyé.</span>
+        </div>
+        <fieldset class="field">
+          <legend class="field__label">Ce qui compte pour vous <span class="field__opt">(facultatif)</span></legend>
+          <div class="chips" id="besoins"></div>
         </fieldset>
       </form>
 
@@ -54,13 +67,13 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <span>Je veux ce site</span>
         </a>
-        <button class="btn btn--quiet" id="partager" type="button">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12 4 4m-4-4-4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Partager</span>
-        </button>
+        <a class="btn btn--quiet" id="grand" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Voir en grand</span>
+        </a>
       </div>
-      <p class="sim__alt"><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien de ma maquette</button><span class="sim__copied" id="copie" role="status"></span></p>
-      <p class="sim__note">Maquette indicative. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
+      <p class="sim__alt"><button type="button" class="link" id="partager">Partager</button><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
     </section>
 
     <section class="stage" aria-label="Aperçu de votre site">
@@ -75,8 +88,9 @@
   </main>
 
   <footer class="bas">
-    <p>Astelsia crée des sites pour les commerces, partout en France · <a href="../mentions-legales.html">Mentions légales</a></p>
+    <p>Astelsia crée des sites pour les commerces, partout en France · <a href="/mentions-legales.html">Mentions légales</a></p>
   </footer>
-  <script src="../assets/maquette/simulateur.js?v=1"></script>
+  <script src="/assets/maquette/site.js?v=2"></script>
+  <script src="/assets/maquette/simulateur.js?v=2"></script>
 </body>
 </html>

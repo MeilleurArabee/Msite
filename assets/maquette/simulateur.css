@@ -51,6 +51,17 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
 .swatch[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
 .swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+.field__hint { font-size: 13px; color: var(--ink-3); }
+.field__opt { font-weight: 400; color: var(--ink-3); }
+.chips, .photos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); font: 500 14px/1 var(--sans); color: var(--ink-2); cursor: pointer; transition: border-color .2s var(--ease), color .2s var(--ease), background-color .2s var(--ease); }
+.chip svg { width: 16px; height: 16px; }
+.chip[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: #fff; }
+.chip:focus-visible, .chip--file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chip--file { position: relative; }
+.chip--file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.photos__ok { font-size: 13px; color: var(--accent); }
+
 /* ---------- actions ---------- */
 .sim__actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px; border-radius: 26px; font: 500 16px/1 var(--sans); text-decoration: none; cursor: pointer; border: 0; transition: transform .2s var(--ease), background-color .2s var(--ease); }
@@ -77,6 +88,27 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
 .stage__phone { position: absolute; right: 0; bottom: 8px; width: 27%; max-width: 232px; border-radius: 36px; background: #1d1626; padding: 8px; box-shadow: 0 24px 48px -16px rgba(45, 27, 63, .5); }
 .stage__screen--tel { aspect-ratio: 390 / 800; border-radius: 28px; }
 
+/* ---------- guide par métier ---------- */
+.guide { max-width: 1440px; margin: 0 auto; padding: 48px 32px 24px; border-top: 1px solid var(--line); }
+.guide__titre { font: 400 36px/1.1 var(--serif); letter-spacing: -.01em; margin: 0 0 12px; max-width: 720px; }
+.guide__titre em { font-style: italic; color: var(--accent); }
+.guide__lead { color: var(--ink-2); margin: 0 0 28px; max-width: 640px; }
+.guide__liste { list-style: none; counter-reset: g; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.guide__liste li { counter-increment: g; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+.guide__liste li::before { content: counter(g); font: 400 28px/1 var(--serif); color: var(--accent); }
+.guide__liste b { font-weight: 500; }
+.guide__liste span { color: var(--ink-2); font-size: 15px; }
+.guide__fin { color: var(--ink-2); margin: 28px 0 0; max-width: 640px; }
+.guide__autres { margin-top: 28px; font-size: 14px; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.guide__autres a { color: var(--ink-2); }
+
+/* ---------- l'aperçu en grand ---------- */
+.apercu { margin: 0; height: 100vh; height: 100dvh; overflow: hidden; background: #fff; }
+.apercu__site { display: block; width: 100%; height: 100%; border: 0; }
+.apercu__barre { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: 32px; background: rgba(251, 247, 241, .94); border: 1px solid var(--line); box-shadow: 0 12px 32px -12px rgba(45, 27, 63, .35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); white-space: nowrap; max-width: calc(100% - 24px); z-index: 9; }
+.apercu__info { font-size: 14px; color: var(--ink-2); margin-right: 8px; }
+.btn--petit { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 20px; }
+
 /* ---------- pied ---------- */
 .bas { max-width: 1440px; margin: 0 auto; padding: 24px 32px 40px; font-size: 14px; color: var(--ink-3); }
 .bas a { color: var(--ink-2); }
@@ -99,6 +131,10 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
   .sim__title { margin-top: 0; }
   .btn { flex: 1 1 auto; }
   .bas { padding: 16px 20px 32px; }
+  .guide { padding: 40px 20px 16px; }
+  .guide__titre { font-size: 28px; }
+  .apercu__info { display: none; }
+  .apercu__barre { padding-left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }

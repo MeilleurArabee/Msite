@@ -1,0 +1,274 @@
+"""Génère les pages du simulateur « Votre maquette » (astelsia.fr/maquette/) :
+- maquette/index.html : le simulateur, tous métiers ;
+- maquette/<métier>/index.html : la même chose, ouverte sur un métier, avec un guide utile pour ce métier
+  (pour que Google amène les commerçants qui cherchent « site pour salon de coiffure », etc.) ;
+- maquette/apercu/index.html : le site en grand, en plein écran.
+Lancer : python3 tools/maquette-pages.py  (puis ajouter les nouvelles pages au sitemap au moment de la mise en ligne)."""
+import html, json, os
+
+ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
+       "frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")
+V = "2"
+
+# slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
+PAGES = {
+    "coiffeur": ("coiffure", "salon de coiffure", [
+        ("Vos prestations et vos prix", "Coupe, couleur, balayage, enfant : vos clientes veulent savoir avant d’appeler."),
+        ("Vos horaires, à jour", "C’est la question n°1. Un salon fermé le lundi doit le dire clairement."),
+        ("Des photos de vos réalisations", "Une coupe réussie en photo convainc plus qu’un long texte."),
+        ("Comment prendre rendez-vous", "Un bouton pour appeler, un lien vers votre agenda en ligne si vous en avez un."),
+        ("Où vous trouver", "Adresse, plan, stationnement : on vient plus facilement quand on sait où se garer."),
+    ]),
+    "barbier": ("barbier", "barbier", [
+        ("Vos prestations", "Coupe, taille de barbe, rasage à l’ancienne : chacune avec son prix."),
+        ("Votre ambiance", "Le fauteuil, les outils, la serviette chaude : montrez ce qui vous rend différent."),
+        ("Vos horaires", "Beaucoup passent à la pause de midi ou en fin de journée : soyez précis."),
+        ("Avec ou sans rendez-vous", "Dites-le clairement, ça évite les appels pour rien."),
+        ("Où vous trouver", "Adresse, plan, et le petit repère qui aide à vous trouver."),
+    ]),
+    "institut-de-beaute": ("beaute", "institut de beauté", [
+        ("Votre carte de soins", "Visage, épilations, ongles, massages : avec durée et prix."),
+        ("Les produits que vous utilisez", "Les clientes y font attention, et c’est un vrai argument."),
+        ("Des photos de l’institut", "Une cabine propre et chaleureuse rassure avant la première visite."),
+        ("Les bons cadeaux", "Ils se vendent toute l’année : anniversaires, fête des mères, Noël."),
+        ("Comment réserver", "Un numéro, un lien de réservation, et vos horaires."),
+    ]),
+    "restaurant": ("restaurant", "restaurant", [
+        ("Votre carte, lisible sur téléphone", "Pas un PDF à zoomer : vos plats, vos prix, en clair."),
+        ("Vos horaires de service", "Midi, soir, jours de fermeture : c’est ce qu’on cherche en premier."),
+        ("Des photos de vos plats et de la salle", "On choisit un restaurant avec les yeux."),
+        ("Comment réserver ou commander", "Un bouton pour appeler, et vos liens de livraison si vous en avez."),
+        ("Où vous trouver", "Adresse, plan, parking, terrasse : tout ce qui aide à se décider."),
+    ]),
+    "pizzeria": ("pizzeria", "pizzeria", [
+        ("Votre carte de pizzas", "Avec les ingrédients et les prix, lisible d’une main."),
+        ("À emporter ou en livraison", "Le numéro pour commander, bien visible, et vos plateformes."),
+        ("Vos horaires du soir", "Les commandes se décident vite : soyez précis à l’heure près."),
+        ("Ce qui fait votre pâte", "Levain, farine, four à bois : c’est ce qui vous distingue."),
+        ("Où vous trouver", "Adresse et plan pour ceux qui passent récupérer leur commande."),
+    ]),
+    "snack": ("snack", "snack", [
+        ("Votre menu, en photos", "Burgers, assiettes, formules : la photo fait vendre."),
+        ("Vos formules et vos prix", "Menu midi, menu étudiant : on compare avant de venir."),
+        ("Commander à emporter", "Le numéro bien visible, et vos liens de livraison."),
+        ("Vos horaires", "Midi, soir, tard le week-end : dites-le."),
+        ("Halal, végétarien, sans gluten", "Si vous en proposez, écrivez-le : on le cherche."),
+    ]),
+    "creperie": ("creperie", "crêperie", [
+        ("Votre carte de galettes et de crêpes", "Avec les garnitures et les prix."),
+        ("Vos produits", "Blé noir, cidre, producteurs de la région : c’est votre histoire."),
+        ("Vos horaires", "Midi, soir, saison : beaucoup de visiteurs vous cherchent en vacances."),
+        ("Groupes et à emporter", "Dites si vous accueillez les groupes ou faites des crêpes à emporter."),
+        ("Où vous trouver", "Adresse, plan, et terrasse si vous en avez une."),
+    ]),
+    "boulangerie": ("boulangerie", "boulangerie", [
+        ("Vos pains et vos spécialités", "Levain, tradition, pains spéciaux : ce que vous faites mieux que les autres."),
+        ("Vos horaires d’ouverture", "Tôt le matin, dimanche, jour de fermeture : on vérifie avant de sortir."),
+        ("Les commandes", "Gâteaux, pièces montées, grosses commandes : comment vous les passer."),
+        ("Des photos de la vitrine", "Viennoiseries et pâtisseries donnent envie de passer."),
+        ("Où vous trouver", "Adresse, plan, et si l’on peut se garer devant."),
+    ]),
+    "patisserie": ("patisserie", "pâtisserie", [
+        ("Vos créations, en photos", "Entremets, petits gâteaux : la photo est votre meilleure vendeuse."),
+        ("Les gâteaux sur commande", "Anniversaires, mariages : délais, nombre de parts, comment commander."),
+        ("Vos horaires", "Et les jours où l’on peut récupérer une commande."),
+        ("Ce qui vous inspire", "Votre parcours, vos produits : les clients aiment savoir qui fait leurs gâteaux."),
+        ("Où vous trouver", "Adresse et plan."),
+    ]),
+    "boucherie": ("boucherie", "boucherie", [
+        ("Vos viandes et leur origine", "Éleveurs, races, région : c’est ce qui fait la différence."),
+        ("Vos spécialités maison", "Charcuterie, plats préparés, marinades."),
+        ("Les commandes", "Pour les fêtes, les barbecues, les grandes tablées : comment commander."),
+        ("Vos horaires", "Avec les jours de marché si vous y êtes."),
+        ("Où vous trouver", "Adresse, plan, stationnement."),
+    ]),
+    "traiteur": ("traiteur", "traiteur", [
+        ("Vos formules et vos plateaux", "Avec ce qu’ils contiennent et pour combien de personnes."),
+        ("Comment commander", "Délais, quantités minimum, livraison ou retrait."),
+        ("Des photos de vos réceptions", "Un buffet réussi en photo vaut tous les discours."),
+        ("Vos produits", "Producteurs, fait maison, de saison."),
+        ("Vos horaires et votre zone", "Jusqu’où vous livrez, et quand on peut passer."),
+    ]),
+    "bar": ("bar", "bar", [
+        ("Votre carte", "Bières, vins, cocktails, planches : avec les prix."),
+        ("Vos soirées et vos événements", "Concerts, matchs, quiz : c’est ce qui fait venir du monde."),
+        ("Vos horaires", "Surtout le soir et le week-end."),
+        ("Votre ambiance en photos", "Terrasse, comptoir, salle : on choisit un bar pour l’ambiance."),
+        ("Où vous trouver", "Adresse, plan, transports."),
+    ]),
+    "fleuriste": ("fleuriste", "boutique de fleurs", [
+        ("Vos bouquets, en photos", "Le style d’une fleuriste se voit en un coup d’œil."),
+        ("Les commandes et la livraison", "Délais, zone, comment commander un bouquet pour quelqu’un."),
+        ("Mariages et événements", "Comment vous contacter pour en parler."),
+        ("Vos horaires", "Dimanche matin, fêtes : on achète souvent des fleurs à la dernière minute."),
+        ("Où vous trouver", "Adresse et plan."),
+    ]),
+}
+
+
+FEMININ = {"pizzeria", "crêperie", "boulangerie", "pâtisserie", "boucherie", "boutique de fleurs"}
+
+
+def tete(titre, desc, canon, extra=""):
+    return f"""<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{html.escape(titre)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <meta name="theme-color" content="#f4ece2">
+  <meta http-equiv="Content-Security-Policy" content="{CSP}">
+  <link rel="canonical" href="https://astelsia.fr{canon}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astelsia.fr{canon}">
+  <meta property="og:title" content="{html.escape(titre)}">
+  <meta property="og:description" content="{html.escape(desc)}">
+  <meta property="og:image" content="https://astelsia.fr/assets/og.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/maquette/simulateur.css?v={V}">{extra}
+</head>
+"""
+
+
+def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
+    return tete(titre, desc, canon) + f"""<body data-metier="{metier}">
+  <header class="top">
+    <a class="top__logo" href="/">Astelsia</a>
+    <nav class="top__nav" aria-label="Navigation"><a href="/#formules">Formules</a><a href="/#contact">Contact</a></nav>
+  </header>
+
+  <main class="sim">
+    <section class="sim__panel" aria-labelledby="titre">
+      <h1 id="titre" class="sim__title">{h1}</h1>
+      <p class="sim__lead">{lead}</p>
+
+      <form class="sim__form" id="form" novalidate>
+        <label class="field">
+          <span class="field__label">Nom du commerce</span>
+          <input class="field__input" id="nom" name="n" type="text" maxlength="34" autocomplete="organization" placeholder="Ex. : Le Fournil" enterkeyhint="next">
+        </label>
+        <label class="field">
+          <span class="field__label">Métier</span>
+          <select class="field__input" id="metier" name="m"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Ville</span>
+          <input class="field__input" id="ville" name="v" type="text" maxlength="34" autocomplete="address-level2" placeholder="Ex. : Lorient" enterkeyhint="done">
+        </label>
+        <fieldset class="field">
+          <legend class="field__label">Ambiance</legend>
+          <div class="swatches" id="ambiances"></div>
+        </fieldset>
+        <div class="field">
+          <span class="field__label">Photo</span>
+          <div class="photos">
+            <label class="chip chip--file"><input type="file" id="ma-photo" accept="image/*"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Mettre ma photo</label>
+            <button class="chip" type="button" id="autre-photo">Autre photo</button>
+            <span class="photos__ok" id="ma-photo-nom" role="status"></span>
+          </div>
+          <span class="field__hint">Votre vitrine, vos plats, votre salon. La photo reste dans votre téléphone, rien n’est envoyé.</span>
+        </div>
+        <fieldset class="field">
+          <legend class="field__label">Ce qui compte pour vous <span class="field__opt">(facultatif)</span></legend>
+          <div class="chips" id="besoins"></div>
+        </fieldset>
+      </form>
+
+      <div class="sim__actions">
+        <a class="btn btn--primary" id="veux" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Je veux ce site</span>
+        </a>
+        <a class="btn btn--quiet" id="grand" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Voir en grand</span>
+        </a>
+      </div>
+      <p class="sim__alt"><button type="button" class="link" id="partager">Partager</button><span aria-hidden="true"> · </span><a id="mail" href="#">Plutôt par mail</a><span aria-hidden="true"> · </span><button type="button" class="link" id="copier">Copier le lien</button><span class="sim__copied" id="copie" role="status"></span></p>
+      <p class="sim__note">Maquette indicative et offerte. Le vrai site se fait avec vos photos, vos textes et vos horaires, et vous choisissez tout.</p>
+    </section>
+
+    <section class="stage" aria-label="Aperçu de votre site">
+      <div class="stage__pc">
+        <div class="stage__bar" aria-hidden="true"><i></i><i></i><i></i><span id="url">votre-commerce.fr</span></div>
+        <div class="stage__screen stage__screen--pc"><iframe id="pc" title="Votre site sur ordinateur" tabindex="-1" aria-hidden="true"></iframe></div>
+      </div>
+      <div class="stage__phone">
+        <div class="stage__screen stage__screen--tel"><iframe id="tel" title="Votre site sur téléphone" tabindex="-1" aria-hidden="true"></iframe></div>
+      </div>
+    </section>
+  </main>
+{guide_html}
+  <footer class="bas">
+    <p>Astelsia crée des sites pour les commerces, partout en France · <a href="/mentions-legales.html">Mentions légales</a></p>
+  </footer>
+  <script src="/assets/maquette/site.js?v={V}"></script>
+  <script src="/assets/maquette/simulateur.js?v={V}"></script>
+</body>
+</html>
+"""
+
+
+def guide(slug, votre, points):
+    autres = " ".join(f'<a href="/maquette/{s}/">{html.escape(p[1])}</a>' for s, p in PAGES.items() if s != slug)
+    nb = lambda x: html.escape(x).replace(" :", "\u00a0:").replace(" ?", "\u00a0?")  # pas de « : » seul en début de ligne
+    lis = "\n".join(f"        <li><b>{nb(t)}</b><span>{nb(d)}</span></li>" for t, d in points)
+    return f"""
+  <section class="guide" aria-labelledby="guide-titre">
+    <h2 id="guide-titre" class="guide__titre">Ce que le site {"d’une" if votre in FEMININ else "d’un"} {html.escape(votre)} doit <em>montrer</em></h2>
+    <p class="guide__lead">Avant de pousser votre porte, vos clients vous cherchent sur leur téléphone. Voici ce qu’ils veulent trouver, dans cet ordre.</p>
+    <ol class="guide__liste">
+{lis}
+    </ol>
+    <p class="guide__fin">La maquette ci-dessus est un premier jet. Le vrai site reprend vos photos, vos textes et vos horaires, et il est à votre nom.</p>
+    <nav class="guide__autres" aria-label="Autres métiers"><span>Autres métiers :</span> {autres}</nav>
+  </section>
+"""
+
+
+def ecrire(chemin, texte):
+    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    open(chemin, "w", encoding="utf-8").write(texte)
+
+
+def main():
+    racine = os.path.join(ICI, "maquette")
+    # la page principale
+    ecrire(os.path.join(racine, "index.html"), simulateur(
+        "coiffure", "Le site de votre commerce, <em>sous vos yeux</em>",
+        "Tapez son nom, votre métier et votre ville&nbsp;: la maquette se dessine en direct. Elle est offerte, et sans engagement.",
+        "", "/maquette/", "Votre maquette de site offerte, en direct — Astelsia",
+        "Tapez le nom de votre commerce, votre métier et votre ville : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte et sans engagement."))
+    # une page par métier
+    for slug, (cle, votre, points) in PAGES.items():
+        ecrire(os.path.join(racine, slug, "index.html"), simulateur(
+            cle, f"Le site de votre {html.escape(votre)}, <em>sous vos yeux</em>",
+            "Tapez son nom et votre ville&nbsp;: la maquette se dessine en direct, sur ordinateur et sur téléphone. Offerte, et sans engagement.",
+            guide(slug, votre, points), f"/maquette/{slug}/",
+            f"Site pour {votre} : voyez le vôtre en direct — Astelsia",
+            f"Créez la maquette du site de votre {votre} en 30 secondes : votre nom, votre ville, vos couleurs. Offerte, sans engagement, partout en France."))
+    # l'aperçu en grand
+    ecrire(os.path.join(racine, "apercu", "index.html"), tete("Votre site — maquette Astelsia", "Aperçu d’une maquette de site réalisée avec Astelsia.", "/maquette/apercu/",
+        '\n  <meta name="robots" content="noindex">') + f"""<body class="apercu">
+  <iframe id="site" class="apercu__site" title="Votre site"></iframe>
+  <div class="apercu__barre" role="region" aria-label="Maquette Astelsia">
+    <span class="apercu__info">Maquette offerte par <a href="/">Astelsia</a></span>
+    <a class="btn btn--quiet btn--petit" id="modifier" href="/maquette/">Modifier</a>
+    <a class="btn btn--primary btn--petit" id="veux" href="#" target="_blank" rel="noopener">Je veux ce site</a>
+  </div>
+  <script src="/assets/maquette/site.js?v={V}"></script>
+  <script src="/assets/maquette/apercu.js?v={V}"></script>
+</body>
+</html>
+""")
+    print("Pages :", 2 + len(PAGES), "→ urls pour le sitemap :")
+    print(json.dumps(["/maquette/"] + [f"/maquette/{s}/" for s in PAGES], ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
