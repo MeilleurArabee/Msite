@@ -199,6 +199,7 @@ Le gérant veut, à la fin de chaque message, une courte astuce comme sur un éc
 - Règles : réponses VRAIES, la 1re phrase répond, jamais de promesse de 1re place, jamais de texte caché « pour l'IA », jamais de faux avis. À ajouter dans `sameAs` : l'adresse de la page Facebook Astelsia (demandée au gérant) et la fiche Google Business Profile quand elle existera.
 
 - MIS EN LIGNE le 1/12 sur « mets en ligne » : page /questions/, questions par métier, carte d'identité, 5 tours de l'accueil, sitemap 16 pages.
+- MIS EN LIGNE le 2/12 (commit main 5b4492b, « mets en ligne » du gérant) : animations React Bits sans bibliothèque (`assets/effets/effets.js` : TiltedCard tuiles, Magnet boutons, ClickSpark étincelles, SpotlightCard tarifs ; `blur-text.js` : titres qui sortent du flou à l'apparition), traits des étapes dessinés, questions qui glissent, parallaxe CSS de la bande finale, prix de lancement 3 premiers clients, « Tarifs · Questions » sur téléphone, bouton flottant « Je veux ce site » du simulateur, `llms.txt`, `tools/controle.js`. Méthode : `git diff --name-only <dernier commit publié>` → copie dans un worktree de main, `nouveau/index.html` → `index.html` sans noindex (PAS de dossier nouveau/ sur main), sitemap, `node tools/controle.js`.
 
 ## À faire plus tard (quand Astelsia aura grandi)
 
