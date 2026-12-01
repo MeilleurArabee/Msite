@@ -9,7 +9,7 @@ import html, json, os
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
        "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "9"
+V = "10"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {

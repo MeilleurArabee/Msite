@@ -325,6 +325,13 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.field--nom')) fermer(); });
   $('nom').addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
 
+  /* Téléphone : « Je veux ce site » reste à portée de pouce, caché quand le vrai bouton est à l'écran */
+  (function () {
+    var vrai = $('veux'); if (!vrai || !('IntersectionObserver' in window)) return;
+    var f = vrai.cloneNode(true); f.id = 'veux2'; f.classList.add('veux-flotte', 'cache'); document.body.appendChild(f);
+    new IntersectionObserver(function (es) { f.classList.toggle('cache', es[0].isIntersecting); }).observe(vrai.parentNode);
+  })();
+
   /* ---------- Liens : « je le veux », voir en grand, avis d'un proche, affiche ---------- */
   function ici(u) { return u.replace('https://astelsia.fr', location.origin); }
   function lien() {
@@ -337,6 +344,7 @@
       (besoins.length ? ' Ce qui compte pour moi : ' + besoins.map(function (t) { return t.charAt(0).toLowerCase() + t.slice(1); }).join(', ') + '.' : '') +
       ' ' + rep + ' Ma maquette : ' + Q.lien(etat, 'apercu');
     $('veux').href = 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(msg);
+    if ($('veux2')) $('veux2').href = $('veux').href;
     $('mail').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Je veux le site de ' + n) + '&body=' + encodeURIComponent(msg.replace('Bonjour Astelsia, ', 'Bonjour,\n\n') + '\n\nMon numéro : ');
     var local = (etat.maPhoto ? '&photo=1' : '') + (etat.logo ? '&logo=1' : '') + (etat.galerie.length ? '&galerie=1' : '');
     $('grand').href = ici(Q.lien(etat, 'apercu')) + local;
