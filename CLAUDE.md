@@ -33,6 +33,8 @@ Radar (trouve les commerces + mails) → Plume (trouve les bons détails vrais) 
 
 ## Règles de travail
 
+- **Mode tours (1/12, demande du gérant)** : après CHAQUE demande de création ou d'amélioration, enchaîner seul 5 tours « améliore encore » (ou N si demandé, max 10 ; « un seul tour » = 1), un commit par tour, arrêt après 2 tours sans vraie amélioration, puis un récapitulatif court. Skill `mode-tours` (dépôt astelsia-radar).
+
 - Demander avant un gros changement ; pour un choix de design, proposer 2 ou 3 options avec une recommandation.
 - Montrer des captures téléphone et PC avant de publier.
 - Ne publier sur `main` (le site en ligne) qu'après « mets en ligne ». Travailler sur la branche `claude/new-session-ulwk8w`.
