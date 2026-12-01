@@ -74,7 +74,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 .bloc__tete { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 40px; }
 .bloc__tete h2 { font-size: 48px; line-height: 1.05; }
 .bloc__tete p { margin: 0; color: var(--encre-2); max-width: 480px; }
-.bloc__suite { margin: 40px 0 0; text-align: center; }
+.bloc__suite { margin: 40px auto 0; text-align: center; }
 
 /* ---------- styles (le mur coloré) ---------- */
 .styles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
@@ -159,14 +159,14 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 @media (hover: none) { .tuile span { opacity: 1; transform: none; } }
 .etapes { grid-template-columns: repeat(3, 1fr); }
 .tarif ul { margin-bottom: 0; }
-.tarifs__note { margin: 24px 0 0; font-size: 15px; color: var(--encre-2); text-align: center; }
+.tarifs__note { margin: 24px auto 0; font-size: 15px; color: var(--encre-2); text-align: center; }
 .pied__in { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: 40px 32px; }
 .pied__in nav { display: flex; flex-wrap: wrap; gap: 8px 20px; flex: 1; }
 .pied__in nav a { margin: 0; }
 .pied__legal { width: 100%; margin: 0 !important; }
 @media (max-width: 720px) { .mur { columns: 2; column-gap: 12px; } .tuile { margin-bottom: 12px; } .etapes { grid-template-columns: 1fr; } .pied__in { padding: 32px 16px; } }
 @media (max-width: 720px) { .tuile:nth-child(n+9) { display: none; } }
-.tarifs__garantie { margin: 32px 0 0; text-align: center; font: 400 24px/1.3 var(--serif); }
+.tarifs__garantie { margin: 32px auto 0; text-align: center; font: 400 24px/1.3 var(--serif); }
 .tarifs__garantie b { font-weight: 400; font-style: italic; color: var(--prune); }
 /* bouton fixe sur téléphone, après le premier écran */
 .flotte { position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 26px; background: var(--encre); color: #fffaf4; text-decoration: none; font-weight: 500; box-shadow: 0 12px 32px -12px rgba(35, 24, 47, .5); transition: opacity .25s, transform .25s var(--ease); }
