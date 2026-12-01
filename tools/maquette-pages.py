@@ -9,7 +9,7 @@ import html, json, os
 ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; "
        "frame-src 'self'; connect-src https://recherche-entreprises.api.gouv.fr; object-src 'none'; base-uri 'self'; form-action 'self'")
-V = "8"
+V = "9"
 
 # slug d'URL → (clé du métier dans site.js, « votre … », guide : 5 points précis, phrase de fin)
 PAGES = {
@@ -140,7 +140,7 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
     return tete(titre, desc, canon) + f"""<body data-metier="{metier}">
   <header class="top">
     <a class="top__logo" href="/">Astelsia</a>
-    <nav class="top__nav" aria-label="Navigation"><a href="/#tarifs">Tarifs</a><a href="/#questions">Questions</a></nav>
+    <nav class="top__nav" aria-label="Navigation"><a href="/#tarifs">Tarifs</a><a href="/questions/">Questions</a></nav>
   </header>
 
   <main class="sim">
@@ -327,6 +327,35 @@ def simulateur(metier, h1, lead, guide_html, canon, titre, desc):
 """
 
 
+RESA = {"coiffeur": "Planity", "barbier": "Planity", "institut-de-beaute": "Planity", "restaurant": "Uber Eats", "pizzeria": "Uber Eats", "snack": "Uber Eats"}
+
+
+def faq_metier(slug, votre, points):
+    """4 questions propres au métier (1/12) : visibles sur la page + données FAQPage pour Google et son IA. Réponses vraies, prix réels."""
+    d = "d’une" if votre in FEMININ else "d’un"
+    mon = "ma" if votre in FEMININ else "mon"
+    quoi = ", ".join(t[0].lower() + t[1:] for t, _ in points[:4])
+    plat = RESA.get(slug)
+    q = [
+        (f"Combien coûte un site pour {d[2:]} {votre} ?",
+         f"Chez Astelsia, le site {d} {votre} coûte 249,90 € avec Solo (une page claire, prix de lancement, puis 349,90 €), 649,90 € avec Business (jusqu’à 5 pages, galerie, avis) "
+         f"ou 1 349,90 € avec Signature (réservation ou commande en ligne). Prix fixes, et la maquette est offerte : vous la voyez en haut de cette page avant de payer quoi que ce soit."),
+        (f"Que doit montrer le site {d} {votre} ?",
+         f"Ce que vos clients cherchent avant de venir : {quoi}. Pas plus : un site court et clair se lit mieux sur téléphone, et Google comprend mieux ce que vous proposez."),
+        (f"Ai-je besoin d’un site si je suis déjà sur {plat or 'Facebook'} ?",
+         (f"Oui, les deux se complètent : {plat} sert à {'réserver' if plat == 'Planity' else 'commander'}, le site est votre vitrine sur Google, sans vos concurrents à côté, "
+          f"et il envoie vos clients directement vers votre {plat}.") if plat else
+         "Oui, les deux se complètent : Facebook sert à votre actualité, le site est votre vitrine sur Google, à votre nom, lisible sans compte et sans publicité d’un concurrent à côté."),
+        (f"En combien de temps {mon} {votre} peut-{'elle' if votre in FEMININ else 'il'} avoir son site ?",
+         "Comptez environ une semaine avec Solo, deux avec Business et trois avec Signature, une fois vos photos et vos textes reçus. Le délai exact est écrit sur le devis."),
+    ]
+    items = "".join(f'<details><summary><h3>{html.escape(a)}</h3></summary><p>{html.escape(b)}</p></details>' for a, b in q)
+    data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
+    return (f'\n    <h2 class="guide__titre guide__titre--faq">Questions <em>fréquentes</em></h2>\n    <div class="liste">{items}</div>'
+            f'\n    <p class="guide__plus"><a href="/questions/">Toutes les questions sur le site de votre commerce</a></p>'
+            f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+
+
 def guide(slug, votre, points):
     autres = " ".join(f'<a href="/maquette/{s}/">{html.escape(p[1])}</a>' for s, p in PAGES.items() if s != slug)
     nb = lambda x: html.escape(x).replace(" :", "\u00a0:").replace(" ?", "\u00a0?")  # pas de « : » seul en début de ligne
@@ -338,6 +367,7 @@ def guide(slug, votre, points):
     <ol class="guide__liste">
 {lis}
     </ol>
+{faq_metier(slug, votre, points)}
     <nav class="guide__autres" aria-label="Autres métiers"><span>Autres métiers :</span> {autres}</nav>
   </section>
 """
