@@ -175,7 +175,7 @@ def page():
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/national/national.css?v=5">
+  <link rel="stylesheet" href="/assets/national/national.css?v=7">
   <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(fil, ensure_ascii=False)}</script>
 </head>
