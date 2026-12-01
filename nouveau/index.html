@@ -6,7 +6,10 @@
   <title>Création de site pour commerces, maquette offerte — Astelsia</title>
   <meta name="description" content="Astelsia crée le site de votre commerce, partout en France. Voyez votre maquette en 30 secondes, offerte, puis le vrai site à prix fixe.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f6f1ea">
+  <meta name="theme-color" content="#fff1df" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1438" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
   <meta name="robots" content="max-image-preview:large">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="canonical" href="https://astelsia.fr/">
@@ -24,10 +27,11 @@
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/maquette/appareils.css?v=10">
-  <link rel="stylesheet" href="/assets/national/national.css?v=10">
+  <link rel="stylesheet" href="/assets/national/national.css?v=11">
+  <link rel="stylesheet" href="/assets/national/ciel.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "La maquette est-elle vraiment offerte ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Vous la créez vous-même en quelques minutes, vous pouvez la garder et la partager. Vous ne payez que si vous voulez le vrai site."}}, {"@type": "Question", "name": "Le site m’appartient-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Votre site et votre nom de domaine sont à votre nom."}}, {"@type": "Question", "name": "Et si le résultat ne me plaît pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous validez la maquette avant la création, puis vous avez deux séries de retouches. Si, après ces retouches, le site ne vous convient pas, votre acompte vous est remboursé en entier."}}, {"@type": "Question", "name": "Je suis déjà sur Planity ou Uber Eats : à quoi sert un site ?", "acceptedAnswer": {"@type": "Answer", "text": "Ces plateformes servent à réserver ou commander. Le site, c’est votre vitrine sur Google, sans vos concurrents à côté : il donne envie et envoie vos clients directement vers votre Planity ou votre Uber Eats."}}, {"@type": "Question", "name": "Faut-il un abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La création se paie une seule fois. L’offre Sérénité (29,70 € par mois) est facultative, sans engagement, et résiliable à tout moment."}}]}</script>
 </head>
-<body>
+<body class="ciel">
   <a class="saut" href="#contenu">Aller au contenu</a>
 
   <header class="tete">
@@ -41,6 +45,13 @@
   </header>
 
   <main id="contenu">
+    <div class="jour">
+    <div class="ciel-deco" aria-hidden="true">
+      <span class="soleil" id="soleil"></span>
+      <svg class="nuage nuage--1" viewBox="0 0 220 90"><g class="nuage__ombre"><circle cx="60" cy="58" r="26"/><circle cx="104" cy="52" r="32"/><circle cx="150" cy="60" r="24"/><rect x="40" y="58" width="140" height="26" rx="13"/></g><g class="nuage__corps"><circle cx="58" cy="52" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="146" cy="52" r="26"/><circle cx="176" cy="62" r="16"/><rect x="36" y="52" width="150" height="26" rx="13"/></g></svg>
+      <svg class="nuage nuage--2" viewBox="0 0 220 90"><g class="nuage__ombre"><circle cx="60" cy="58" r="26"/><circle cx="104" cy="52" r="32"/><circle cx="150" cy="60" r="24"/><rect x="40" y="58" width="140" height="26" rx="13"/></g><g class="nuage__corps"><circle cx="58" cy="52" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="146" cy="52" r="26"/><circle cx="176" cy="62" r="16"/><rect x="36" y="52" width="150" height="26" rx="13"/></g></svg>
+      <svg class="nuage nuage--3" viewBox="0 0 220 90"><g class="nuage__ombre"><circle cx="60" cy="58" r="26"/><circle cx="104" cy="52" r="32"/><circle cx="150" cy="60" r="24"/><rect x="40" y="58" width="140" height="26" rx="13"/></g><g class="nuage__corps"><circle cx="58" cy="52" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="146" cy="52" r="26"/><circle cx="176" cy="62" r="16"/><rect x="36" y="52" width="150" height="26" rx="13"/></g></svg>
+    </div>
     <!-- ============ Tête : promesse + champ qui mène au simulateur ============ -->
     <section class="une">
       <div class="une__texte">
@@ -102,6 +113,11 @@
 </ol>
 </section>
 
+</div>
+    <!-- ============ L'horizon : le soleil se couche derrière une rue de commerces, les vitrines s'allument ============ -->
+    <div class="horizon" aria-hidden="true"><span class="horizon__soleil"></span><svg class="rue" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice"></svg></div>
+    <div class="nuit">
+    <div class="nuit__ciel" data-galaxie data-couleurs="#ffffff,#ffd9a0,#d9c6ff" data-densite="1" data-eclat="0.32" data-scintille="0.45" data-vitesse="0.3" data-rotation="0.02"></div>
     <!-- ============ Tarifs ============ -->
     <section class="bloc bloc--carte" id="tarifs" aria-labelledby="tarifs-titre">
 <div class="bloc__tete"><h2 id="tarifs-titre" data-blur-text="90">Trois formules. <em>Zéro surprise.</em></h2></div>
@@ -142,12 +158,14 @@
 
     <!-- ============ Fin : le deuxième moment coloré ============ -->
     <section class="fin" aria-labelledby="fin-titre">
+      <div class="fin__aurore" data-aurore data-couleur1="#ffc98a" data-couleur2="#b48cff" data-vitesse="0.5" data-bande="0.42"></div>
       <div class="fin__in">
         <h2 id="fin-titre" data-blur-text="90">Votre commerce mérite <em>d’être trouvé.</em></h2>
                 <a class="bouton bouton--peche" href="/maquette/" data-magnet="60" data-magnet-strength="4" data-magnet-max="8" data-spark="#6b3f8f,#23182f">Créer ma maquette</a>
         <p class="fin__ou">Une question avant&nbsp;? <a href="https://wa.me/33623672692" rel="noopener">Écrivez-nous sur WhatsApp</a></p>
       </div>
     </section>
+    </div>
   </main>
 <a class="flotte" id="flotte" href="/maquette/" data-spark hidden>Créer ma maquette</a>
 
@@ -162,5 +180,8 @@
   <script src="/assets/national/national.js?v=5"></script>
 <script src="/assets/effets/blur-text.js?v=2"></script>
   <script src="/assets/effets/effets.js?v=2" defer></script>
+  <script src="/assets/effets/galaxie.js?v=1" defer></script>
+  <script src="/assets/effets/aurore.js?v=1" defer></script>
+  <script src="/assets/national/ciel.js?v=1" defer></script>
 </body>
 </html>
