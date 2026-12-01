@@ -194,6 +194,8 @@ Le gérant veut, à la fin de chaque message, une courte astuce comme sur un éc
 - Page `/questions/` (34 questions, 7 thèmes, générée par `tools/questions-page.py` : modifier la liste QUESTIONS puis relancer) + 4 questions par métier sur les 13 pages métier (`faq_metier` dans `tools/maquette-pages.py`). Données FAQPage partout ; accueil = carte d'identité complète (`@graph` ProfessionalService/Organization : SIRET, offres et prix, Instagram, zone France).
 - Règles : réponses VRAIES, la 1re phrase répond, jamais de promesse de 1re place, jamais de texte caché « pour l'IA », jamais de faux avis. À ajouter dans `sameAs` : l'adresse de la page Facebook Astelsia (demandée au gérant) et la fiche Google Business Profile quand elle existera.
 
+- MIS EN LIGNE le 1/12 sur « mets en ligne » : page /questions/, questions par métier, carte d'identité, 5 tours de l'accueil, sitemap 16 pages.
+
 ## À faire plus tard (quand Astelsia aura grandi)
 
 - Réserver les variantes du nom de domaine d'Astelsia (astelsia.com…).
