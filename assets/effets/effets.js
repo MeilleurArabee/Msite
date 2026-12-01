@@ -1,7 +1,7 @@
-/* Effets de l'accueil Astelsia : carte qui s'incline, bouton aimanté, étincelles au clic.
+/* Effets de l'accueil Astelsia : carte qui s'incline, bouton aimanté, étincelles au clic, lumière qui suit la souris.
    Adapté de React Bits (github.com/DavidHDev/react-bits), © David Haz, MIT + Commons Clause :
-   TiltedCard, Magnet et ClickSpark, mêmes ressorts et mêmes formules que l'original, sans React.
-   Usage : data-tilt (cartes, PC seulement), data-magnet (boutons, PC seulement), data-spark (boutons, partout).
+   TiltedCard, Magnet, ClickSpark et SpotlightCard (forme « circle »), mêmes ressorts et mêmes formules que l'original, sans React.
+   Usage : data-tilt (cartes, PC seulement), data-magnet (boutons, PC seulement), data-spark (boutons, partout), data-spotlight (cartes, PC seulement).
    prefers-reduced-motion : inclinaison et aimant coupés, étincelles réduites comme dans l'original. */
 (function () {
   var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -119,8 +119,36 @@
     if (!rafS) rafS = requestAnimationFrame(dessiner);
   }
 
+  /* ---------- SpotlightCard : halo de 240 px (+ 80 px d'approche), lissage 0,3, apparition 0,1 s / disparition 0,32 s ---------- */
+  function eclairer(el) {
+    var couleur = el.dataset.spotlight || 'rgba(255, 201, 138, .35)', taille = 240, approche = 80, lisse = 0.3;
+    var l = document.createElement('i'); l.className = 'spot-lumiere'; l.setAttribute('aria-hidden', 'true'); el.prepend(l); el.classList.add('spot');
+    var st = { x: 0, y: 0, presence: 0 }, ptr = null, raf = 0, last = 0;
+    function tick(now) {
+      raf = 0; var dt = clamp((now - last) / 1000 || 0, 0, 0.05); last = now;
+      var r = el.getBoundingClientRect(), cible = 0, tx = st.x, ty = st.y;
+      if (ptr) {
+        tx = ptr.x - r.left; ty = ptr.y - r.top;
+        var dehors = Math.hypot(Math.max(0, -tx, tx - r.width), Math.max(0, -ty, ty - r.height));
+        cible = dehors > approche ? 0 : 1 - smoothstep(0, approche, dehors);
+      }
+      if (st.presence < 0.02 && cible > 0) { st.x = tx; st.y = ty; }
+      var suit = 1 - Math.exp(-dt / (0.015 + lisse * 0.22));
+      st.x += (tx - st.x) * suit; st.y += (ty - st.y) * suit;
+      st.presence += (cible - st.presence) * (1 - Math.exp(-dt / (cible > st.presence ? 0.1 : 0.32)));
+      if (Math.abs(cible - st.presence) < 0.002) st.presence = cible;
+      l.style.background = 'radial-gradient(circle ' + taille + 'px at ' + st.x.toFixed(1) + 'px ' + st.y.toFixed(1) + 'px, ' + couleur + ', transparent 70%)';
+      l.style.opacity = st.presence.toFixed(3);
+      if (Math.abs(tx - st.x) > 0.1 || Math.abs(ty - st.y) > 0.1 || st.presence !== cible) raf = requestAnimationFrame(tick);
+    }
+    function reveil() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+    window.addEventListener('pointermove', function (e) { if (e.pointerType === 'touch') return; ptr = { x: e.clientX, y: e.clientY }; reveil(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { ptr = null; reveil(); });
+  }
+
   function brancher() {
     if (souris && !reduit) {
+      document.querySelectorAll('[data-spotlight]').forEach(eclairer);
       document.querySelectorAll('[data-tilt]').forEach(incliner);
       document.querySelectorAll('[data-magnet]').forEach(aimanter);
     }

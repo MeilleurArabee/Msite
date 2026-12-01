@@ -221,3 +221,23 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 .tuile.tilt:hover img { transform: none; }
 .etincelles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
 .tuile.tilt, .tuile.tilt.monte.vu { transition: opacity .6s var(--ease); } /* l'inclinaison suit la souris image par image : pas de transition sur transform */
+.spot { isolation: isolate; } /* pas d'overflow hidden : le badge « Recommandé » dépasse en haut */
+.spot-lumiere { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; }
+/* étapes : le trait du haut se dessine de gauche à droite quand l'étape arrive */
+.etapes li { border-top: 0; position: relative; }
+.etapes li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--encre); transform-origin: left; }
+.etapes li.monte::before { transform: scaleX(0); transition: transform 1s var(--ease) .15s; }
+.etapes li.monte.vu::before { transform: none; }
+.etapes li:nth-child(2) { transition-delay: .08s; } .etapes li:nth-child(2)::before { transition-delay: .25s; }
+.etapes li:nth-child(3) { transition-delay: .16s; } .etapes li:nth-child(3)::before { transition-delay: .35s; }
+/* questions : la réponse s'ouvre en glissant (navigateurs récents ; ailleurs, ouverture normale) */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+  /* bande finale : le paysage glisse doucement au défilement (sans JavaScript) */
+  @supports (animation-timeline: view()) {
+    .fin { animation: fin-parallaxe linear both; animation-timeline: view(); }
+    @keyframes fin-parallaxe { from { background-position: center 10%; } to { background-position: center 55%; } }
+  }
+}
