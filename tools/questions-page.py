@@ -168,6 +168,9 @@ def page():
   <meta property="og:title" content="{titre}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:image" content="https://astelsia.fr/assets/og-site.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
