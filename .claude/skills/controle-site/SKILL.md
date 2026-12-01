@@ -8,5 +8,5 @@ description: Contrôle avant toute mise en ligne d'astelsia.fr ou d'un site clie
 3. Données structurées : chaque bloc ld+json se lit (JSON valide), types attendus (FAQPage, ProfessionalService/LocalBusiness, BreadcrumbList).
 4. Parcours clés : taper un nom dans le simulateur → maquette ; « Je veux ce site » → message WhatsApp complet ; liens du menu et du pied de page ; appel et itinéraire sur téléphone.
 5. Animations : images par seconde mesurées (requestAnimationFrame 5 s) ; prefers-reduced-motion respecté.
-6. Captures PC + téléphone montrées au gérant AVANT publication ; publier sur main seulement après « mets en ligne » (méthode : worktree depuis origin/main, copier les fichiers de la branche, nouveau/index.html → index.html sans noindex, sitemap à jour).
+6. Captures PC + téléphone montrées au gérant AVANT publication ; publier sur main seulement après « mets en ligne » (méthode : worktree depuis origin/main, copier les fichiers de la branche, nouveau/index.html → index.html sans noindex, puis `python3 tools/sitemap.py` dans la copie de main après le commit des pages, et un 2e commit pour le plan du site).
 7. Après publication : vérifier que main contient le commit, rappeler la demande d'indexation Search Console des nouvelles pages.
