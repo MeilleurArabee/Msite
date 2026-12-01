@@ -1,0 +1,113 @@
+/* Astelsia — « Rue commerçante » (1/12, passe unslop demandée par le gérant : « ça fait trop IA », direction choisie : rue commerçante).
+   Méthode unslop de Damir Sokolovsky (@heydamir, CC BY 4.0). Direction :
+   produit = le site des commerces de quartier, vu avant de payer ; caractère = chaleureux, artisanal, un peu malicieux ;
+   monde = la rue commerçante (vitrines, stores rayés, enseignes peintes, papier, lumière de fin d'après-midi) ;
+   moments = la maquette vivante de son site (en haut) et la rue dessinée en grand, aux couleurs vives (en bas) ;
+   signature = le bord festonné des stores, repris sous les titres de section. Le reste est calme : fond papier uni,
+   une couleur d'accent (prune, la fin des titres en italique, goût du gérant), pas de halo, pas de verre, pas d'ombre colorée.
+   Mouvement : une seule apparition douce, survols en couleur, et dans la rue les rideaux qui se lèvent (le commerce ouvre). */
+
+.rue {
+  --papier: #f7f4ee; --papier-2: #efe9df; --carte: #fdfbf7; --encre: #1f1b16; --encre-2: #5e554a; --encre-3: #7b7266;
+  --trait: rgba(31, 27, 22, .09); --prune: #6b3f8f; --ease: cubic-bezier(.22, 1, .36, 1);
+  --sol: #e4d8c6; --vitre: #fbecd2; --allume: #ffd387; --rideau: #b9ad9f; --rideau-2: #a89b8c; --enseigne: #2a211b; --enseigne-txt: #fbf3e4;
+  --f-miel: #f2b85c; --f-rose: #ee9fb3; --f-sauge: #9fc39a; --f-lilas: #c3aee6; --f-peche: #ffbd8c; --f-ciel: #9cc6e4; --f-creme: #f1e2c4;
+  background: var(--papier);
+}
+@media (prefers-color-scheme: dark) {
+  .rue {
+    --papier: #161513; --papier-2: #1c1a18; --carte: #1c1a18; --encre: #efe9de; --encre-2: #aaa398; --encre-3: #8a847a;
+    --trait: rgba(239, 233, 222, .09); --prune: #c9a6e8;
+    --sol: #2a2622; --vitre: #3a3128; --rideau: #4a443e; --rideau-2: #3f3a35; --enseigne: #0f0d0b; --enseigne-txt: #f4e7cf;
+    --f-miel: #a8782f; --f-rose: #a3606f; --f-sauge: #5f7d5b; --f-lilas: #7d6a9e; --f-peche: #b57a52; --f-ciel: #557c99; --f-creme: #8c7f68;
+  }
+  .rue .essai select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%23efe9de' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .rue .bouton { background: #efe9de; color: #161513; } .rue .bouton:hover { background: #fff8ec; }
+  .rue .tarif__badge, .rue .flotte { background: #efe9de; color: #161513; }
+}
+
+/* ---------- boutons : rayon de bouton, pas de pilule ; survol = couleur, appui = léger ---------- */
+.rue .bouton { height: 48px; padding: 0 20px; border-radius: 10px; font-weight: 500; transition: background-color .15s var(--ease), transform .12s var(--ease); }
+.rue .bouton:hover { background: #3a3129; } .rue .bouton:active { transform: scale(.98); }
+.rue .bouton--petit { height: 36px; padding: 0 16px; border-radius: 8px; font-size: 15px; }
+.rue .bouton--clair { background: transparent; color: var(--encre); border: 1px solid var(--trait); }
+.rue .bouton--clair:hover { background: var(--papier-2); }
+
+/* ---------- en-tête : papier, un filet ---------- */
+.rue .tete { background: color-mix(in srgb, var(--papier) 92%, transparent); border-bottom-color: var(--trait); }
+.rue .tete__in { padding: 14px 32px; }
+
+/* ---------- la tête : la maquette vivante est la pièce forte ---------- */
+.rue .une { padding-top: 96px; padding-bottom: 96px; }
+.rue .une h1 { font-size: clamp(40px, 5.4vw, 72px); line-height: 1.04; letter-spacing: -.03em; }
+.rue .une__chapo { color: var(--encre-2); }
+.rue .essai { background: var(--carte); border: 1px solid var(--trait); border-radius: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .06); }
+.rue .essai input, .rue .essai select { background-color: var(--papier-2); border-radius: 8px; color: var(--encre); }
+.rue .essai select { background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+.rue .essai .bouton { height: 48px; border-radius: 8px; }
+.rue .une__note { color: var(--encre-3); }
+.rue .direct { filter: drop-shadow(0 16px 32px rgba(0, 0, 0, .12)); }
+
+/* ---------- titres de section : la signature, un petit feston de store sous le titre ---------- */
+.rue .bloc__tete h2 { position: relative; padding-bottom: 20px; }
+.rue .bloc__tete h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 72px; height: 8px;
+  background: radial-gradient(circle at 6px 0, var(--f-miel) 6px, transparent 6.5px) 0 0 / 12px 8px repeat-x; }
+
+/* ---------- les styles : les images sont le contenu ; pas d'inclinaison, un filet ---------- */
+.rue .tuile { border-radius: 12px; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); outline: 1px solid var(--trait); outline-offset: -1px; }
+.rue .tuile img { transition: none; } .rue .tuile:hover img { transform: none; }
+.rue .tuile span { border-radius: 6px; background: var(--carte); color: var(--encre); transition: opacity .15s var(--ease); transform: none; }
+
+/* ---------- étapes : trois colonnes, un filet au-dessus, le chiffre en serif ---------- */
+.rue .etapes li { padding: 24px 0 0; border-top: 1px solid var(--encre); }
+.rue .etapes li::before { display: none; }
+.rue .etapes__n { font: 400 40px/1 var(--serif); color: var(--prune); }
+
+/* ---------- tarifs : cartes papier, la recommandée cerclée d'encre ---------- */
+.rue .bloc--carte { background: var(--papier-2); }
+.rue .tarif { background: var(--carte); border-radius: 16px; border-color: var(--trait); }
+.rue .tarif--mis { border: 1px solid var(--encre); }
+.rue .tarif__badge { border-radius: 6px; font-weight: 500; }
+.rue .tarif__prix { font-variant-numeric: tabular-nums; }
+.rue .tarifs__garantie, .rue .tarifs__note, .rue .bloc__suite { margin-left: auto; margin-right: auto; }
+
+/* ---------- fin : la rue commerçante, le moment fort du bas de page ---------- */
+.rue .fin, .rue .fin.charge { background: var(--papier); color: var(--encre); border-radius: 0; margin: 0; overflow: hidden; animation: none; text-align: center; }
+.rue .fin::before { display: none; }
+.rue .fin__in { padding: 96px 24px 32px; }
+.rue .fin h2 { font-size: clamp(36px, 4.6vw, 56px); } .rue .fin h2 em { color: var(--prune); }
+.rue .fin p, .rue .fin__ou { opacity: 1; color: var(--encre-2); } .rue .fin__ou a { color: var(--encre); }
+.rue-dessin { position: relative; height: clamp(220px, 26vw, 380px); }
+.rue-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rue-svg .sol { fill: var(--sol); } .rue-svg .bord { fill: var(--encre); opacity: .12; }
+.rue-svg .corniche { fill: var(--encre); opacity: .14; }
+.rue-svg .vitre { fill: var(--vitre); } .rue-svg .vitre.allume { fill: var(--allume); }
+.rue-svg .fenetre { fill: var(--vitre); }
+.rue-svg .enseigne { fill: var(--enseigne); }
+.rue-svg .enseigne-txt { fill: var(--enseigne-txt); font: italic 400 17px var(--serif); letter-spacing: .01em; }
+.rue-svg .rideau { fill: var(--rideau); transform-box: fill-box; transform-origin: 50% 0; transition: transform .9s var(--ease); }
+.rue-svg .rideau-raie { stroke: var(--rideau-2); stroke-width: 1.5; }
+.rue-svg .ouvert .rideau { transform: scaleY(.06); }
+.rue-svg .boutique { cursor: pointer; }
+.rue-svg .porte { fill: var(--encre); opacity: .22; }
+.rue-svg .objet { opacity: .9; }
+@media (prefers-color-scheme: dark) { .rue-svg .vitre.allume { fill: #ffcf7a; } .rue-svg .fenetre { fill: #ffcf7a; opacity: .85; } }
+
+/* ---------- pied ---------- */
+.rue .pied { background: var(--papier); }
+
+/* bouton fixe du téléphone */
+.rue .flotte { border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+
+/* une seule apparition, courte (unslop : 300 à 500 ms, 8 px) */
+@media (prefers-reduced-motion: no-preference) {
+  .rue .monte { transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+  .rue .monte.vu { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .rue-svg .rideau { transition: none; } }
+
+@media (max-width: 980px) {
+  .rue .une { padding-top: 48px; padding-bottom: 64px; }
+  .rue .tete__in { padding: 10px 20px; }
+  .rue .fin__in { padding: 64px 20px 24px; }
+}

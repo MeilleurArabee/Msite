@@ -6,8 +6,8 @@
   <title>Création de site pour commerces, maquette offerte — Astelsia</title>
   <meta name="description" content="Astelsia crée le site de votre commerce, partout en France. Voyez votre maquette en 30 secondes, offerte, puis le vrai site à prix fixe.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#fff1df" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1a1438" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta name="darkreader-lock">
   <meta name="robots" content="max-image-preview:large">
@@ -28,10 +28,10 @@
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/maquette/appareils.css?v=10">
   <link rel="stylesheet" href="/assets/national/national.css?v=11">
-  <link rel="stylesheet" href="/assets/national/ciel.css?v=1">
+  <link rel="stylesheet" href="/assets/national/rue.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "La maquette est-elle vraiment offerte ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Vous la créez vous-même en quelques minutes, vous pouvez la garder et la partager. Vous ne payez que si vous voulez le vrai site."}}, {"@type": "Question", "name": "Le site m’appartient-il ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Votre site et votre nom de domaine sont à votre nom."}}, {"@type": "Question", "name": "Et si le résultat ne me plaît pas ?", "acceptedAnswer": {"@type": "Answer", "text": "Vous validez la maquette avant la création, puis vous avez deux séries de retouches. Si, après ces retouches, le site ne vous convient pas, votre acompte vous est remboursé en entier."}}, {"@type": "Question", "name": "Je suis déjà sur Planity ou Uber Eats : à quoi sert un site ?", "acceptedAnswer": {"@type": "Answer", "text": "Ces plateformes servent à réserver ou commander. Le site, c’est votre vitrine sur Google, sans vos concurrents à côté : il donne envie et envoie vos clients directement vers votre Planity ou votre Uber Eats."}}, {"@type": "Question", "name": "Faut-il un abonnement ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. La création se paie une seule fois. L’offre Sérénité (29,70 € par mois) est facultative, sans engagement, et résiliable à tout moment."}}]}</script>
 </head>
-<body class="ciel">
+<body class="rue">
   <a class="saut" href="#contenu">Aller au contenu</a>
 
   <header class="tete">
@@ -45,17 +45,10 @@
   </header>
 
   <main id="contenu">
-    <div class="jour">
-    <div class="ciel-deco" aria-hidden="true">
-      <span class="soleil" id="soleil"></span>
-      <svg class="nuage nuage--1" viewBox="0 0 220 90"><g class="nuage__ombre"><circle cx="60" cy="58" r="26"/><circle cx="104" cy="52" r="32"/><circle cx="150" cy="60" r="24"/><rect x="40" y="58" width="140" height="26" rx="13"/></g><g class="nuage__corps"><circle cx="58" cy="52" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="146" cy="52" r="26"/><circle cx="176" cy="62" r="16"/><rect x="36" y="52" width="150" height="26" rx="13"/></g></svg>
-      <svg class="nuage nuage--2" viewBox="0 0 220 90"><g class="nuage__ombre"><circle cx="60" cy="58" r="26"/><circle cx="104" cy="52" r="32"/><circle cx="150" cy="60" r="24"/><rect x="40" y="58" width="140" height="26" rx="13"/></g><g class="nuage__corps"><circle cx="58" cy="52" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="146" cy="52" r="26"/><circle cx="176" cy="62" r="16"/><rect x="36" y="52" width="150" height="26" rx="13"/></g></svg>
-      <svg class="nuage nuage--3" viewBox="0 0 220 90"><g class="nuage__ombre"><circle cx="60" cy="58" r="26"/><circle cx="104" cy="52" r="32"/><circle cx="150" cy="60" r="24"/><rect x="40" y="58" width="140" height="26" rx="13"/></g><g class="nuage__corps"><circle cx="58" cy="52" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="146" cy="52" r="26"/><circle cx="176" cy="62" r="16"/><rect x="36" y="52" width="150" height="26" rx="13"/></g></svg>
-    </div>
     <!-- ============ Tête : promesse + champ qui mène au simulateur ============ -->
     <section class="une">
       <div class="une__texte">
-                <h1 data-blur-text="150">Le site de votre commerce, <em>avant même de payer.</em></h1>
+                <h1>Le site de votre commerce, <em>avant même de payer</em></h1>
         <p class="une__chapo">Tapez son nom, votre maquette apparaît. Elle vous plaît&nbsp;? On construit le vrai site.</p>
         <form class="essai" action="/maquette/" method="get">
           <label class="visuel-cache" for="essai-nom">Nom de votre commerce</label>
@@ -69,9 +62,9 @@
             <option value="fleuriste">Fleuriste</option><option value="autre">Autre commerce</option>
           </select>
           <input type="hidden" name="s" id="essai-style" value="doree">
-          <button class="bouton" type="submit" data-magnet="60" data-magnet-strength="4" data-magnet-max="8" data-spark>Personnaliser ma maquette</button>
+          <button class="bouton" type="submit">Personnaliser ma maquette</button>
         </form>
-        <p class="une__note">Offerte · Prix fixe, sans abonnement · Site à votre nom</p>
+        <p class="une__note">Maquette offerte, prix fixe, site à votre nom</p>
       </div>
       <div class="une__visuel">
         <div class="direct" aria-label="Aperçu de votre site, en direct">
@@ -83,29 +76,29 @@
 
         <!-- ============ Les styles : un mur d’images ============ -->
 <section class="bloc" id="styles" aria-labelledby="styles-titre">
-<div class="bloc__tete"><h2 id="styles-titre" data-blur-text="90">Quinze styles. <em>Choisissez le vôtre.</em></h2></div>
+<div class="bloc__tete"><h2 id="styles-titre">Choisissez parmi <em>quinze styles</em></h2></div>
 <div class="mur">
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=doree"><img src="/assets/national/pc-doree.webp" width="720" height="450" alt="Style Heure dorée" loading="lazy" decoding="async"><span>Heure dorée</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=rose"><img src="/assets/national/pc-rose.webp" width="720" height="450" alt="Style Rose poudré" loading="lazy" decoding="async"><span>Rose poudré</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=chateau"><img src="/assets/national/pc-chateau.webp" width="720" height="450" alt="Style Château" loading="lazy" decoding="async"><span>Château</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=bonbon"><img src="/assets/national/tel-bonbon.webp" width="360" height="612" alt="Style Bonbon" loading="lazy" decoding="async"><span>Bonbon</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=nuage"><img src="/assets/national/pc-nuage.webp" width="720" height="450" alt="Style Nuage" loading="lazy" decoding="async"><span>Nuage</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=affiche"><img src="/assets/national/pc-affiche.webp" width="720" height="450" alt="Style Affiche" loading="lazy" decoding="async"><span>Affiche</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=etoiles"><img src="/assets/national/tel-etoiles.webp" width="360" height="612" alt="Style Nuit étoilée" loading="lazy" decoding="async"><span>Nuit étoilée</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=lavande"><img src="/assets/national/pc-lavande.webp" width="720" height="450" alt="Style Lavande" loading="lazy" decoding="async"><span>Lavande</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=aurore"><img src="/assets/national/pc-aurore.webp" width="720" height="450" alt="Style Aurore" loading="lazy" decoding="async"><span>Aurore</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=soie"><img src="/assets/national/tel-soie.webp" width="360" height="612" alt="Style Soie" loading="lazy" decoding="async"><span>Soie</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=prairie"><img src="/assets/national/pc-prairie.webp" width="720" height="450" alt="Style Prairie" loading="lazy" decoding="async"><span>Prairie</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=mosaique"><img src="/assets/national/pc-mosaique.webp" width="720" height="450" alt="Style Mosaïque" loading="lazy" decoding="async"><span>Mosaïque</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=eclat"><img src="/assets/national/tel-eclat.webp" width="360" height="612" alt="Style Éclat" loading="lazy" decoding="async"><span>Éclat</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=photo"><img src="/assets/national/pc-photo.webp" width="720" height="450" alt="Style Photo du métier" loading="lazy" decoding="async"><span>Photo du métier</span></a>
-<a class="tuile" data-tilt="8" data-tilt-scale="1.03" href="/maquette/?s=eau"><img src="/assets/national/tel-eau.webp" width="360" height="612" alt="Style Sous l’eau" loading="lazy" decoding="async"><span>Sous l’eau</span></a>
+<a class="tuile" href="/maquette/?s=doree"><img src="/assets/national/pc-doree.webp" width="720" height="450" alt="Style Heure dorée" loading="lazy" decoding="async"><span>Heure dorée</span></a>
+<a class="tuile" href="/maquette/?s=rose"><img src="/assets/national/pc-rose.webp" width="720" height="450" alt="Style Rose poudré" loading="lazy" decoding="async"><span>Rose poudré</span></a>
+<a class="tuile" href="/maquette/?s=chateau"><img src="/assets/national/pc-chateau.webp" width="720" height="450" alt="Style Château" loading="lazy" decoding="async"><span>Château</span></a>
+<a class="tuile" href="/maquette/?s=bonbon"><img src="/assets/national/tel-bonbon.webp" width="360" height="612" alt="Style Bonbon" loading="lazy" decoding="async"><span>Bonbon</span></a>
+<a class="tuile" href="/maquette/?s=nuage"><img src="/assets/national/pc-nuage.webp" width="720" height="450" alt="Style Nuage" loading="lazy" decoding="async"><span>Nuage</span></a>
+<a class="tuile" href="/maquette/?s=affiche"><img src="/assets/national/pc-affiche.webp" width="720" height="450" alt="Style Affiche" loading="lazy" decoding="async"><span>Affiche</span></a>
+<a class="tuile" href="/maquette/?s=etoiles"><img src="/assets/national/tel-etoiles.webp" width="360" height="612" alt="Style Nuit étoilée" loading="lazy" decoding="async"><span>Nuit étoilée</span></a>
+<a class="tuile" href="/maquette/?s=lavande"><img src="/assets/national/pc-lavande.webp" width="720" height="450" alt="Style Lavande" loading="lazy" decoding="async"><span>Lavande</span></a>
+<a class="tuile" href="/maquette/?s=aurore"><img src="/assets/national/pc-aurore.webp" width="720" height="450" alt="Style Aurore" loading="lazy" decoding="async"><span>Aurore</span></a>
+<a class="tuile" href="/maquette/?s=soie"><img src="/assets/national/tel-soie.webp" width="360" height="612" alt="Style Soie" loading="lazy" decoding="async"><span>Soie</span></a>
+<a class="tuile" href="/maquette/?s=prairie"><img src="/assets/national/pc-prairie.webp" width="720" height="450" alt="Style Prairie" loading="lazy" decoding="async"><span>Prairie</span></a>
+<a class="tuile" href="/maquette/?s=mosaique"><img src="/assets/national/pc-mosaique.webp" width="720" height="450" alt="Style Mosaïque" loading="lazy" decoding="async"><span>Mosaïque</span></a>
+<a class="tuile" href="/maquette/?s=eclat"><img src="/assets/national/tel-eclat.webp" width="360" height="612" alt="Style Éclat" loading="lazy" decoding="async"><span>Éclat</span></a>
+<a class="tuile" href="/maquette/?s=photo"><img src="/assets/national/pc-photo.webp" width="720" height="450" alt="Style Photo du métier" loading="lazy" decoding="async"><span>Photo du métier</span></a>
+<a class="tuile" href="/maquette/?s=eau"><img src="/assets/national/tel-eau.webp" width="360" height="612" alt="Style Sous l’eau" loading="lazy" decoding="async"><span>Sous l’eau</span></a>
 </div>
 </section>
 
         <!-- ============ Comment ça marche ============ -->
     <section class="bloc" id="etapes" aria-labelledby="etapes-titre">
-<div class="bloc__tete"><h2 id="etapes-titre" data-blur-text="90">Comment <em>ça marche.</em></h2></div>
+<div class="bloc__tete"><h2 id="etapes-titre">Comment <em>ça marche</em></h2></div>
 <ol class="etapes">
 <li><span class="etapes__n">1</span><b>Vous créez votre maquette</b><p>Deux minutes, sur votre téléphone.</p></li>
 <li><span class="etapes__n">2</span><b>On en parle</b><p>Par message ou au téléphone, comme vous préférez.</p></li>
@@ -113,38 +106,33 @@
 </ol>
 </section>
 
-</div>
-    <!-- ============ L'horizon : le soleil se couche derrière une rue de commerces, les vitrines s'allument ============ -->
-    <div class="horizon" aria-hidden="true"><span class="horizon__soleil"></span><svg class="rue" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice"></svg></div>
-    <div class="nuit">
-    <div class="nuit__ciel" data-galaxie data-couleurs="#ffffff,#ffd9a0,#d9c6ff" data-densite="1" data-eclat="0.32" data-scintille="0.45" data-vitesse="0.3" data-rotation="0.02"></div>
     <!-- ============ Tarifs ============ -->
     <section class="bloc bloc--carte" id="tarifs" aria-labelledby="tarifs-titre">
-<div class="bloc__tete"><h2 id="tarifs-titre" data-blur-text="90">Trois formules. <em>Zéro surprise.</em></h2></div>
+<div class="bloc__tete"><h2 id="tarifs-titre">Trois formules, <em>prix fixes</em></h2></div>
 <div class="tarifs">
-<article class="tarif" data-spotlight>
+<article class="tarif">
 <h3>Solo</h3><p class="tarif__prix">249,90&nbsp;€</p><p class="tarif__detail">Prix de lancement pour nos 3 premiers clients, puis 349,90&nbsp;€</p>
 <ul><li>Une page claire</li><li>Services, tarifs, horaires</li><li>Appeler et itinéraire en un geste</li></ul>
 </article>
-<article class="tarif tarif--mis" data-spotlight>
+<article class="tarif tarif--mis">
 <p class="tarif__badge">Recommandé</p>
 <h3>Business</h3><p class="tarif__prix">649,90&nbsp;€</p><p class="tarif__detail">+ 1 mois Sérénité offert</p>
 <ul><li>Jusqu’à 5 pages</li><li>Galerie et vrais avis Google</li><li>Formulaire de contact</li></ul>
 </article>
-<article class="tarif" data-spotlight>
+<article class="tarif">
 <h3>Signature</h3><p class="tarif__prix">1 349,90&nbsp;€</p><p class="tarif__detail">+ 6 mois Sérénité offerts</p>
 <ul><li>Tout Business</li><li>Commande ou réservation en ligne</li><li>Un univers rien que pour vous</li></ul>
 </article>
 </div>
 <p class="tarifs__garantie">Pas convaincu après les retouches&nbsp;? <b>Acompte remboursé.</b></p>
 <p class="tarifs__note">Paiement unique. <b>Sérénité</b>, facultative&nbsp;: 29,70&nbsp;€ par mois, sans engagement (hébergement, domaine, 3 modifications par mois). TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
-<p class="bloc__suite"><a class="bouton" href="/maquette/" data-magnet="60" data-magnet-strength="4" data-magnet-max="8" data-spark>Créer ma maquette</a></p>
+<p class="bloc__suite"><a class="bouton" href="/maquette/">Créer ma maquette</a></p>
 </section>
 
     <!-- ============ Questions ============ -->
     <section class="bloc" id="questions" aria-labelledby="questions-titre">
       <div class="bloc__tete">
-        <h2 id="questions-titre" data-blur-text="90">Vos <em>questions.</em></h2>
+        <h2 id="questions-titre">Vos <em>questions</em></h2>
       </div>
       <div class="faq">
         <details><summary>La maquette est-elle vraiment offerte&nbsp;?</summary><p>Oui. Vous la créez vous-même en quelques minutes, vous pouvez la garder et la partager. Vous ne payez que si vous voulez le vrai site.</p></details>
@@ -158,16 +146,15 @@
 
     <!-- ============ Fin : le deuxième moment coloré ============ -->
     <section class="fin" aria-labelledby="fin-titre">
-      <div class="fin__aurore" data-aurore data-couleur1="#ffc98a" data-couleur2="#b48cff" data-vitesse="0.5" data-bande="0.42"></div>
       <div class="fin__in">
-        <h2 id="fin-titre" data-blur-text="90">Votre commerce mérite <em>d’être trouvé.</em></h2>
-                <a class="bouton bouton--peche" href="/maquette/" data-magnet="60" data-magnet-strength="4" data-magnet-max="8" data-spark="#6b3f8f,#23182f">Créer ma maquette</a>
+        <h2 id="fin-titre">Ouvrez <em>votre vitrine en ligne</em></h2>
+                <a class="bouton" href="/maquette/">Créer ma maquette</a>
         <p class="fin__ou">Une question avant&nbsp;? <a href="https://wa.me/33623672692" rel="noopener">Écrivez-nous sur WhatsApp</a></p>
       </div>
+      <div class="rue-dessin" aria-hidden="true"><svg class="rue-svg" viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice"></svg></div>
     </section>
-    </div>
   </main>
-<a class="flotte" id="flotte" href="/maquette/" data-spark hidden>Créer ma maquette</a>
+<a class="flotte" id="flotte" href="/maquette/" hidden>Créer ma maquette</a>
 
   <footer class="pied">
 <div class="pied__in">
@@ -178,10 +165,6 @@
 </footer>
   <script src="/assets/maquette/site.js?v=10"></script>
   <script src="/assets/national/national.js?v=5"></script>
-<script src="/assets/effets/blur-text.js?v=2"></script>
-  <script src="/assets/effets/effets.js?v=2" defer></script>
-  <script src="/assets/effets/galaxie.js?v=1" defer></script>
-  <script src="/assets/effets/aurore.js?v=1" defer></script>
-  <script src="/assets/national/ciel.js?v=1" defer></script>
+  <script src="/assets/national/rue.js?v=1" defer></script>
 </body>
 </html>
