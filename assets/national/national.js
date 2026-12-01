@@ -54,6 +54,10 @@
       logo.classList.remove('tilt'); void logo.offsetWidth; logo.classList.add('tilt');
     }
   });
+  // tour 4 : fond de la bande finale chargé seulement à l'approche
+  (function () { var f = document.querySelector('.fin'); if (!f) return;
+    if (!('IntersectionObserver' in window)) { f.classList.add('charge'); return; }
+    var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { f.classList.add('charge'); o.disconnect(); } }, { rootMargin: '800px 0px' }); o.observe(f); })();
   window.addEventListener('resize', echelle); echelle();
   // la page s'ouvre avec une image (rapide) ; le vrai aperçu se branche dès qu'on tape ou qu'on choisit un style
   if ('requestIdleCallback' in window) requestIdleCallback(function () { pret = true; ecrire(); }); else setTimeout(function () { pret = true; ecrire(); }, 1200);
