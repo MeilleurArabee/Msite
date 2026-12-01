@@ -210,3 +210,13 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 
 /* tour 4 (1/12) : l'image de la bande finale ne se charge qu'à l'approche (47 ko de moins au premier écran) */
 .fin.charge { background-image: url(../maquette/art/lavande-pc.webp); }
+
+/* ---------- Effets (assets/effets/effets.js, adaptés de React Bits) ---------- */
+.tilt { will-change: transform; }
+.tilt-reflet { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(farthest-corner circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
+    rgba(255, 255, 255, calc(var(--tc-glare, 0) * .34)) 0%, rgba(255, 255, 255, calc(var(--tc-glare, 0) * .285)) 18%,
+    rgba(255, 255, 255, calc(var(--tc-glare, 0) * .108)) 36%, rgba(255, 255, 255, calc(var(--tc-glare, 0) * .003)) 54%, rgba(255, 255, 255, 0) 60%); }
+.tuile span { z-index: 3; }
+.tuile.tilt:hover img { transform: none; }
+.etincelles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
