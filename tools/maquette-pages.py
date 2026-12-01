@@ -350,10 +350,16 @@ def faq_metier(slug, votre, points):
          "Comptez environ une semaine avec Solo, deux avec Business et trois avec Signature, une fois vos photos et vos textes reçus. Le délai exact est écrit sur le devis."),
     ]
     items = "".join(f'<details><summary><h3>{html.escape(a)}</h3></summary><p>{html.escape(b)}</p></details>' for a, b in q)
+    service = {"@context": "https://schema.org", "@type": "Service", "name": f"Création de site internet pour {votre}",
+               "serviceType": "Création de site vitrine", "areaServed": {"@type": "Country", "name": "France"},
+               "provider": {"@type": "ProfessionalService", "@id": "https://astelsia.fr/#astelsia", "name": "Astelsia", "url": "https://astelsia.fr/"},
+               "url": f"https://astelsia.fr/maquette/{slug}/",
+               "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR"} for n, p in (("Solo", "249.90"), ("Business", "649.90"), ("Signature", "1349.90"))]}
     data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
     return (f'\n    <h2 class="guide__titre guide__titre--faq">Questions <em>fréquentes</em></h2>\n    <div class="liste">{items}</div>'
             f'\n    <p class="guide__plus"><a href="/questions/">Toutes les questions sur le site de votre commerce</a></p>'
-            f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+            f'\n    <script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+            f'\n    <script type="application/ld+json">{json.dumps(service, ensure_ascii=False)}</script>')
 
 
 def guide(slug, votre, points):
@@ -385,15 +391,15 @@ def main():
         "coiffure", "Le site de votre commerce, <em>sous vos yeux</em>",
         "Tapez son nom, choisissez un style. C’est offert.",
         "", "/maquette/", "Votre maquette de site offerte, en direct — Astelsia",
-        "Tapez le nom de votre commerce, votre métier et votre ville : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte et sans engagement."))
+        "Tapez le nom de votre commerce : la maquette de votre site se dessine en direct, sur ordinateur et téléphone. Offerte, sans engagement."))
     # une page par métier
     for slug, (cle, votre, points) in PAGES.items():
         ecrire(os.path.join(racine, slug, "index.html"), simulateur(
             cle, f"Le site de votre {html.escape(votre)}, <em>sous vos yeux</em>",
             "Tapez son nom, choisissez un style. C’est offert.",
             guide(slug, votre, points), f"/maquette/{slug}/",
-            f"Site pour {votre} : voyez le vôtre en direct — Astelsia",
-            f"Créez la maquette du site de votre {votre} en 30 secondes : votre nom, votre ville, vos couleurs. Offerte, sans engagement, partout en France."))
+            f"Site pour {votre}, maquette offerte — Astelsia",
+            f"Site internet pour {votre} : votre maquette en 30 secondes, offerte. Puis le vrai site à prix fixe, à votre nom, partout en France."))
     # l'aperçu en grand
     ecrire(os.path.join(racine, "apercu", "index.html"), tete("Votre site — maquette Astelsia", "Aperçu d’une maquette de site réalisée avec Astelsia.", "/maquette/apercu/",
         '\n  <meta name="robots" content="noindex">') + f"""<body class="apercu">

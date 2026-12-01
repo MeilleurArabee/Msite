@@ -152,8 +152,7 @@ def page():
         items = "".join(f'<details id="{ancre(q)}"><summary><h3>{html.escape(q)}</h3></summary><p>{r}</p></details>' for q, r in qs)
         blocs += f'<section class="theme" id="{ancre(t)}" aria-labelledby="t-{ancre(t)}"><h2 id="t-{ancre(t)}">{html.escape(t)}</h2><div class="liste">{items}</div></section>\n'
     titre = "Vos questions sur le site de votre commerce — Astelsia"
-    desc = ("Prix d’un site pour un commerce, Google, Planity, Uber Eats, nom de domaine, délais : les réponses claires d’Astelsia, "
-            f"créateur de sites pour les commerces de proximité partout en France. {n} questions.")
+    desc = f"Prix d’un site pour un commerce, Google, Planity, Uber Eats, nom de domaine, délais : {n} réponses claires d’Astelsia."
     return f"""<!doctype html>
 <html lang="fr">
 <head>
