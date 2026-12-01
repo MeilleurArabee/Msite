@@ -15,7 +15,7 @@ QUESTIONS = [
     ("Prix et paiement", [
         ("Combien coûte un site internet pour un commerce ?",
          "Le plus souvent entre quelques centaines et quelques milliers d’euros, selon le nombre de pages et les fonctions (réservation, commande en ligne). "
-         "Chez Astelsia, les prix sont fixes et annoncés à l’avance : Solo 249,90&nbsp;€ (prix de lancement, puis 349,90&nbsp;€), Business 649,90&nbsp;€ et Signature 1&nbsp;349,90&nbsp;€. "
+         "Chez Astelsia, les prix sont fixes et annoncés à l’avance : Solo 249,90&nbsp;€ (prix de lancement pour nos 3 premiers clients, puis 349,90&nbsp;€), Business 649,90&nbsp;€ et Signature 1&nbsp;349,90&nbsp;€. "
          "Et vous voyez d’abord <a href=\"/maquette/\">votre maquette, offerte</a>."),
         ("Pourquoi les prix varient-ils autant d’un prestataire à l’autre ?",
          "Parce qu’ils n’incluent pas les mêmes choses : le temps passé, le sur-mesure, l’hébergement, le nom de domaine, les retouches et le suivi. "
@@ -175,7 +175,7 @@ def page():
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/national/national.css?v=5">
+  <link rel="stylesheet" href="/assets/national/national.css?v=9">
   <script type="application/ld+json">{json.dumps(faq, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(fil, ensure_ascii=False)}</script>
 </head>

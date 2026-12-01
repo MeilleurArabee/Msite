@@ -134,7 +134,7 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 
 /* ---------- téléphone ---------- */
 @media (max-width: 980px) {
-  .tete__nav { display: none; } .tete__in { padding: 12px 20px; justify-content: space-between; }
+  .tete__nav { gap: 20px; font-size: 14px; } .tete__nav a[href$="#styles"] { display: none; } .tete__in { padding: 12px 20px; justify-content: space-between; }
   .une { grid-template-columns: 1fr; padding: 40px 20px 40px; gap: 32px; }
   .une h1 { font-size: 44px; } .une__chapo { font-size: 17px; }
   .garanties { grid-template-columns: 1fr 1fr; padding: 0 20px 48px; gap: 0; }
@@ -210,3 +210,34 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
 
 /* tour 4 (1/12) : l'image de la bande finale ne se charge qu'à l'approche (47 ko de moins au premier écran) */
 .fin.charge { background-image: url(../maquette/art/lavande-pc.webp); }
+
+/* ---------- Effets (assets/effets/effets.js, adaptés de React Bits) ---------- */
+.tilt { will-change: transform; }
+.tilt-reflet { position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(farthest-corner circle at var(--tc-gx, 50%) var(--tc-gy, 50%),
+    rgba(255, 255, 255, calc(var(--tc-glare, 0) * .34)) 0%, rgba(255, 255, 255, calc(var(--tc-glare, 0) * .285)) 18%,
+    rgba(255, 255, 255, calc(var(--tc-glare, 0) * .108)) 36%, rgba(255, 255, 255, calc(var(--tc-glare, 0) * .003)) 54%, rgba(255, 255, 255, 0) 60%); }
+.tuile span { z-index: 3; }
+.tuile.tilt:hover img { transform: none; }
+.etincelles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+.tuile.tilt, .tuile.tilt.monte.vu { transition: opacity .6s var(--ease); } /* l'inclinaison suit la souris image par image : pas de transition sur transform */
+.spot { isolation: isolate; } /* pas d'overflow hidden : le badge « Recommandé » dépasse en haut */
+.spot-lumiere { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; }
+/* étapes : le trait du haut se dessine de gauche à droite quand l'étape arrive */
+.etapes li { border-top: 0; position: relative; }
+.etapes li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--encre); transform-origin: left; }
+.etapes li.monte::before { transform: scaleX(0); transition: transform 1s var(--ease) .15s; }
+.etapes li.monte.vu::before { transform: none; }
+.etapes li:nth-child(2) { transition-delay: .08s; } .etapes li:nth-child(2)::before { transition-delay: .25s; }
+.etapes li:nth-child(3) { transition-delay: .16s; } .etapes li:nth-child(3)::before { transition-delay: .35s; }
+/* questions : la réponse s'ouvre en glissant (navigateurs récents ; ailleurs, ouverture normale) */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+  /* bande finale : le paysage glisse doucement au défilement (sans JavaScript) */
+  @supports (animation-timeline: view()) {
+    .fin { animation: fin-parallaxe linear both; animation-timeline: view(); }
+    @keyframes fin-parallaxe { from { background-position: center 10%; } to { background-position: center 55%; } }
+  }
+}

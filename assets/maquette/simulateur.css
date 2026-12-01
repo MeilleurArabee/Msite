@@ -223,6 +223,12 @@ select.field__input { background-image: url("data:image/svg+xml,%3Csvg xmlns='ht
   .revelation { background: #0d0912; }
   .apercu__barre { background: rgba(36, 27, 48, .94); }
 }
+.veux-flotte { display: none; }
+@media (max-width: 720px) {
+  .veux-flotte { display: inline-flex; position: fixed; z-index: 30; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 8px 24px rgba(42, 26, 58, .18); transition: opacity .25s ease, transform .25s ease; }
+  .veux-flotte.cache { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  body { padding-bottom: 84px; }
+}
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

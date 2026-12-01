@@ -41,7 +41,7 @@
   if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     var blocs = document.querySelectorAll('.bloc__tete, .tuile, .etapes li, .tarif, .faq, .fin__in');
     var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vu'); io2.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    blocs.forEach(function (b) { b.classList.add('monte'); io2.observe(b); });
+    blocs.forEach(function (b) { if (b.querySelector('[data-blur-text]')) return; b.classList.add('monte'); io2.observe(b); }); // les titres flous ont leur propre apparition
   }
   // petit secret : trois touches rapides sur le logo = un style au hasard dans l'aperçu
   var logo = document.querySelector('.tete .logo'), touches = [];
