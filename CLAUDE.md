@@ -33,6 +33,8 @@ Radar (trouve les commerces + mails) → Plume (trouve les bons détails vrais) 
 
 ## Règles de travail
 
+- **Skills d'abord (1/12, décision du gérant : « concentrer tous nos efforts avec les skills trouvés et installés »)** : avant chaque tâche, choisir et charger le skill adapté, et le dire au gérant. Site : unslop + impeccable + frontend-design (design), animations-reactbits (effets), controle-site + webapp-testing (contrôle), seo / seo-geo / seo-local / seo-schema (Google). Vente : reponse-oui, objections, mk-copywriting, mk-cold-email, mk-offers, mk-cro, mk-marketing-psychology, mk-sales-enablement. Réseaux : mk-social. Veille : last30days. Clients : livraison-client, fiche-google. Méthode : mode-tours. Nos règles et les goûts du gérant priment toujours sur un skill.
+
 - **Mode tours (1/12, demande du gérant)** : après CHAQUE demande de création ou d'amélioration, enchaîner seul 5 tours « améliore encore » (ou N si demandé, max 10 ; « un seul tour » = 1), un commit par tour, arrêt après 2 tours sans vraie amélioration, puis un récapitulatif court. Skill `mode-tours` (dépôt astelsia-radar).
 
 - Demander avant un gros changement ; pour un choix de design, proposer 2 ou 3 options avec une recommandation.
