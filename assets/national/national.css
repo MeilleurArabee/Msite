@@ -241,3 +241,6 @@ h1 em, h2 em, h3 em { font-style: italic; color: var(--prune); }
     @keyframes fin-parallaxe { from { background-position: center 10%; } to { background-position: center 55%; } }
   }
 }
+.tarifs--deux { grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; }
+.tarif__prix small { font: 400 18px var(--sans, inherit); color: var(--encre-2); margin-left: 4px; }
+@media (max-width: 760px) { .tarifs--deux { grid-template-columns: 1fr; } }

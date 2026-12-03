@@ -15,17 +15,16 @@ QUESTIONS = [
     ("Prix et paiement", [
         ("Combien coûte un site internet pour un commerce ?",
          "Le plus souvent entre quelques centaines et quelques milliers d’euros, selon le nombre de pages et les fonctions (réservation, commande en ligne). "
-         "Chez Astelsia, les prix sont fixes et annoncés à l’avance : Solo 249,90&nbsp;€ (prix de lancement pour nos 3 premiers clients, puis 349,90&nbsp;€), Business 649,90&nbsp;€ et Signature 1&nbsp;349,90&nbsp;€. "
+         "Chez Astelsia, les prix sont fixes et annoncés à l’avance : 149,90&nbsp;€ en une fois, ou 19,90&nbsp;€ par mois sans engagement, pour nos 3 premiers commerçants (puis 249,90&nbsp;€ ou 24,90&nbsp;€ par mois). "
          "Et vous voyez d’abord <a href=\"/maquette/\">votre maquette, offerte</a>."),
         ("Pourquoi les prix varient-ils autant d’un prestataire à l’autre ?",
          "Parce qu’ils n’incluent pas les mêmes choses : le temps passé, le sur-mesure, l’hébergement, le nom de domaine, les retouches et le suivi. "
          "Comparez toujours ce qui est écrit sur le devis. Chez Astelsia, tout y est noté : ce qui est inclus, les retouches, et ce qui reste à votre charge."),
         ("Y a-t-il des frais cachés ou un abonnement obligatoire ?",
-         "Non. La création du site se paie une seule fois, au prix annoncé. "
-         "Le seul coût régulier possible est votre nom de domaine (environ une dizaine d’euros par an pour un .fr), à votre nom. "
-         "L’offre Sérénité (29,70&nbsp;€ par mois) est facultative et sans engagement : on s’occupe de tout, nom de domaine compris."),
+         "Non. Vous choisissez : payer le site une seule fois, au prix annoncé (le seul coût régulier est alors votre nom de domaine, environ une dizaine d’euros par an pour un .fr, à votre nom), "
+         "ou le payer au mois, sans engagement, avec l’hébergement, le nom de domaine et les petites modifications compris. Au mois, le site est à vous après 12 mois."),
         ("Comment se passe le paiement ?",
-         "Un acompte de 50&nbsp;% au lancement, et le solde à la mise en ligne, sur facture. "
+         "En une fois : un acompte de 50&nbsp;% au lancement, et le solde à la mise en ligne, sur facture (ou en 3 fois sans frais). Au mois : le premier mois à la signature, puis chaque mois. "
          "Astelsia est une entreprise individuelle française, avec un SIRET (132&nbsp;960&nbsp;097&nbsp;00013) écrit sur chaque devis et chaque facture."),
         ("Et si le site ne me plaît pas ?",
          "Vous validez la maquette avant la création, puis vous avez deux séries de retouches. "
@@ -63,7 +62,7 @@ QUESTIONS = [
          "qui donne envie aux clientes et les envoie directement réserver sur votre Planity."),
         ("Je suis sur Uber Eats ou Deliveroo : ai-je besoin d’un site ?",
          "Les plateformes de livraison prennent une commission sur chaque commande et montrent vos concurrents juste à côté de vous. "
-         "Votre site présente votre carte et vos horaires, renvoie vers vos plateformes, et peut même prendre les commandes en direct, sans commission, avec la formule Signature."),
+         "Votre site présente votre carte et vos horaires, renvoie vers vos plateformes. La commande en ligne en direct, sans commission, se fait sur devis."),
         ("Site ou fiche Google : par quoi commencer ?",
          "Par la fiche Google, gratuite : c’est elle qui s’affiche sur Maps. Le site vient ensuite la compléter avec tout ce qu’une fiche ne montre pas bien : "
          "vos prestations détaillées, vos photos, votre histoire, et vos boutons pour appeler, réserver ou commander."),
@@ -73,19 +72,19 @@ QUESTIONS = [
          "Ce que vos clients cherchent, dans cet ordre : vos prestations ou votre carte avec les prix, vos horaires, l’adresse et l’itinéraire, "
          "un bouton pour appeler, des photos et vos avis. Pas plus. Nos <a href=\"/maquette/coiffeur/\">guides par métier</a> détaillent ce qui compte chez vous."),
         ("Une seule page suffit-elle ?",
-         "Souvent, oui, pour démarrer : c’est la formule Solo, une page claire pour être trouvé et appelé. "
-         "Business ajoute jusqu’à 5 pages (carte, galerie, avis, contact) ; Signature ajoute la réservation ou la commande en ligne."),
+         "Souvent, oui : une page claire suffit pour être trouvé et appelé. "
+         "Votre site s’adapte à ce que vous proposez : carte, galerie, avis, contact, en une page ou en plusieurs si besoin."),
         ("Je n’ai pas de belles photos, comment faire ?",
          "Votre téléphone suffit : prenez vos réalisations ou vos plats près d’une fenêtre, en lumière du jour. "
          "En attendant, nous utilisons des photos d’illustration libres de droits, jamais celles d’un autre commerce."),
         ("Mes clients pourront-ils réserver ou commander en ligne ?",
-         "Oui. Avec la formule Signature, ils choisissent le jour et l’heure, sans commission. "
+         "Oui, sur devis : ils choisissent le jour et l’heure, sans commission. "
          "Si vous utilisez déjà Planity, Treatwell, Uber Eats ou Deliveroo, votre site y renvoie d’un bouton."),
         ("Le site sera-t-il adapté au téléphone ?",
          "Oui, il est même conçu d’abord pour le téléphone, puisque c’est là que vos clients vous cherchent. Vous voyez les deux versions dès votre maquette."),
         ("Puis-je modifier mon site moi-même ?",
          "Vous n’avez rien à apprendre : vous nous écrivez, on modifie. Les petites corrections (une faute, un horaire, un prix) sont offertes pendant 30 jours après la mise en ligne, "
-         "puis l’offre Sérénité comprend jusqu’à 3 modifications par mois."),
+         "puis, avec le site au mois, les petites modifications sont comprises."),
     ]),
     ("Nom de domaine, hébergement, règles", [
         ("Le site et le nom de domaine m’appartiennent-ils ?",
@@ -95,16 +94,16 @@ QUESTIONS = [
          "S’il est déjà pris, on choisit une variante claire, souvent avec votre ville."),
         ("Où le site est-il hébergé ?",
          "Nos sites sont légers et hébergés sur une infrastructure fiable et rapide. L’hébergement de base est offert ; "
-         "avec l’offre Sérénité, on s’occupe aussi de votre nom de domaine, des mises à jour et de la sécurité."),
+         "avec le site au mois, on s’occupe aussi de votre nom de domaine, des mises à jour et de la sécurité."),
         ("Faut-il des mentions légales et un bandeau cookies ?",
          "Des mentions légales, oui : nous les rédigeons avec vous (qui édite le site, qui l’héberge). "
          "Un bandeau cookies n’est nécessaire que si le site dépose des traceurs (publicité, certaines mesures d’audience) : nos sites n’en déposent pas par défaut."),
-        ("Que se passe-t-il si j’arrête l’offre Sérénité ?",
-         "Votre site et votre nom de domaine restent à vous. Vous renouvelez simplement votre nom de domaine vous-même, et vous pouvez nous demander les fichiers de votre site."),
+        ("Que se passe-t-il si j’arrête le site au mois ?",
+         "Votre nom de domaine reste à vous. Après 12 mois, le site aussi : vous renouvelez simplement votre nom de domaine vous-même, et vous pouvez nous demander les fichiers de votre site. Avant 12 mois, le site est mis en pause, et vous pouvez le reprendre quand vous voulez."),
     ]),
     ("Délais et déroulé", [
         ("Combien de temps faut-il pour créer un site ?",
-         "Comptez environ une semaine pour Solo, deux pour Business et trois pour Signature, une fois vos photos et vos textes reçus. "
+         "Comptez environ une semaine, une fois vos photos et vos textes reçus. "
          "Le délai exact est fixé ensemble et écrit sur le devis."),
         ("Comment se passe la création d’un site avec Astelsia ?",
          "1. Vous créez votre maquette en deux minutes. 2. On en parle, par message ou au téléphone. "

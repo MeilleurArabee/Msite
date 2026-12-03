@@ -341,8 +341,8 @@ def faq_metier(slug, votre, points):
     plat = RESA.get(slug)
     q = [
         (f"Combien coûte un site pour {d[2:]} {votre} ?",
-         f"Chez Astelsia, le site {d} {votre} coûte 249,90 € avec Solo (une page claire, prix de lancement, puis 349,90 €), 649,90 € avec Business (jusqu’à 5 pages, galerie, avis) "
-         f"ou 1 349,90 € avec Signature (réservation ou commande en ligne). Prix fixes, et la maquette est offerte : vous la voyez en haut de cette page avant de payer quoi que ce soit."),
+         f"Chez Astelsia, le site {d} {votre} coûte 149,90 € en une fois, ou 19,90 € par mois sans engagement (hébergement et petites modifications compris) : c’est notre prix de démarrage pour nos 3 premiers commerçants, "
+         f"puis 249,90 € ou 24,90 € par mois. Prix fixes, et la maquette est offerte : vous la voyez en haut de cette page avant de payer quoi que ce soit."),
         (f"Que doit montrer le site {d} {votre} ?",
          f"Ce que vos clients cherchent avant de venir : {quoi}. Pas plus : un site court et clair se lit mieux sur téléphone, et Google comprend mieux ce que vous proposez."),
         (f"Ai-je besoin d’un site si je suis déjà sur {plat or 'Facebook'} ?",
@@ -350,14 +350,14 @@ def faq_metier(slug, votre, points):
           f"et il envoie vos clients directement vers votre {plat}.") if plat else
          "Oui, les deux se complètent : Facebook sert à votre actualité, le site est votre vitrine sur Google, à votre nom, lisible sans compte et sans publicité d’un concurrent à côté."),
         (f"En combien de temps {mon} {votre} peut-{'elle' if votre in FEMININ else 'il'} avoir son site ?",
-         "Comptez environ une semaine avec Solo, deux avec Business et trois avec Signature, une fois vos photos et vos textes reçus. Le délai exact est écrit sur le devis."),
+         "Comptez environ une semaine, une fois vos photos et vos textes reçus. Le délai exact est écrit sur le devis."),
     ]
     items = "".join(f'<details><summary><h3>{html.escape(a)}</h3></summary><p>{html.escape(b)}</p></details>' for a, b in q)
     service = {"@context": "https://schema.org", "@type": "Service", "name": f"Création de site internet pour {votre}",
                "serviceType": "Création de site vitrine", "areaServed": {"@type": "Country", "name": "France"},
                "provider": {"@type": "ProfessionalService", "@id": "https://astelsia.fr/#astelsia", "name": "Astelsia", "url": "https://astelsia.fr/"},
                "url": f"https://astelsia.fr/maquette/{slug}/",
-               "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR"} for n, p in (("Solo", "249.90"), ("Business", "649.90"), ("Signature", "1349.90"))]}
+               "offers": [{"@type": "Offer", "name": n, "price": p, "priceCurrency": "EUR"} for n, p in (("Votre site, en une fois", "149.90"), ("Votre site, au mois", "19.90"))]}
     data = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in q]}
     return (f'\n    <h2 class="guide__titre guide__titre--faq">Questions <em>fréquentes</em></h2>\n    <div class="liste">{items}</div>'
             f'\n    <p class="guide__plus"><a href="/questions/">Toutes les questions sur le site de votre commerce</a></p>'
