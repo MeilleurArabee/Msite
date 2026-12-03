@@ -1,12 +1,13 @@
 # Astelsia
 
-> Astelsia crée les sites internet des commerces de proximité partout en France (coiffeurs, barbiers, instituts de beauté, restaurants, boulangeries, fleuristes, boutiques). Le commerçant voit d'abord la maquette de son site, offerte, et ne décide qu'après. Prix fixes, sans abonnement obligatoire, site et nom de domaine au nom du commerçant. Entreprise individuelle, SIRET 132 960 097 00013.
+> Astelsia crée les sites internet des commerces de proximité partout en France (coiffeurs, barbiers, instituts de beauté, restaurants, boulangeries, fleuristes, boutiques). Le commerçant voit d'abord la maquette de son site, offerte, et ne décide qu'après. Prix fixes, en une fois ou au mois sans engagement, site et nom de domaine au nom du commerçant. Entreprise individuelle, SIRET 132 960 097 00013.
 
 ## Tarifs
-- Site Solo : 249,90 € (prix de lancement pour les 3 premiers clients, puis 349,90 €), une page pour être trouvé et appelé.
-- Site Business : 649,90 €, jusqu'à 5 pages, galerie, avis Google, formulaire, 1 mois Sérénité offert.
-- Site Signature : 1 349,90 €, Business + réservation ou commande en ligne sans commission, 6 mois Sérénité offerts.
-- Sérénité : 29,70 € par mois, sans engagement (hébergement, nom de domaine, 3 modifications par mois).
+- Un seul site, deux façons de payer : 249,90 € en une fois (ou en 3 fois sans frais), ou 24,90 € par mois sans engagement (hébergement, nom de domaine et petites modifications compris, jusqu'à 3 par mois ; le site est au commerçant après 12 mois).
+- Prix de démarrage pour les 3 premiers commerçants : 149,90 € ou 19,90 € par mois, en échange d'un avis Google et de l'accord pour montrer le site en exemple.
+- Rien à payer avant : le commerçant paie quand son site est prêt et qu'il lui plaît.
+- Modifications : au mois, jusqu'à 3 petites modifications par mois comprises ; en une fois, 30 jours de corrections offertes puis 10 € la petite modification.
+- Commande ou réservation en ligne : sur devis.
 
 ## Pages utiles
 - [Créer sa maquette offerte](https://astelsia.fr/maquette/) : le commerçant tape le nom de son commerce, la maquette se dessine en direct.
