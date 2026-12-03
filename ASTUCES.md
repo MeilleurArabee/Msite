@@ -147,3 +147,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - Stripe Checkout en mode « abonnement » prélève seul chaque mois et envoie lui-même le reçu au client : pas de facture à refaire à la main chaque mois, seulement un relevé à la fin du mois pour le livre des recettes
 - quand on demande l'avis d'une IA sur son projet, lui demander de jouer l'avocat du diable et de classer ses critiques de la plus grave à la moins grave : on évite les compliments vides et on sait par quoi commencer
 - Stripe : régler le « libellé sur le relevé bancaire » (ex. ASTELSIA SITE) dans les réglages publics du compte : le client reconnaît le paiement sur son relevé, et on évite les contestations de « paiement inconnu »
+- avant d'envoyer un mail, regarder seulement ses 2 premières lignes (ce que le commerçant voit dans la notification de son téléphone) : si elles ne donnent pas envie d'ouvrir, le reste ne sera jamais lu
