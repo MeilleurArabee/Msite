@@ -341,7 +341,7 @@ def faq_metier(slug, votre, points):
     plat = RESA.get(slug)
     q = [
         (f"Combien coûte un site pour {d[2:]} {votre} ?",
-         f"Chez Astelsia, le site {d} {votre} coûte 149,90 € en une fois, ou 19,90 € par mois sans engagement (hébergement et petites modifications compris) : c’est notre prix de démarrage pour nos 3 premiers commerçants, "
+         f"Chez Astelsia, le site {d} {votre} coûte 149,90 € en une fois, ou 19,90 € par mois sans engagement (hébergement et jusqu’à 3 petites modifications par mois compris), et rien à payer avant que le site vous plaise : c’est notre prix de démarrage pour nos 3 premiers commerçants, "
          f"puis 249,90 € ou 24,90 € par mois. Prix fixes, et la maquette est offerte : vous la voyez en haut de cette page avant de payer quoi que ce soit."),
         (f"Que doit montrer le site {d} {votre} ?",
          f"Ce que vos clients cherchent avant de venir : {quoi}. Pas plus : un site court et clair se lit mieux sur téléphone, et Google comprend mieux ce que vous proposez."),

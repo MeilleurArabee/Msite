@@ -24,11 +24,11 @@ QUESTIONS = [
          "Non. Vous choisissez : payer le site une seule fois, au prix annoncé (le seul coût régulier est alors votre nom de domaine, environ une dizaine d’euros par an pour un .fr, à votre nom), "
          "ou le payer au mois, sans engagement, avec l’hébergement, le nom de domaine et les petites modifications compris. Au mois, le site est à vous après 12 mois."),
         ("Comment se passe le paiement ?",
-         "En une fois : un acompte de 50&nbsp;% au lancement, et le solde à la mise en ligne, sur facture (ou en 3 fois sans frais). Au mois : le premier mois à la signature, puis chaque mois. "
+         "Rien à payer avant : vous payez quand votre site est prêt et qu’il vous plaît. En une fois, par carte ou par virement (ou en 3 fois sans frais) ; au mois, le premier mois à la mise en ligne, puis chaque mois. Votre site passe alors sur votre nom de domaine. "
          "Astelsia est une entreprise individuelle française, avec un SIRET (132&nbsp;960&nbsp;097&nbsp;00013) écrit sur chaque devis et chaque facture."),
         ("Et si le site ne me plaît pas ?",
          "Vous validez la maquette avant la création, puis vous avez deux séries de retouches. "
-         "Si, après ces retouches, le site ne vous convient pas, votre acompte vous est remboursé en entier."),
+         "Vous ne payez qu’à la fin, si le site vous plaît : s’il ne vous plaît pas, vous ne payez rien."),
         ("Puis-je voir mon site avant de m’engager ?",
          "Oui. Sur <a href=\"/maquette/\">astelsia.fr/maquette</a>, vous tapez le nom de votre commerce et votre maquette se dessine en direct, sur ordinateur et téléphone. "
          "C’est offert, sans inscription, et rien n’est enregistré."),
@@ -84,7 +84,7 @@ QUESTIONS = [
          "Oui, il est même conçu d’abord pour le téléphone, puisque c’est là que vos clients vous cherchent. Vous voyez les deux versions dès votre maquette."),
         ("Puis-je modifier mon site moi-même ?",
          "Vous n’avez rien à apprendre : vous nous écrivez, on modifie. Les petites corrections (une faute, un horaire, un prix) sont offertes pendant 30 jours après la mise en ligne, "
-         "puis, avec le site au mois, les petites modifications sont comprises."),
+         "puis 10&nbsp;€ la petite modification ; avec le site au mois, jusqu’à 3 petites modifications par mois sont comprises."),
     ]),
     ("Nom de domaine, hébergement, règles", [
         ("Le site et le nom de domaine m’appartiennent-ils ?",
