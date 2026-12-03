@@ -148,3 +148,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - quand on demande l'avis d'une IA sur son projet, lui demander de jouer l'avocat du diable et de classer ses critiques de la plus grave à la moins grave : on évite les compliments vides et on sait par quoi commencer
 - Stripe : régler le « libellé sur le relevé bancaire » (ex. ASTELSIA SITE) dans les réglages publics du compte : le client reconnaît le paiement sur son relevé, et on évite les contestations de « paiement inconnu »
 - avant d'envoyer un mail, regarder seulement ses 2 premières lignes (ce que le commerçant voit dans la notification de son téléphone) : si elles ne donnent pas envie d'ouvrir, le reste ne sera jamais lu
+- pour un site montré avant paiement, le mettre sur une adresse provisoire bloquée pour Google (noindex) : le commerçant le voit en vrai, mais Google ne l'enregistre pas avant qu'il soit payé et passé sur son nom de domaine
