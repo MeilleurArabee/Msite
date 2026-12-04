@@ -169,3 +169,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - mail-tester.com (gratuit) : on s'envoie un mail depuis contact@ et il note sur 10 nos chances d'arriver en boîte de réception plutôt qu'en spam
 - iPhone : le micro du clavier dicte un message ; dire « virgule », « point » ou « à la ligne » met la ponctuation toute seule
 - Google Cloud → « IAM et administration » → « Quotas » : on y voit (et on règle) combien de recherches Google Maps par jour la clé a le droit de faire
+- Chrome/Edge : Ctrl+Maj+T rouvre l'onglet qu'on vient de fermer par erreur (même plusieurs fois de suite)
