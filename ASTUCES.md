@@ -159,3 +159,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - vérifier sur ionos.fr si le nom du commerce est libre en .fr (ex. tgifhair.fr) avant l'appel : « votre adresse à votre nom » se vend tout seul
 - Telegram : glisser un message du bot vers la gauche pour y répondre directement, le bot sait de quel message on parle
 - Telegram : appui long sur une discussion → « Épingler » pour garder le bot tout en haut de la liste, même quand les clients écrivent
+- webmail Ionos de contact@astelsia.fr : chercher le nom d'un commerce dans « Envoyés » montre mot pour mot ce qu'il a reçu, à relire avant de lui répondre
