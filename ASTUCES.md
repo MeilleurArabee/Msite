@@ -161,3 +161,5 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - Telegram : appui long sur une discussion → « Épingler » pour garder le bot tout en haut de la liste, même quand les clients écrivent
 - webmail Ionos de contact@astelsia.fr : chercher le nom d'un commerce dans « Envoyés » montre mot pour mot ce qu'il a reçu, à relire avant de lui répondre
 - espace client Ionos → « E-mail » : on y voit combien de boîtes mail le pack inclut déjà, parfois une 2e adresse ne coûte rien de plus
+- Ionos : les « Redirections email » sont gratuites et illimitées (ex. devis@astelsia.fr qui arrive dans la boîte actuelle)
+- avant d'acheter un nom de domaine, le taper dans un moteur de recherche entre guillemets : s'il a déjà servi à du spam ou à un autre commerce, on le voit tout de suite
