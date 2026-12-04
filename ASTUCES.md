@@ -164,3 +164,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - Ionos : les « Redirections email » sont gratuites et illimitées (ex. devis@astelsia.fr qui arrive dans la boîte actuelle)
 - avant d'acheter un nom de domaine, le taper dans un moteur de recherche entre guillemets : s'il a déjà servi à du spam ou à un autre commerce, on le voit tout de suite
 - annuaire-entreprises.data.gouv.fr (gratuit, officiel) : date de création, activité et dirigeant d'un commerce, pour féliciter le bon prénom pour son ouverture
+- Messenger : un 1er message à un inconnu arrive dans ses « Invitations » ; une vraie photo de profil et « Anas · Astelsia » dans le nom donnent envie de l'ouvrir
