@@ -167,3 +167,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - Messenger : un 1er message à un inconnu arrive dans ses « Invitations » ; une vraie photo de profil et « Anas · Astelsia » dans le nom donnent envie de l'ouvrir
 - bodacc.fr → Rechercher une annonce → « Immatriculations » + ton département : les commerces créés cette semaine, gratuit et officiel
 - mail-tester.com (gratuit) : on s'envoie un mail depuis contact@ et il note sur 10 nos chances d'arriver en boîte de réception plutôt qu'en spam
+- iPhone : le micro du clavier dicte un message ; dire « virgule », « point » ou « à la ligne » met la ponctuation toute seule
