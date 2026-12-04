@@ -153,3 +153,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur iPhone, une image reçue dans une appli s'ouvre en grand d'un toucher, puis « Partager » → « Enregistrer l'image » la range dans Photos : pratique pour garder les captures d'un site à montrer à un client
 - un site paraît plus haut de gamme avec MOINS d'éléments et plus d'espace : une grande image, le nom en très grand et fin, une seule animation ; chaque bloc ajouté fait baisser l'impression de luxe
 - pour qu'un site « colle » à un commerce, partir d'un OBJET de son métier (clé, miroir, billig, sécateur) qui porte son nom : le visiteur comprend le métier avant de lire un mot
+- sur Google Maps (iPhone), le bouton « Partager » d'une fiche donne le lien exact du commerce : à envoyer en un geste, sans risque de confondre deux commerces au même nom
