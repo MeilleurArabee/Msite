@@ -172,3 +172,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - Chrome/Edge : Ctrl+Maj+T rouvre l'onglet qu'on vient de fermer par erreur (même plusieurs fois de suite)
 - YouTube : appui long sur la vidéo (téléphone) = lecture en vitesse x2 tant qu'on garde le doigt, pratique pour passer les longues intros
 - Codeur.com : activer l'alerte mail sur « site vitrine » pour recevoir les nouveaux projets dès qu'ils sont publiés (les premiers à répondre sont les plus lus)
+- groupe Facebook de sa ville : la loupe du groupe + « site internet » ou « créateur de site » montre ceux qui demandent un site (trier par récent)
