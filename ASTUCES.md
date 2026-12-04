@@ -171,3 +171,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - Google Cloud → « IAM et administration » → « Quotas » : on y voit (et on règle) combien de recherches Google Maps par jour la clé a le droit de faire
 - Chrome/Edge : Ctrl+Maj+T rouvre l'onglet qu'on vient de fermer par erreur (même plusieurs fois de suite)
 - YouTube : appui long sur la vidéo (téléphone) = lecture en vitesse x2 tant qu'on garde le doigt, pratique pour passer les longues intros
+- Codeur.com : activer l'alerte mail sur « site vitrine » pour recevoir les nouveaux projets dès qu'ils sont publiés (les premiers à répondre sont les plus lus)
