@@ -156,3 +156,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur Google Maps (iPhone), le bouton « Partager » d'une fiche donne le lien exact du commerce : à envoyer en un geste, sans risque de confondre deux commerces au même nom
 - sur iPhone, un appui long sur un lien montre un aperçu de la page sans l'ouvrir : on vérifie qu'un site provisoire s'affiche bien avant de l'envoyer
 - sur une fiche Google Maps, onglet Avis trié par « Plus récents » : si le commerçant répond encore à ses clients, il lit ses messages, bon moment pour lui écrire
+- vérifier sur ionos.fr si le nom du commerce est libre en .fr (ex. tgifhair.fr) avant l'appel : « votre adresse à votre nom » se vend tout seul

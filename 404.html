@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page introuvable · Astelsia</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* astelsia.fr/s/<nom> : aperçu privé du site d'un commerce (servi par notre bot, jamais stocké dans ce dépôt public).
+   Cette page répond « 404 » : Google ne l'indexe pas. */
+(function () {
+  var m = /^\/s\/([a-z0-9-]{2,60})\/?$/.exec(location.pathname);
+  if (!m) return;
+  document.documentElement.className = "charge";
+  fetch("https://astelsia-chef.astelsia.workers.dev/s/" + m[1], { cache: "no-store" })
+    .then(function (r) {
+      if (r.ok) return r.text().then(function (html) { document.open(); document.write(html); document.close(); });
+      document.documentElement.className = r.status === 410 ? "eteint" : "";
+    })
+    .catch(function () { document.documentElement.className = "panne"; });
+})();
+</script>
+<style>
+@font-face { font-family: "Fraunces"; src: url(/assets/fonts/fraunces.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Fraunces"; font-style: italic; src: url(/assets/fonts/fraunces-italic.woff2) format("woff2"); font-display: swap; }
+:root { --papier: #f6f1ea; --encre: #23182f; --doux: #6e6377; --prune: #6b3f8f; }
+@media (prefers-color-scheme: dark) { :root { --papier: #17121d; --encre: #f3ece4; --doux: #b4a9bd; --prune: #c9a3ea; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--papier); color: var(--encre); }
+body { font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; min-height: 100vh; padding: 24px 16px; text-align: center; }
+main { max-width: 30rem; }
+h1 { font: 400 clamp(34px, 7vw, 54px)/1.08 "Fraunces", Georgia, serif; margin: 0 0 14px; letter-spacing: -.01em; }
+h1 em { color: var(--prune); }
+p { margin: 0 0 26px; color: var(--doux); }
+a { display: inline-block; color: var(--papier); background: var(--prune); padding: 13px 24px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+a:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
+.msg { display: none; }
+html:not(.charge):not(.eteint):not(.panne) .msg--404, .eteint .msg--eteint, .panne .msg--panne { display: block; }
+.charge .point { display: block; }
+.point { display: none; width: 12px; height: 12px; border-radius: 50%; background: var(--prune); margin: auto; animation: battre 1s ease-in-out infinite alternate; }
+@keyframes battre { to { transform: scale(1.8); opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .point { animation: none; } }
+</style>
+</head>
+<body>
+<span class="point" role="status" aria-label="Chargement"></span>
+<main class="msg msg--404">
+  <h1>Cette page n’existe <em>pas</em></h1>
+  <p>Le lien est peut-être incomplet. L’accueil, lui, est toujours là.</p>
+  <a href="/">Retour à l’accueil</a>
+</main>
+<main class="msg msg--eteint">
+  <h1>Cet aperçu n’est plus <em>en ligne</em></h1>
+  <p>Il a été retiré au bout de quelques jours. Pour le revoir, écrivez-nous.</p>
+  <a href="/">Découvrir Astelsia</a>
+</main>
+<main class="msg msg--panne">
+  <h1>Petit souci de <em>connexion</em></h1>
+  <p>L’aperçu n’a pas pu se charger. Réessayez dans un instant.</p>
+  <a href="">Réessayer</a>
+</main>
+</body>
+</html>

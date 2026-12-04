@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /s/
 
 Sitemap: https://astelsia.fr/sitemap.xml
