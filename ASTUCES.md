@@ -151,3 +151,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour un site montré avant paiement, le mettre sur une adresse provisoire bloquée pour Google (noindex) : le commerçant le voit en vrai, mais Google ne l'enregistre pas avant qu'il soit payé et passé sur son nom de domaine
 - Google Places compte ses quotas par jour et repart à zéro vers 9 h (heure de Paris) : lancer les outils qui l'utilisent le matin plutôt que le soir, quand la journée l'a déjà épuisé
 - sur iPhone, une image reçue dans une appli s'ouvre en grand d'un toucher, puis « Partager » → « Enregistrer l'image » la range dans Photos : pratique pour garder les captures d'un site à montrer à un client
+- un site paraît plus haut de gamme avec MOINS d'éléments et plus d'espace : une grande image, le nom en très grand et fin, une seule animation ; chaque bloc ajouté fait baisser l'impression de luxe
