@@ -179,3 +179,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur un site, Ctrl+F (ou « Rechercher dans la page » sur téléphone) puis « @ » trouve en une seconde un mail perdu au fond des mentions légales
 - quand on publiera nos vidéos : sur TikTok, Paramètres et confidentialité > Confidentialité > Téléchargements, désactiver : personne ne pourra récupérer nos vidéos pour les doubler à son nom
 - un compte TikTok pro n'a droit qu'aux sons de la « Bibliothèque de musique commerciale » (Ajouter un son) : une musique à la mode prise ailleurs peut faire couper le son de la vidéo
+- au moment de publier sur TikTok, touche « Modifier la couverture » et choisis l'image la plus forte (un gros chiffre, la carte astelsia.fr) : c'est elle qu'on voit sur ton profil, pas la 1re seconde
