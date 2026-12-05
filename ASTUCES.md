@@ -176,3 +176,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - haveibeenpwned.com : taper son adresse mail dit gratuitement si elle a fuité dans un piratage connu ; si oui, changer ce mot de passe partout
 - sur GitHub, un fichier supprimé reste lisible dans l'historique (onglet « History » / « Blame ») : ne jamais y mettre une coordonnée de client ou un mot de passe, même « juste 5 minutes »
 - sur une page Facebook pro, « Voir tout » à côté de « En un coup d'œil », ou l'onglet « À propos », montre souvent un mail et un site que l'aperçu cache
+- sur un site, Ctrl+F (ou « Rechercher dans la page » sur téléphone) puis « @ » trouve en une seconde un mail perdu au fond des mentions légales

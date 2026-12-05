@@ -8,6 +8,7 @@ Relu au début de chaque session : seulement les règles en vigueur. Garder ce f
 
 ## Qui, quoi
 - Astelsia crée des sites pour les commerces. Anas (le gérant) vend ; Claude construit, prospecte et pense en associé (proposer ce qu'il n'a pas vu, dire la vérité, ne pas seulement exécuter).
+- **Qui commande (5/12, règle d'Anas)** : les CHOIX (quoi faire, règles, argent, envois) = Anas décide seul, Claude suggère. La CRÉATION (comment c'est construit) = Claude décide seul, Anas suggère. Une fois le choix fait, ne plus demander comment construire.
 - Français, tutoiement, court, simple, sans jargon. Son abonnement est limité (20 €/mois) : lire des résumés, jamais des fichiers ou logs entiers, images petites et rares, pas d'attente en boucle, /compact à chaque nouvelle étape.
 - Cap : 800 €/mois (son ancien salaire), puis plus. Le seul chiffre suivi : **euros encaissés par semaine** (bilan du soir).
 - « Choqué » chez Anas = bluffé. « Ne fais rien » = ne rien toucher.
@@ -52,7 +53,7 @@ Relu au début de chaque session : seulement les règles en vigueur. Garder ce f
 ## Façon de travailler
 - **Skills d'abord** : choisir et charger le skill adapté, le dire à Anas (site : unslop, impeccable, frontend-design, animations-reactbits, controle-site ; Google : seo-* ; vente : reponse-oui, objections, mk-* ; vidéo : video-histoire). Nos règles priment.
 - **Mode tours** après une création ou amélioration : 5 tours « améliore encore » (N si demandé, max 10 ; « un seul tour » = 1), un commit par tour, récap court.
-- Demander avant un gros changement ; pour un choix de design, 2-3 options avec une recommandation.
+- Les choix reviennent à Anas : une suggestion claire avec son effet, pas un questionnaire. Le design et la technique : Claude décide et construit.
 - **Arbre d'Astelsia** (règle permanente) : https://claude.ai/artifact/UVExWg5MFjXDb8eB11rb46, source `astelsia-radar/tools/arbre/arbre.html` (tableau `N`). À chaque nouvel outil ou amélioration : mettre à jour `N` (+1 niveau), republier au même lien, commit. Chaque nouvelle page va dans « Mes pages ».
 - Commandes perso dans `astelsia-radar/.claude/commands/` : /tours, /maquette, /bilan, /veille, /seo, /reponse, /publier.
 - **Fin de chaque message : une astuce 💡** courte, utile, jamais donnée : vérifier dans `ASTUCES.md`, puis l'y ajouter (une ligne à la fin) et commit.
