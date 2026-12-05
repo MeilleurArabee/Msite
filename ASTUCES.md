@@ -177,3 +177,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur GitHub, un fichier supprimé reste lisible dans l'historique (onglet « History » / « Blame ») : ne jamais y mettre une coordonnée de client ou un mot de passe, même « juste 5 minutes »
 - sur une page Facebook pro, « Voir tout » à côté de « En un coup d'œil », ou l'onglet « À propos », montre souvent un mail et un site que l'aperçu cache
 - sur un site, Ctrl+F (ou « Rechercher dans la page » sur téléphone) puis « @ » trouve en une seconde un mail perdu au fond des mentions légales
+- quand on publiera nos vidéos : sur TikTok, Paramètres et confidentialité > Confidentialité > Téléchargements, désactiver : personne ne pourra récupérer nos vidéos pour les doubler à son nom
