@@ -178,3 +178,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur une page Facebook pro, « Voir tout » à côté de « En un coup d'œil », ou l'onglet « À propos », montre souvent un mail et un site que l'aperçu cache
 - sur un site, Ctrl+F (ou « Rechercher dans la page » sur téléphone) puis « @ » trouve en une seconde un mail perdu au fond des mentions légales
 - quand on publiera nos vidéos : sur TikTok, Paramètres et confidentialité > Confidentialité > Téléchargements, désactiver : personne ne pourra récupérer nos vidéos pour les doubler à son nom
+- un compte TikTok pro n'a droit qu'aux sons de la « Bibliothèque de musique commerciale » (Ajouter un son) : une musique à la mode prise ailleurs peut faire couper le son de la vidéo
