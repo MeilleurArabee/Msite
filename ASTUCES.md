@@ -186,3 +186,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour vérifier un site comme un vrai client : l'ouvrir sur son téléphone en 4G (wifi coupé), en navigation privée : on voit la vraie vitesse et rien n'est gardé en mémoire
 - sur iPhone, l'enregistrement d'écran (centre de contrôle, bouton rond) filme un site pendant qu'on le fait défiler : idéal pour montrer à quelqu'un ce qui bouge mal
 - dans Claude Code sur PC, taper /mcp montre les outils branchés (Chrome, Gmail…) : un ✓ vert = prêt, sinon Entrée pour le reconnecter
+- quand une tâche d'IA est finie, demander « qu'est-ce que tu n'as PAS vérifié ? » : la réponse dit exactement où regarder soi-même

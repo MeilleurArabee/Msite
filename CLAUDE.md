@@ -52,6 +52,7 @@ Relu au début de chaque session : seulement les règles en vigueur. Garder ce f
 
 ## Façon de travailler
 - **Skills d'abord** : choisir et charger le skill adapté, le dire à Anas (site : unslop, impeccable, frontend-design, animations-reactbits, controle-site ; Google : seo-* ; vente : reponse-oui, objections, mk-* ; vidéo : video-histoire). Nos règles priment.
+- **Serment du 6/12** (Anas reste avec Claude ; contrepartie : efficacité) : rien n'est « prêt » sans l'avoir VU. Site : filmer le défilement (téléphone + PC) et regarder la vidéo, chaque section en grand, lien en ligne ouvert (sinon le dire). Quand son PC est branché : vérifier dans son vrai Chrome. Dire franchement ce qui n'a pas été vérifié.
 - **Mode tours** après une création ou amélioration : 5 tours « améliore encore » (N si demandé, max 10 ; « un seul tour » = 1), un commit par tour, récap court.
 - Les choix reviennent à Anas : une suggestion claire avec son effet, pas un questionnaire. Le design et la technique : Claude décide et construit.
 - **Arbre d'Astelsia** (règle permanente) : https://claude.ai/artifact/UVExWg5MFjXDb8eB11rb46, source `astelsia-radar/tools/arbre/arbre.html` (tableau `N`). À chaque nouvel outil ou amélioration : mettre à jour `N` (+1 niveau), republier au même lien, commit. Chaque nouvelle page va dans « Mes pages ».
