@@ -190,3 +190,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - un fichier .md (comme nos règles) se lit joliment sur GitHub : ouvrir le fichier dans le dépôt, les titres et listes s'affichent mis en page
 - sur GitHub, l'icône crayon (ou « Edit ») d'un fichier permet de le modifier directement, puis « Commit changes » l'enregistre : l'ancienne version reste dans l'historique
 - sur Windows, « winget upgrade --all » dans PowerShell met à jour tous les logiciels d'un coup (Git, Node, Chrome…)
+- dans Gmail sur téléphone, glisser un mail vers la gauche ou la droite l'archive d'un geste : la boîte reste propre sans rien supprimer
