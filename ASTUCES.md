@@ -192,3 +192,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur Windows, « winget upgrade --all » dans PowerShell met à jour tous les logiciels d'un coup (Git, Node, Chrome…)
 - dans Gmail sur téléphone, glisser un mail vers la gauche ou la droite l'archive d'un geste : la boîte reste propre sans rien supprimer
 - pour changer d'outil d'IA sans tout réexpliquer : coller le CLAUDE.md (règles) et le JOURNAL.md (état du moment) dans le 1er message, l'IA repart d'où on en était
+- sur Telegram, « Messages enregistrés » (ta propre conversation) sert de bloc-notes : colle-y les textes importants, tu les retrouves sur tous tes appareils
