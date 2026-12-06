@@ -185,3 +185,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour une discussion importante, envoyer un vocal : on dit en 30 secondes ce qui prendrait 5 minutes à écrire, et le ton passe mieux
 - pour vérifier un site comme un vrai client : l'ouvrir sur son téléphone en 4G (wifi coupé), en navigation privée : on voit la vraie vitesse et rien n'est gardé en mémoire
 - sur iPhone, l'enregistrement d'écran (centre de contrôle, bouton rond) filme un site pendant qu'on le fait défiler : idéal pour montrer à quelqu'un ce qui bouge mal
+- dans Claude Code sur PC, taper /mcp montre les outils branchés (Chrome, Gmail…) : un ✓ vert = prêt, sinon Entrée pour le reconnecter
