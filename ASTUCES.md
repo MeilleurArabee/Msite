@@ -191,3 +191,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur GitHub, l'icône crayon (ou « Edit ») d'un fichier permet de le modifier directement, puis « Commit changes » l'enregistre : l'ancienne version reste dans l'historique
 - sur Windows, « winget upgrade --all » dans PowerShell met à jour tous les logiciels d'un coup (Git, Node, Chrome…)
 - dans Gmail sur téléphone, glisser un mail vers la gauche ou la droite l'archive d'un geste : la boîte reste propre sans rien supprimer
+- pour changer d'outil d'IA sans tout réexpliquer : coller le CLAUDE.md (règles) et le JOURNAL.md (état du moment) dans le 1er message, l'IA repart d'où on en était
