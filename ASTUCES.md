@@ -187,3 +187,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur iPhone, l'enregistrement d'écran (centre de contrôle, bouton rond) filme un site pendant qu'on le fait défiler : idéal pour montrer à quelqu'un ce qui bouge mal
 - dans Claude Code sur PC, taper /mcp montre les outils branchés (Chrome, Gmail…) : un ✓ vert = prêt, sinon Entrée pour le reconnecter
 - quand une tâche d'IA est finie, demander « qu'est-ce que tu n'as PAS vérifié ? » : la réponse dit exactement où regarder soi-même
+- un fichier .md (comme nos règles) se lit joliment sur GitHub : ouvrir le fichier dans le dépôt, les titres et listes s'affichent mis en page
