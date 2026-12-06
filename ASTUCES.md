@@ -181,3 +181,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - un compte TikTok pro n'a droit qu'aux sons de la « Bibliothèque de musique commerciale » (Ajouter un son) : une musique à la mode prise ailleurs peut faire couper le son de la vidéo
 - au moment de publier sur TikTok, touche « Modifier la couverture » et choisis l'image la plus forte (un gros chiffre, la carte astelsia.fr) : c'est elle qu'on voit sur ton profil, pas la 1re seconde
 - sur la page d'un dépôt GitHub (sur ordinateur), appuyer sur la touche « . » ouvre un éditeur dans le navigateur : on corrige un texte du site sans rien installer, puis « Commit » le remet en ligne
+- sur un site de commerce, tester soi-même le bouton « Appeler » depuis son téléphone avant de l'envoyer : un chiffre en trop dans le lien tel: et le client tombe sur un faux numéro
