@@ -183,3 +183,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur la page d'un dépôt GitHub (sur ordinateur), appuyer sur la touche « . » ouvre un éditeur dans le navigateur : on corrige un texte du site sans rien installer, puis « Commit » le remet en ligne
 - sur un site de commerce, tester soi-même le bouton « Appeler » depuis son téléphone avant de l'envoyer : un chiffre en trop dans le lien tel: et le client tombe sur un faux numéro
 - pour une discussion importante, envoyer un vocal : on dit en 30 secondes ce qui prendrait 5 minutes à écrire, et le ton passe mieux
+- pour vérifier un site comme un vrai client : l'ouvrir sur son téléphone en 4G (wifi coupé), en navigation privée : on voit la vraie vitesse et rien n'est gardé en mémoire
