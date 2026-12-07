@@ -194,3 +194,9 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour changer d'outil d'IA sans tout réexpliquer : coller le CLAUDE.md (règles) et le JOURNAL.md (état du moment) dans le 1er message, l'IA repart d'où on en était
 - sur Telegram, « Messages enregistrés » (ta propre conversation) sert de bloc-notes : colle-y les textes importants, tu les retrouves sur tous tes appareils
 - dans Gmail sur ordinateur, Shift + ? affiche tous les raccourcis clavier (r = répondre, e = archiver)
+- dans Gmail, le dossier « Messages envoyés » montre exactement ce que le client a reçu : le meilleur contrôle d'un mail parti d'un robot
+- quand un commerçant dit « on est satisfaits pour l'instant », noter son nom et la date : s'il revient, on sait d'où il vient
+- sur GitHub, le bouton « Raw » d'un fichier montre son contenu brut : souvent le seul moyen d'ouvrir un gros fichier sur téléphone
+- sur Pappers, garder une recherche filtrée en favori : en la rouvrant, on voit directement les nouvelles entreprises
+- quand un outil donne une adresse mail, cliquer sur sa source : si la page n'est pas celle du commerce, on n'écrit pas
+- quand un outil d'IA a beaucoup travaillé, lui demander « résume mon objectif en une phrase » : s'il se trompe, tout le reste part de travers
