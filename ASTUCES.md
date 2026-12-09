@@ -201,3 +201,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - quand un outil donne une adresse mail, cliquer sur sa source : si la page n'est pas celle du commerce, on n'écrit pas
 - quand un outil d'IA a beaucoup travaillé, lui demander « résume mon objectif en une phrase » : s'il se trompe, tout le reste part de travers
 - quand on change un réglage d'envoi, regarder le bilan de 20 h du lendemain : c'est là qu'on voit si le changement a vraiment pris
+- sur ton téléphone, tape http://astelsia.fr (sans s) : si l'adresse se transforme en https avec un cadenas, le HTTPS est bien forcé
