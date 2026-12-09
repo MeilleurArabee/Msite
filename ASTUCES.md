@@ -200,3 +200,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur Pappers, garder une recherche filtrée en favori : en la rouvrant, on voit directement les nouvelles entreprises
 - quand un outil donne une adresse mail, cliquer sur sa source : si la page n'est pas celle du commerce, on n'écrit pas
 - quand un outil d'IA a beaucoup travaillé, lui demander « résume mon objectif en une phrase » : s'il se trompe, tout le reste part de travers
+- quand on change un réglage d'envoi, regarder le bilan de 20 h du lendemain : c'est là qu'on voit si le changement a vraiment pris
