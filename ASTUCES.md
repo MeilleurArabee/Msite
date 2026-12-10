@@ -207,3 +207,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - un document pour des pros (comptable, banque) gagne à ressembler à un devis : tableau, prix aligné à droite, mentions en bas ; ça inspire confiance
 - avant d'envoyer un document à un partenaire, le relire en se demandant « est-ce que je peux tenir chaque promesse écrite ici ? » ; sinon on l'enlève
 - avant de lancer une IA en boucle, faire UN seul tour et regarder combien de ta limite il a mangé (Paramètres › Utilisation) : multiplier par le nombre de tours donne la vraie facture
+- pour une idée de business, se demander d'abord « où sont déjà les acheteurs ? » (Etsy, Chrome Web Store, Roblox, Gumroad…) : une plateforme qui amène les clients vaut mieux qu'une super idée sans canal
