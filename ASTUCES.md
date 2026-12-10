@@ -208,3 +208,5 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avant d'envoyer un document à un partenaire, le relire en se demandant « est-ce que je peux tenir chaque promesse écrite ici ? » ; sinon on l'enlève
 - avant de lancer une IA en boucle, faire UN seul tour et regarder combien de ta limite il a mangé (Paramètres › Utilisation) : multiplier par le nombre de tours donne la vraie facture
 - pour une idée de business, se demander d'abord « où sont déjà les acheteurs ? » (Etsy, Chrome Web Store, Roblox, Gumroad…) : une plateforme qui amène les clients vaut mieux qu'une super idée sans canal
+- sur IndieHackers, l'onglet « Products » trié par revenu montre des projets avec leur chiffre d'affaires réel : la meilleure source pour séparer le vrai du rêve
+- pour vérifier une loi européenne, chercher sur EUR-Lex et cliquer « Version consolidée » : c'est le texte à jour avec toutes ses modifications, pas un blog qui résume
