@@ -213,3 +213,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour lire vite un long rapport d'IA, chercher (Ctrl+F) « Verdict », « Défaut » et « pas pu vérifier » : la vérité est là, le reste est du détail
 - sur X, taper « min_faves:500 » + le sujet dans la recherche n'affiche que les posts à plus de 500 likes : on voit en 10 secondes ce qui buzze vraiment
 - avant de valider un nouveau mail, se l'envoyer et l'ouvrir sur son téléphone : c'est là que les commerçants le lisent
+- dans Gmail, rechercher in:sent "non merci" montre d'un coup tous les mails envoyés avec une porte de sortie, pour comparer qui a répondu
