@@ -211,3 +211,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur IndieHackers, l'onglet « Products » trié par revenu montre des projets avec leur chiffre d'affaires réel : la meilleure source pour séparer le vrai du rêve
 - pour vérifier une loi européenne, chercher sur EUR-Lex et cliquer « Version consolidée » : c'est le texte à jour avec toutes ses modifications, pas un blog qui résume
 - pour lire vite un long rapport d'IA, chercher (Ctrl+F) « Verdict », « Défaut » et « pas pu vérifier » : la vérité est là, le reste est du détail
+- sur X, taper « min_faves:500 » + le sujet dans la recherche n'affiche que les posts à plus de 500 likes : on voit en 10 secondes ce qui buzze vraiment
