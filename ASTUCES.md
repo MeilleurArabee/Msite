@@ -204,3 +204,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur ton téléphone, tape http://astelsia.fr (sans s) : si l'adresse se transforme en https avec un cadenas, le HTTPS est bien forcé
 - pour un PDF à envoyer, l'ouvrir sur téléphone avant de l'envoyer : c'est là que la plupart des gens le liront
 - dans un PDF, éviter qu'une page soit à moitié vide : on remonte un bloc de la page 2, la fiche paraît tout de suite plus pro
+- un document pour des pros (comptable, banque) gagne à ressembler à un devis : tableau, prix aligné à droite, mentions en bas ; ça inspire confiance
