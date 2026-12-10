@@ -102,6 +102,17 @@
     bonbon:   { nom: 'Bonbon',        art: [],                        hero: 'bonbon',  titre: 'fredoka',      p: { fond: '#fff4ec', encre: '#3d1f3a', accent: '#ff7a59', bouton: '#ff8a5c', boutonTexte: '#ffffff', teinte: '#ff9ec4' } },
     mosaique: { nom: 'Mosaïque',      art: ['escalier-pc'],           hero: 'bento',   titre: 'bricolage',    p: { fond: '#f2efe9', encre: '#1d1b22', accent: '#5b47c7', bouton: '#1d1b22', boutonTexte: '#f2efe9', teinte: '#7a68d8' } },
     eclat:    { nom: 'Éclat',         art: ['eclat-pc'],              hero: 'plein',   titre: 'bricolage',    p: { fond: '#10143a', encre: '#eef0ff', accent: '#ffd27a', bouton: '#ffd27a', boutonTexte: '#10143a', teinte: '#3a48b0' }, sombre: 1 },
+    // 10/12, demande du gérant : styles inspirés de grands sites connus (awesome-design-md, licence MIT), sur la photo du métier.
+    // Seules les couleurs et l'allure sont reprises : aucun nom, logo ni police de marque.
+    comptoir: { nom: 'Comptoir',      art: [], photo: 1,              hero: 'duo',     titre: 'manrope',      p: { fond: '#f2f0eb', encre: '#1e3932', accent: '#00754a', bouton: '#00754a', boutonTexte: '#ffffff', teinte: '#cba258' } },
+    corail:   { nom: 'Corail',        art: [], photo: 1,              hero: 'carte',   titre: 'manrope',      p: { fond: '#fff1ef', encre: '#222222', accent: '#e8364f', bouton: '#ff385c', boutonTexte: '#ffffff', teinte: '#ff385c' } },
+    rosso:    { nom: 'Rosso',         art: [], photo: 1,              hero: 'plein',   titre: 'bricolage',    p: { fond: '#181818', encre: '#ffffff', accent: '#ff4a3d', bouton: '#da291c', boutonTexte: '#ffffff', teinte: '#da291c' }, sombre: 1, droit: 1 },
+    neon:     { nom: 'Néon',          art: [], photo: 1,              hero: 'plein',   titre: 'bricolage',    p: { fond: '#121212', encre: '#ffffff', accent: '#1ed760', bouton: '#1ed760', boutonTexte: '#121212', teinte: '#1ed760' }, sombre: 1 },
+    ornoir:   { nom: 'Or noir',       art: [], photo: 1,              hero: 'plein',   titre: 'manrope',      p: { fond: '#0b0b0b', encre: '#ffffff', accent: '#ffc000', bouton: '#ffc000', boutonTexte: '#000000', teinte: '#ffc000' }, sombre: 1, droit: 1 },
+    couture:  { nom: 'Couture',       art: [], photo: 1,              hero: 'cadre',   titre: 'instrument-i', p: { fond: '#f8f7f5', encre: '#111111', accent: '#8a6d3b', bouton: '#111111', boutonTexte: '#f8f7f5', teinte: '#8a6d3b' }, droit: 1 },
+    pastel:   { nom: 'Pastel',        art: [], photo: 1,              hero: 'carte',   titre: 'fredoka',      p: { fond: '#fffaf0', encre: '#2a1a14', accent: '#ff6b5a', bouton: '#ffb084', boutonTexte: '#2a1a14', teinte: '#ff6b5a' } },
+    epingle:  { nom: 'Épingle',       art: [], photo: 1,              hero: 'bento',   titre: 'manrope',      p: { fond: '#f1f0ea', encre: '#262622', accent: '#e60023', bouton: '#e60023', boutonTexte: '#ffffff', teinte: '#e60023' } },
+    braise:   { nom: 'Braise',        art: [], photo: 1,              hero: 'duo',     titre: 'manrope',      p: { fond: '#f3f0ee', encre: '#141413', accent: '#cf4500', bouton: '#f37338', boutonTexte: '#141413', teinte: '#cf4500' } },
     photo:    { nom: 'Photo du métier', art: [],                      hero: 'plein',   titre: 'fraunces-i',   p: null, photo: 1 }
   };
   var ANCIENNES = { doree: 'doree', lavande: 'lavande', mer: 'eau', sauge: 'prairie' };   // vieux liens (?a=…) → styles
