@@ -206,3 +206,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - dans un PDF, éviter qu'une page soit à moitié vide : on remonte un bloc de la page 2, la fiche paraît tout de suite plus pro
 - un document pour des pros (comptable, banque) gagne à ressembler à un devis : tableau, prix aligné à droite, mentions en bas ; ça inspire confiance
 - avant d'envoyer un document à un partenaire, le relire en se demandant « est-ce que je peux tenir chaque promesse écrite ici ? » ; sinon on l'enlève
+- avant de lancer une IA en boucle, faire UN seul tour et regarder combien de ta limite il a mangé (Paramètres › Utilisation) : multiplier par le nombre de tours donne la vraie facture
