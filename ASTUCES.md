@@ -215,3 +215,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avant de valider un nouveau mail, se l'envoyer et l'ouvrir sur son téléphone : c'est là que les commerçants le lisent
 - dans Gmail, rechercher in:sent "non merci" montre d'un coup tous les mails envoyés avec une porte de sortie, pour comparer qui a répondu
 - quand une IA dit « c'est fait », lui demander « montre-moi la preuve » (capture ou lien) : sans preuve, ce n'est pas vraiment fait
+- pour qu'une IA locale ne demande pas la permission toutes les 2 minutes, lui dire au début : « fais tout le travail d'un coup, ne t'arrête que si tu es bloqué »
