@@ -202,3 +202,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - quand un outil d'IA a beaucoup travaillé, lui demander « résume mon objectif en une phrase » : s'il se trompe, tout le reste part de travers
 - quand on change un réglage d'envoi, regarder le bilan de 20 h du lendemain : c'est là qu'on voit si le changement a vraiment pris
 - sur ton téléphone, tape http://astelsia.fr (sans s) : si l'adresse se transforme en https avec un cadenas, le HTTPS est bien forcé
+- pour un PDF à envoyer, l'ouvrir sur téléphone avant de l'envoyer : c'est là que la plupart des gens le liront
