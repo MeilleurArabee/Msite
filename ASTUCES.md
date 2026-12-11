@@ -229,3 +229,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - dans l'aperçu d'un modèle de mail, imaginer un nom de commerce bizarre (« Chez Lulu & Co ») : si la phrase sonne faux avec lui, elle sonnera faux pour certains commerçants
 - demander à une IA locale de finir par « donne-moi le lien du commit » : pas de lien = rien n'est parti sur GitHub
 - ouvrir un lien de maquette et changer le nom dans la barre d'adresse (n=…) puis Entrée : la page se refait toute seule, on comprend le système en 10 secondes
+- avec plusieurs agents IA en parallèle, leur donner le même texte commun (règles + format de rendu) et une seule ligne différente chacun : sinon on récupère 12 travaux impossibles à assembler
