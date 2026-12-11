@@ -220,3 +220,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avant d'envoyer un mail à 50 structures, l'envoyer d'abord à 5 : sans réponse en une semaine, on change l'objet ou la 1re phrase sans avoir grillé les 45 autres
 - un PDF joint à un premier mail est parfois bloqué par les filtres anti-spam des organismes publics : sans réponse, renvoyer sans pièce jointe en proposant « je vous envoie la fiche si vous voulez »
 - quand un partenaire envoie un client, noter son nom tout de suite à côté de la vente dans le livre des recettes : en fin de mois on sait à qui on doit sa part, sans chercher
+- sur une fiche ou un devis, écrire le montant en euros à côté du pourcentage (« 25 %, soit 37,48 € ») : un chiffre en euros se comprend plus vite
