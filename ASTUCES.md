@@ -227,3 +227,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour une visite en personne, garder 3 fiches imprimées en couleur dans une pochette transparente : une fiche froissée sortie d'un sac fait amateur
 - sur téléphone, seuls les 30 premiers caractères de l'objet d'un mail s'affichent : mettre le nom du commerce au début de l'objet
 - dans l'aperçu d'un modèle de mail, imaginer un nom de commerce bizarre (« Chez Lulu & Co ») : si la phrase sonne faux avec lui, elle sonnera faux pour certains commerçants
+- demander à une IA locale de finir par « donne-moi le lien du commit » : pas de lien = rien n'est parti sur GitHub
