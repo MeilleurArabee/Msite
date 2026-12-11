@@ -224,3 +224,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - à chaque nouveau client, demander dès le 1er échange « Vous venez de la part de qui ? » : on sait quel partenaire marche le mieux, et c'est lui qu'on soigne
 - pour trouver le bon contact d'une Chambre de Métiers : chercher « CMA » + le département + « création » ; la page du service création donne souvent un mail direct, meilleur que l'accueil
 - avant d'aller voir une Chambre de Métiers, regarder les dates de ses « réunions d'information création d'entreprise » : les créateurs y sont tous réunis, on entend leurs vraies questions et on croise le conseiller
+- pour une visite en personne, garder 3 fiches imprimées en couleur dans une pochette transparente : une fiche froissée sortie d'un sac fait amateur
