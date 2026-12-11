@@ -232,3 +232,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avec plusieurs agents IA en parallèle, leur donner le même texte commun (règles + format de rendu) et une seule ligne différente chacun : sinon on récupère 12 travaux impossibles à assembler
 - dans Orca, lancer un seul agent d'abord et regarder son résultat avant les 11 autres : un défaut du texte commun se corrige une fois au lieu d'être payé 12 fois
 - pour qu'une IA reproduise un design, lui donner une capture d'écran du site en entier (pas juste son nom) : elle copie ce qu'elle voit, pas ce qu'elle imagine
+- avant de donner des photos à une IA, les numéroter dans l'ordre de la page (boulangerie-1, boulangerie-2…) : elle les place au bon endroit sans deviner
