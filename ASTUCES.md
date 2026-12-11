@@ -230,3 +230,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - demander à une IA locale de finir par « donne-moi le lien du commit » : pas de lien = rien n'est parti sur GitHub
 - ouvrir un lien de maquette et changer le nom dans la barre d'adresse (n=…) puis Entrée : la page se refait toute seule, on comprend le système en 10 secondes
 - avec plusieurs agents IA en parallèle, leur donner le même texte commun (règles + format de rendu) et une seule ligne différente chacun : sinon on récupère 12 travaux impossibles à assembler
+- dans Orca, lancer un seul agent d'abord et regarder son résultat avant les 11 autres : un défaut du texte commun se corrige une fois au lieu d'être payé 12 fois
