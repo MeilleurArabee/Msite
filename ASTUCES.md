@@ -225,3 +225,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour trouver le bon contact d'une Chambre de Métiers : chercher « CMA » + le département + « création » ; la page du service création donne souvent un mail direct, meilleur que l'accueil
 - avant d'aller voir une Chambre de Métiers, regarder les dates de ses « réunions d'information création d'entreprise » : les créateurs y sont tous réunis, on entend leurs vraies questions et on croise le conseiller
 - pour une visite en personne, garder 3 fiches imprimées en couleur dans une pochette transparente : une fiche froissée sortie d'un sac fait amateur
+- sur téléphone, seuls les 30 premiers caractères de l'objet d'un mail s'affichent : mettre le nom du commerce au début de l'objet
