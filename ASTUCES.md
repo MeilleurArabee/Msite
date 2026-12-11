@@ -222,3 +222,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - quand un partenaire envoie un client, noter son nom tout de suite à côté de la vente dans le livre des recettes : en fin de mois on sait à qui on doit sa part, sans chercher
 - sur une fiche ou un devis, écrire le montant en euros à côté du pourcentage (« 25 %, soit 37,48 € ») : un chiffre en euros se comprend plus vite
 - à chaque nouveau client, demander dès le 1er échange « Vous venez de la part de qui ? » : on sait quel partenaire marche le mieux, et c'est lui qu'on soigne
+- pour trouver le bon contact d'une Chambre de Métiers : chercher « CMA » + le département + « création » ; la page du service création donne souvent un mail direct, meilleur que l'accueil
