@@ -216,3 +216,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - dans Gmail, rechercher in:sent "non merci" montre d'un coup tous les mails envoyés avec une porte de sortie, pour comparer qui a répondu
 - quand une IA dit « c'est fait », lui demander « montre-moi la preuve » (capture ou lien) : sans preuve, ce n'est pas vraiment fait
 - pour qu'une IA locale ne demande pas la permission toutes les 2 minutes, lui dire au début : « fais tout le travail d'un coup, ne t'arrête que si tu es bloqué »
+- pour une Chambre de Métiers, viser le conseiller « création-reprise d'entreprise » plutôt que l'accueil : c'est lui qui voit les créateurs chaque semaine (souvent nommé sur la page « Créer mon entreprise »)
