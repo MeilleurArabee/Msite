@@ -238,3 +238,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - dans une boucle de tours, exiger que l'IA écrive « l'exemple existant le plus proche » de chaque idée : ça l'empêche de vendre du déjà-vu comme une invention
 - dans une boucle d'amélioration, faire corriger UN SEUL point par tour (le plus faible) : si l'IA change tout à chaque fois, elle casse ce qui marchait
 - une session Claude lancée depuis le PC (remote control) s'arrête si l'ordinateur se met en veille : régler la veille sur « jamais » quand on la laisse tourner dehors
+- après une mise à jour de Claude Desktop sur Windows, le fermer aussi depuis l'icône près de l'horloge avant de le rouvrir : sinon l'ancienne version tourne encore
