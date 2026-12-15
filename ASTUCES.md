@@ -257,3 +257,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour trouver les sujets qui marchent sur une chaîne YouTube, trier ses vidéos par « Populaires » : ce sont les sujets que le public a déjà validés
 - dans une vidéo, placer la pause pub juste après un « mais… » ou « sauf que… » : le spectateur veut la suite, il ne zappe pas pendant les 5 secondes
 - pour une vidéo d'actualité, écrire la date dedans (« au 15 décembre 2026 ») : si les faits changent, la vidéo reste vraie
+- quand une vidéo IA plaît, lire les réponses au commentaire « c'est quel style ? » : on y trouve souvent le nom exact du style ou de l'outil
