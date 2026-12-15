@@ -250,3 +250,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avant d'ouvrir un nouveau pays, envoyer 50 messages tests avant de traduire quoi que ce soit : 1 jour au lieu d'1 mois de traduction pour rien
 - pour une vidéo qui sera traduite par Meta AI, parler face caméra avec des phrases courtes et peu de texte incrusté : le doublage traduit la voix, pas le texte à l'écran
 - pour voir un site comme un Américain le voit, mettre l'anglais en 1re langue dans Chrome (Paramètres → Langues) : on vérifie la bascule automatique sans quitter la France
+- pour juger son site : le montrer 5 secondes à quelqu'un, le cacher, demander « c'était quoi ? » ; s'il ne sait pas, la première image ne fait pas son travail
