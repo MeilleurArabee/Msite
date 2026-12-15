@@ -248,3 +248,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - un commerce qui a déjà une fiche Google mais pas de site = le client idéal : il veut être trouvé, il ne lui manque que la vitrine
 - sur Messenger, épingler les conversations des commerçants qui ont répondu : elles restent en haut, sous aucun nouveau message
 - avant d'ouvrir un nouveau pays, envoyer 50 messages tests avant de traduire quoi que ce soit : 1 jour au lieu d'1 mois de traduction pour rien
+- pour une vidéo qui sera traduite par Meta AI, parler face caméra avec des phrases courtes et peu de texte incrusté : le doublage traduit la voix, pas le texte à l'écran
