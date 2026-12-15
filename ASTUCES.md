@@ -249,3 +249,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur Messenger, épingler les conversations des commerçants qui ont répondu : elles restent en haut, sous aucun nouveau message
 - avant d'ouvrir un nouveau pays, envoyer 50 messages tests avant de traduire quoi que ce soit : 1 jour au lieu d'1 mois de traduction pour rien
 - pour une vidéo qui sera traduite par Meta AI, parler face caméra avec des phrases courtes et peu de texte incrusté : le doublage traduit la voix, pas le texte à l'écran
+- pour voir un site comme un Américain le voit, mettre l'anglais en 1re langue dans Chrome (Paramètres → Langues) : on vérifie la bascule automatique sans quitter la France
