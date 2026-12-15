@@ -255,3 +255,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avec un outil IA à quota (same.new, Lovable…), télécharger le code dès qu'une version plaît : si le quota tombe à zéro en plein travail, on ne perd rien
 - quand une IA pose plusieurs questions d'un coup, répondre avec les mêmes numéros (1, 2, 3…) : elle n'en oublie aucune et ne devine pas à ta place
 - pour trouver les sujets qui marchent sur une chaîne YouTube, trier ses vidéos par « Populaires » : ce sont les sujets que le public a déjà validés
+- dans une vidéo, placer la pause pub juste après un « mais… » ou « sauf que… » : le spectateur veut la suite, il ne zappe pas pendant les 5 secondes
