@@ -243,3 +243,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avant de confier une tâche à une IA (ex. Muse qui cherche des pages Facebook), la tester sur 10 cas dont on connaît déjà la réponse : en 5 minutes on sait si on peut lui faire confiance
 - pour tester un outil qui envoie des messages (Muse, robot…), envoyer le premier à soi-même : on voit ce que le client recevra, sans risque
 - dans un agent comme Muse, regarder la file « approbations » chaque matin : une action en attente de ton accord ne part jamais toute seule
+- pour tester un envoi automatique, utiliser un vrai exemple qu'on connaît par cœur (ex. AY Barber) : un nom faux ou un lien cassé saute aux yeux
