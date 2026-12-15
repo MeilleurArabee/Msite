@@ -244,3 +244,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour tester un outil qui envoie des messages (Muse, robot…), envoyer le premier à soi-même : on voit ce que le client recevra, sans risque
 - dans un agent comme Muse, regarder la file « approbations » chaque matin : une action en attente de ton accord ne part jamais toute seule
 - pour tester un envoi automatique, utiliser un vrai exemple qu'on connaît par cœur (ex. AY Barber) : un nom faux ou un lien cassé saute aux yeux
+- quand un agent (Muse) réussit un test, garder une capture de son historique : le jour où il change de comportement, on compare avec ce qui marchait
