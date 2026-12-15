@@ -251,3 +251,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour une vidéo qui sera traduite par Meta AI, parler face caméra avec des phrases courtes et peu de texte incrusté : le doublage traduit la voix, pas le texte à l'écran
 - pour voir un site comme un Américain le voit, mettre l'anglais en 1re langue dans Chrome (Paramètres → Langues) : on vérifie la bascule automatique sans quitter la France
 - pour juger son site : le montrer 5 secondes à quelqu'un, le cacher, demander « c'était quoi ? » ; s'il ne sait pas, la première image ne fait pas son travail
+- sur Awwwards, filtrer par catégorie (Food & Drink, Fashion) : on voit les plus beaux sites de restos et boutiques, pas des sites d'agences qui ne ressemblent pas à nos clients
