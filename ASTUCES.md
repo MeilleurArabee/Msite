@@ -254,3 +254,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - sur Awwwards, filtrer par catégorie (Food & Drink, Fashion) : on voit les plus beaux sites de restos et boutiques, pas des sites d'agences qui ne ressemblent pas à nos clients
 - avec un outil IA à quota (same.new, Lovable…), télécharger le code dès qu'une version plaît : si le quota tombe à zéro en plein travail, on ne perd rien
 - quand une IA pose plusieurs questions d'un coup, répondre avec les mêmes numéros (1, 2, 3…) : elle n'en oublie aucune et ne devine pas à ta place
+- pour trouver les sujets qui marchent sur une chaîne YouTube, trier ses vidéos par « Populaires » : ce sont les sujets que le public a déjà validés
