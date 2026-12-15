@@ -259,3 +259,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - pour une vidéo d'actualité, écrire la date dedans (« au 15 décembre 2026 ») : si les faits changent, la vidéo reste vraie
 - quand une vidéo IA plaît, lire les réponses au commentaire « c'est quel style ? » : on y trouve souvent le nom exact du style ou de l'outil
 - vidéo IA : créer d'abord UNE image de référence du personnage et la redonner à chaque clip : l'IA le copie au lieu de le réinventer
+- sur X, cliquer sur la date sous un tweet l'ouvre en grand avec toutes ses réponses dessous, triées par pertinence
