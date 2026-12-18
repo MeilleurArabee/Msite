@@ -265,3 +265,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - avec un outil IA à quota (same.new…), demander d'abord UNE seule section (le haut de page) : si c'est raté, presque rien n'est dépensé et on corrige la demande
 - plusieurs « non merci » le même jour = souvent un mail qui ne colle pas à la situation des commerces : chercher ce qu'ils ont en commun avant de continuer
 - un commerce dont la fiche Google renvoie vers sa page Facebook au lieu d'un site = client chaud : il a voulu une vitrine en ligne, il a pris ce qui était gratuit
+- mieux vaut envoyer 30 mails qui collent à la situation du commerce que 45 dont la moitié tombe à côté : un « non merci » ferme la porte pour toujours
