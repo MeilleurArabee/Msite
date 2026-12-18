@@ -263,3 +263,4 @@ Règle : une astuce 💡 courte à la fin de chaque message, utile à l'activit�
 - quand on cite un tweet ou une page d'actu dans une vidéo, l'enregistrer sur archive.org (Wayback Machine) : s'il est supprimé, on garde la preuve
 - quand plusieurs « go » attendent, les donner dans l'ordre où ils rapportent de l'argent (prospection d'abord, puis site, puis contenus)
 - avec un outil IA à quota (same.new…), demander d'abord UNE seule section (le haut de page) : si c'est raté, presque rien n'est dépensé et on corrige la demande
+- plusieurs « non merci » le même jour = souvent un mail qui ne colle pas à la situation des commerces : chercher ce qu'ils ont en commun avant de continuer
